@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Instalador do Vinovim Windows Format.
+       .NET Framework 4.8 vem com o Windows 10/11, por isso o instalador é pequeno e não precisa de nada instalado.
+       A aplicação segue dentro dele (recurso "app.gz"), comprimida; ver .github/workflows/release.yml. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>10.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\vinovim.ico</ApplicationIcon>
+    <AssemblyName>VinovimSetup</AssemblyName>
+    <RootNamespace>VinovimSetup</RootNamespace>
+    <Version>1.2.0</Version>
+    <Product>Vinovim Windows Format</Product>
+    <Company>Vinovim</Company>
+    <Copyright>© 2026 Vinovim</Copyright>
+    <Description>Instalador do Vinovim Windows Format</Description>
+    <PayloadFile Condition="'$(PayloadFile)' == ''">payload\app.gz</PayloadFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Windows.Forms" />
+    <EmbeddedResource Include="$(PayloadFile)" Condition="Exists('$(PayloadFile)')" LogicalName="app.gz" />
+    <Resource Include="Assets\vinovim.ico" />
+  </ItemGroup>
+
+</Project>

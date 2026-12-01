@@ -1,0 +1,294 @@
+using System;
+using System.Diagnostics;
+using System.IO;
+using System.IO.Compression;
+using System.Reflection;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using Microsoft.Win32;
+
+namespace VinovimSetup
+{
+    public partial class MainWindow : Window
+    {
+        private const string NomeApp = "Vinovim Windows Format";
+        private const string ExeApp = "VinovimWindowsFormat.exe";
+        private const string ExeRemocao = "Desinstalar.exe";
+        private const string ChaveRegisto = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\VinovimWindowsFormat";
+
+        private readonly bool _remover;
+        private readonly string _versao;
+        private string _pastaInstalada;
+        private bool _ocupado;
+
+        public MainWindow()
+        {
+            InitializeComponent();
+
+            var v = Assembly.GetExecutingAssembly().GetName().Version;
+            _versao = v == null ? "" : v.Major + "." + v.Minor + "." + v.Build;
+            TxtVersao.Text = "Versão " + _versao;
+
+            _remover = Array.Exists(Environment.GetCommandLineArgs(), a => a.Equals("/uninstall", StringComparison.OrdinalIgnoreCase));
+            TxtPasta.Text = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", NomeApp);
+
+            if (_remover)
+            {
+                Mostrar(PaginaRemover);
+                return;
+            }
+
+            // Se já estiver instalado, passa a ser uma atualização.
+            var existente = LerPastaInstalada();
+            if (existente != null)
+            {
+                TxtPasta.Text = existente;
+                TxtTituloBoasVindas.Text = "Atualizar o Vinovim Windows Format";
+                TxtTextoBoasVindas.Text = "Já está instalado neste computador. A atualização mantém a pasta e os atalhos.";
+                BtnInstalar.Content = "Atualizar";
+            }
+        }
+
+        private void Arrastar(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ButtonState == MouseButtonState.Pressed) DragMove();
+        }
+
+        private void Mostrar(UIElement pagina)
+        {
+            PaginaBoasVindas.Visibility = Visibility.Collapsed;
+            PaginaOpcoes.Visibility = Visibility.Collapsed;
+            PaginaProgresso.Visibility = Visibility.Collapsed;
+            PaginaConcluido.Visibility = Visibility.Collapsed;
+            PaginaRemover.Visibility = Visibility.Collapsed;
+            pagina.Visibility = Visibility.Visible;
+            BtnFecharTopo.Visibility = pagina == PaginaProgresso ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        private static string LerPastaInstalada()
+        {
+            try
+            {
+                using (var k = Registry.CurrentUser.OpenSubKey(ChaveRegisto))
+                {
+                    var p = k == null ? null : k.GetValue("InstallLocation") as string;
+                    return string.IsNullOrWhiteSpace(p) ? null : p;
+                }
+            }
+            catch { return null; }
+        }
+
+        private void Fechar_Click(object sender, RoutedEventArgs e)
+        {
+            if (!_ocupado) Close();
+        }
+
+        private void Personalizar_Click(object sender, RoutedEventArgs e) => Mostrar(PaginaOpcoes);
+
+        private void Voltar_Click(object sender, RoutedEventArgs e) => Mostrar(PaginaBoasVindas);
+
+        private void Procurar_Click(object sender, RoutedEventArgs e)
+        {
+            using (var d = new System.Windows.Forms.FolderBrowserDialog())
+            {
+                d.Description = "Escolha a pasta onde instalar";
+                d.ShowNewFolderButton = true;
+                if (d.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+                    TxtPasta.Text = Path.Combine(d.SelectedPath, NomeApp);
+            }
+        }
+
+        private void Instalar_Click(object sender, RoutedEventArgs e) => _ = Instalar();
+
+        private void InstalarOpcoes_Click(object sender, RoutedEventArgs e) => _ = Instalar();
+
+        private async Task Instalar()
+        {
+            var pasta = TxtPasta.Text.Trim();
+            string erro = ValidarPasta(pasta);
+            if (erro != null)
+            {
+                Mostrar(PaginaOpcoes);
+                TxtErroPasta.Text = erro;
+                TxtErroPasta.Visibility = Visibility.Visible;
+                return;
+            }
+            TxtErroPasta.Visibility = Visibility.Collapsed;
+
+            var ambiente = ChkAmbiente.IsChecked == true;
+            var iniciar = ChkIniciar.IsChecked == true;
+            Mostrar(PaginaProgresso);
+            _ocupado = true;
+
+            try
+            {
+                await Task.Run(() => Executar(pasta, ambiente, iniciar));
+                _pastaInstalada = pasta;
+                MostrarFim(true, "Instalado.", "O Vinovim Windows Format está pronto. Encontra-o no menu Iniciar" + (ambiente ? " e no ambiente de trabalho" : "") + ".");
+            }
+            catch (Exception ex)
+            {
+                MostrarFim(false, "Não foi possível instalar.", ex.Message + "\n\nSe a aplicação estiver aberta, feche-a e tente outra vez.");
+            }
+            finally
+            {
+                _ocupado = false;
+            }
+        }
+
+        private static string ValidarPasta(string pasta)
+        {
+            if (string.IsNullOrWhiteSpace(pasta) || !Path.IsPathRooted(pasta)) return "Indique uma pasta completa, por exemplo C:\\Programas\\Vinovim.";
+            try
+            {
+                var completo = Path.GetFullPath(pasta);
+                if (Path.GetPathRoot(completo).Equals(completo, StringComparison.OrdinalIgnoreCase)) return "Escolha uma pasta, não a raiz do disco.";
+            }
+            catch { return "O caminho indicado não é válido."; }
+            return null;
+        }
+
+        private void Progresso(double valor, string texto)
+        {
+            Dispatcher.Invoke(() =>
+            {
+                Barra.Value = valor;
+                TxtPercentagem.Text = (int)valor + "%";
+                if (texto != null) TxtPassoProgresso.Text = texto;
+            });
+        }
+
+        private void Executar(string pasta, bool ambiente, bool iniciar)
+        {
+            Progresso(4, "A preparar a pasta…");
+            Directory.CreateDirectory(pasta);
+
+            Progresso(8, "A copiar a aplicação…");
+            var destino = Path.Combine(pasta, ExeApp);
+            using (var recurso = Assembly.GetExecutingAssembly().GetManifestResourceStream("app.gz"))
+            {
+                if (recurso == null) throw new InvalidOperationException("Este instalador não contém a aplicação (compilação de desenvolvimento).");
+                var temporario = destino + ".novo";
+                using (var gz = new GZipStream(recurso, CompressionMode.Decompress))
+                using (var saida = new FileStream(temporario, FileMode.Create, FileAccess.Write, FileShare.None))
+                {
+                    var buffer = new byte[1024 * 256];
+                    int n;
+                    while ((n = gz.Read(buffer, 0, buffer.Length)) > 0)
+                    {
+                        saida.Write(buffer, 0, n);
+                        Progresso(8 + 72.0 * recurso.Position / Math.Max(1, recurso.Length), null);
+                    }
+                }
+                if (File.Exists(destino)) File.Delete(destino);
+                File.Move(temporario, destino);
+            }
+
+            Progresso(82, "A preparar a remoção…");
+            File.Copy(Assembly.GetExecutingAssembly().Location, Path.Combine(pasta, ExeRemocao), true);
+
+            Progresso(88, "A criar atalhos…");
+            var inicio = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), NomeApp + ".lnk");
+            var trabalho = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), NomeApp + ".lnk");
+            if (iniciar) CriarAtalho(inicio, destino, pasta); else ApagarSeExistir(inicio);
+            if (ambiente) CriarAtalho(trabalho, destino, pasta); else ApagarSeExistir(trabalho);
+
+            Progresso(95, "A registar no Windows…");
+            using (var k = Registry.CurrentUser.CreateSubKey(ChaveRegisto))
+            {
+                k.SetValue("DisplayName", NomeApp);
+                k.SetValue("DisplayVersion", _versao);
+                k.SetValue("Publisher", "Vinovim");
+                k.SetValue("InstallLocation", pasta);
+                k.SetValue("DisplayIcon", destino + ",0");
+                k.SetValue("UninstallString", "\"" + Path.Combine(pasta, ExeRemocao) + "\" /uninstall");
+                k.SetValue("URLInfoAbout", "https://vinovimwindows.vercel.app");
+                k.SetValue("NoModify", 1, RegistryValueKind.DWord);
+                k.SetValue("NoRepair", 1, RegistryValueKind.DWord);
+                k.SetValue("EstimatedSize", (int)(new FileInfo(destino).Length / 1024), RegistryValueKind.DWord);
+            }
+
+            Progresso(100, "Concluído.");
+        }
+
+        private static void ApagarSeExistir(string ficheiro)
+        {
+            try { if (File.Exists(ficheiro)) File.Delete(ficheiro); } catch { }
+        }
+
+        private static void CriarAtalho(string atalho, string alvo, string pasta)
+        {
+            var tipo = Type.GetTypeFromProgID("WScript.Shell");
+            if (tipo == null) return;
+            dynamic shell = Activator.CreateInstance(tipo);
+            dynamic l = shell.CreateShortcut(atalho);
+            l.TargetPath = alvo;
+            l.WorkingDirectory = pasta;
+            l.IconLocation = alvo + ",0";
+            l.Description = NomeApp;
+            l.Save();
+        }
+
+        private void MostrarFim(bool sucesso, string titulo, string texto)
+        {
+            TxtTituloConcluido.Text = titulo;
+            TxtTextoConcluido.Text = texto;
+            BtnAbrir.Visibility = sucesso ? Visibility.Visible : Visibility.Collapsed;
+            if (!sucesso)
+            {
+                SeloConcluido.Background = (System.Windows.Media.Brush)FindResource("Erro");
+                IcConcluido.Data = (System.Windows.Media.Geometry)FindResource("IcX");
+            }
+            Mostrar(PaginaConcluido);
+        }
+
+        private void Abrir_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (_pastaInstalada != null)
+                    Process.Start(new ProcessStartInfo(Path.Combine(_pastaInstalada, ExeApp)) { UseShellExecute = true, WorkingDirectory = _pastaInstalada });
+            }
+            catch { }
+            Close();
+        }
+
+        private async void Remover_Click(object sender, RoutedEventArgs e)
+        {
+            Mostrar(PaginaProgresso);
+            TxtTituloProgresso.Text = "A remover…";
+            _ocupado = true;
+            var pasta = LerPastaInstalada() ?? AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
+            try
+            {
+                await Task.Run(() =>
+                {
+                    Progresso(20, "A remover os atalhos…");
+                    ApagarSeExistir(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), NomeApp + ".lnk"));
+                    ApagarSeExistir(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), NomeApp + ".lnk"));
+                    Progresso(55, "A remover o registo…");
+                    Registry.CurrentUser.DeleteSubKey(ChaveRegisto, false);
+                    Progresso(80, "A remover os ficheiros…");
+                    var exe = Path.Combine(pasta, ExeApp);
+                    ApagarSeExistir(exe);
+                    Progresso(100, "Concluído.");
+                });
+
+                // O desinstalador está dentro da pasta: um processo à parte apaga-a quando este terminar.
+                var cmd = "/c ping 127.0.0.1 -n 3 >nul & rd /s /q \"" + pasta + "\"";
+                Process.Start(new ProcessStartInfo("cmd.exe", cmd) { CreateNoWindow = true, UseShellExecute = false, WindowStyle = ProcessWindowStyle.Hidden });
+                MostrarFim(true, "Removido.", "O Vinovim Windows Format foi removido deste computador.");
+                BtnAbrir.Visibility = Visibility.Collapsed;
+            }
+            catch (Exception ex)
+            {
+                MostrarFim(false, "Não foi possível remover.", ex.Message + "\n\nSe a aplicação estiver aberta, feche-a e tente outra vez.");
+            }
+            finally
+            {
+                _ocupado = false;
+            }
+        }
+    }
+}

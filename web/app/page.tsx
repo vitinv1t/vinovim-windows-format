@@ -82,6 +82,31 @@ export default async function Inicio() {
       <main>
         <Hero release={release} />
 
+        <div className="wrap">
+          <Reveal className="numeros">
+            <div>
+              <b>0</b>
+              <span>pen-drives necessários</span>
+            </div>
+            <div>
+              <b>3</b>
+              <span>modos: formatar, reinstalar, reparar</span>
+            </div>
+            <div>
+              <b>
+                15<i>+</i>
+              </b>
+              <span>verificações antes de tocar no disco</span>
+            </div>
+            <div>
+              <b>
+                8<i>GB</i>
+              </b>
+              <span>de partição temporária, removida no fim</span>
+            </div>
+          </Reveal>
+        </div>
+
         <section id="como-funciona">
           <div className="wrap">
             <Reveal className="cab">
@@ -89,7 +114,9 @@ export default async function Inicio() {
                 <div className="rot">
                   <i /> Como funciona sem pen-drive
                 </div>
-                <h2>O pen-drive passa a ser uma partição.</h2>
+                <h2>
+                  O pen-drive passa a ser <em>uma partição.</em>
+                </h2>
               </div>
               <p>
                 Em vez de copiar o instalador para um pen-drive, a app guarda-o numa pequena partição do próprio disco e
@@ -107,38 +134,29 @@ export default async function Inicio() {
                 <div className="rot">
                   <i /> Três modos
                 </div>
-                <h2>Escolha o que o PC precisa.</h2>
+                <h2>
+                  Escolha o que <em>o PC precisa.</em>
+                </h2>
               </div>
               <p>Formatar do zero, reinstalar sem sair do Windows, ou só reparar. A app recomenda e explica cada um.</p>
             </Reveal>
-            <Reveal>
-              <table className="tabela">
-                <thead>
-                  <tr>
-                    <th>Modo</th>
-                    <th>O que faz</th>
-                    <th>Apaga</th>
-                    <th>Reinicia</th>
-                    <th>Precisa de ISO</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {MODOS.map((m) => (
-                    <tr key={m.nome}>
-                      <td>
-                        <b>{m.nome}</b>
-                        <span>{m.tag}</span>
-                      </td>
-                      <td>{m.oQue}</td>
-                      <td data-r="Apaga" className={m.apaga === "Nada" ? "nao" : "sim"}>
-                        {m.apaga}
-                      </td>
-                      <td data-r="Reinicia">{m.reinicia}</td>
-                      <td data-r="ISO">{m.iso}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <Reveal className="modos">
+              {MODOS.map((m, i) => (
+                <article key={m.nome} className={`modo ${i === 0 ? "dest" : ""}`}>
+                  {i === 0 && <span className="sel">Recomendado</span>}
+                  <div className="num">0{i + 1}</div>
+                  <h3>{m.nome}</h3>
+                  <p>{m.oQue}</p>
+                  <dl>
+                    <dt>Apaga</dt>
+                    <dd>{m.apaga}</dd>
+                    <dt>Reinicia</dt>
+                    <dd>{m.reinicia}</dd>
+                    <dt>Precisa de ISO</dt>
+                    <dd>{m.iso}</dd>
+                  </dl>
+                </article>
+              ))}
             </Reveal>
           </div>
         </section>
@@ -150,7 +168,9 @@ export default async function Inicio() {
                 <div className="rot">
                   <i /> Antes de mexer em nada
                 </div>
-                <h2>Diagnóstico primeiro, confirmação depois.</h2>
+                <h2>
+                  Diagnóstico primeiro, <em>confirmação depois.</em>
+                </h2>
               </div>
               <p>
                 Cria um ponto de restauro, mostra um registo em tempo real e só altera o disco depois de escrever FORMATAR.
@@ -158,9 +178,11 @@ export default async function Inicio() {
               </p>
             </Reveal>
             <div className="diag">
-              {VERIFICA.map((v, i) => (
-                <Reveal key={v.titulo} atraso={(i % 3) * 0.06}>
-                  <Icon nome={v.icone} tamanho={20} />
+              {VERIFICA.map((v) => (
+                <Reveal key={v.titulo}>
+                  <span className="i">
+                    <Icon nome={v.icone} tamanho={20} />
+                  </span>
                   <h3>{v.titulo}</h3>
                   <p>{v.texto}</p>
                 </Reveal>
@@ -174,6 +196,13 @@ export default async function Inicio() {
             <Reveal className="dl">
               <DownloadPainel release={release} />
             </Reveal>
+            <div className="nota">
+              <Icon nome="alert" tamanho={18} />
+              <p>
+                <b>Ainda sem assinatura digital.</b> O Windows pode mostrar o aviso do SmartScreen. Escolha &quot;Mais
+                informações&quot; e &quot;Executar mesmo assim&quot;, ou confirme o ficheiro com o SHA256SUMS.txt.
+              </p>
+            </div>
           </div>
         </section>
 
@@ -184,7 +213,9 @@ export default async function Inicio() {
                 <div className="rot">
                   <i /> Perguntas
                 </div>
-                <h2>Antes de formatar.</h2>
+                <h2>
+                  Antes de <em>formatar.</em>
+                </h2>
               </div>
               <p>
                 Não encontrou a resposta? Abra uma questão no <a href={`${GITHUB_URL}/issues`}>GitHub</a>.

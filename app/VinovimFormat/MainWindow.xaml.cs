@@ -170,9 +170,9 @@ public partial class MainWindow : Window
             var linha = new Grid { Margin = new Thickness(0, 0, 0, 4) };
             var fundo = new Border
             {
-                CornerRadius = new CornerRadius(8),
-                Padding = new Thickness(10, 9, 10, 9),
-                Background = atual ? (Brush)FindResource("Superficie2") : Brushes.Transparent,
+                CornerRadius = new CornerRadius(20),
+                Padding = new Thickness(14, 10, 14, 10),
+                Background = atual ? (Brush)FindResource("Destaque") : Brushes.Transparent,
             };
             var conteudo = new StackPanel { Orientation = Orientation.Horizontal };
             var icone = new ShapePath
@@ -181,15 +181,15 @@ public partial class MainWindow : Window
                 Data = (Geometry)FindResource(feito && !atual ? "IcCheck" : _iconesPassos[i]),
                 Width = 16, Height = 16,
                 Margin = new Thickness(0, 0, 12, 0),
-                Stroke = (Brush)FindResource(atual ? "Destaque" : feito ? "Ok" : "TextoMudo"),
+                Stroke = (Brush)FindResource(atual ? "SobreDestaque" : feito ? "Destaque" : "TextoMudo"),
             };
             conteudo.Children.Add(icone);
             conteudo.Children.Add(new TextBlock
             {
                 Text = _nomesPassos[i],
                 FontSize = 13.5,
-                FontWeight = atual ? FontWeights.SemiBold : FontWeights.Normal,
-                Foreground = (Brush)FindResource(atual ? "Texto" : feito ? "TextoFraco" : "TextoMudo"),
+                FontWeight = atual ? FontWeights.Bold : FontWeights.Normal,
+                Foreground = (Brush)FindResource(atual ? "SobreDestaque" : feito ? "TextoFraco" : "TextoMudo"),
             });
             fundo.Child = conteudo;
             linha.Children.Add(fundo);
@@ -626,8 +626,8 @@ public partial class MainWindow : Window
                 "O Windows vai ser reinstalado mantendo os ficheiros pessoais. Programas e definições vão ser removidos. O PC reinicia várias vezes: não o desligue.",
             _ => "A reparação não apaga ficheiros nem programas. Pode demorar 20 a 60 minutos; não desligue o PC até terminar.",
         };
-        AvisoApagar.Background = (Brush)new BrushConverter().ConvertFrom(Modo == ModoFormatacao.Reparar ? "#140078D4" : "#14F87171")!;
-        AvisoApagar.BorderBrush = (Brush)new BrushConverter().ConvertFrom(Modo == ModoFormatacao.Reparar ? "#400078D4" : "#40F87171")!;
+        AvisoApagar.Background = (Brush)new BrushConverter().ConvertFrom(Modo == ModoFormatacao.Reparar ? "#14D2FF3A" : "#14F87171")!;
+        AvisoApagar.BorderBrush = (Brush)new BrushConverter().ConvertFrom(Modo == ModoFormatacao.Reparar ? "#40D2FF3A" : "#40F87171")!;
 
         var iso = _iso is null ? "sem ISO" : $"{_iso.NomeWindows} {_iso.Versao} ({_iso.ArquiteturaNome})";
         var modo = Modo switch
@@ -794,11 +794,11 @@ public partial class MainWindow : Window
         TxtConcluidoTitulo.Text = titulo;
         TxtConcluidoTexto.Text = texto;
         var conv = new BrushConverter();
-        PainelConcluido.Background = (Brush)conv.ConvertFrom(sucesso ? "#144ADE80" : "#14F87171")!;
-        PainelConcluido.BorderBrush = (Brush)conv.ConvertFrom(sucesso ? "#404ADE80" : "#40F87171")!;
+        PainelConcluido.Background = (Brush)conv.ConvertFrom(sucesso ? "#14D2FF3A" : "#14F87171")!;
+        PainelConcluido.BorderBrush = (Brush)conv.ConvertFrom(sucesso ? "#40D2FF3A" : "#40F87171")!;
         IcConcluido.Data = (Geometry)FindResource(sucesso ? "IcCheck" : "IcX");
         IcConcluido.Stroke = (Brush)FindResource(sucesso ? "Ok" : "Erro");
-        ((Border)IcConcluido.Parent).Background = (Brush)conv.ConvertFrom(sucesso ? "#264ADE80" : "#26F87171")!;
+        ((Border)IcConcluido.Parent).Background = (Brush)conv.ConvertFrom(sucesso ? "#26D2FF3A" : "#26F87171")!;
         PainelConcluido.Visibility = Visibility.Visible;
         Animar(PainelConcluido);
     }

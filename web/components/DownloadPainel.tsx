@@ -23,9 +23,9 @@ export function DownloadPainel({ release: inicial }: { release: Release | null }
           <i /> Download
         </div>
         <h2>{release ? `Versão ${release.versao.replace(/^v/, "")}` : "Primeira versão a caminho"}</h2>
-        <p className="lead">Um único ficheiro .exe, sem instalação. Abra, aceite o pedido de administrador e siga os 4 passos.</p>
+        <p className="lead">Instalador com assistente, ou um único .exe portátil. Abra, aceite o pedido de administrador e siga os 4 passos.</p>
         <div className="acoes">
-          <DownloadButton release={release} alternativa />
+          <DownloadButton release={release} alternativa escuro />
         </div>
         {sha && release?.x64 && (
           <p className="cmdl">

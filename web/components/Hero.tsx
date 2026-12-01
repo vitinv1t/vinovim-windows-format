@@ -8,54 +8,81 @@ import type { Release } from "@/lib/release";
 import { useRelease } from "./useRelease";
 
 const entrar = (atraso: number) => ({
-  initial: { opacity: 0, y: 18 },
+  initial: { opacity: 0, y: 24 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, delay: atraso, ease: [0.22, 1, 0.36, 1] as const },
+  transition: { duration: 0.7, delay: atraso, ease: [0.22, 1, 0.36, 1] as const },
 });
+
+/** Cartão lima: o disco a ser dividido, a ideia central do produto. */
+function CartaoDisco() {
+  return (
+    <div className="cartao-disco">
+      <div className="topo">
+        <span>Disco 0</span>
+        <span>sem pen-drive</span>
+      </div>
+      <div className="peca" aria-hidden="true">
+        <div className="linha-disco">
+          <div className="pilula">C: Windows</div>
+          <div className="pilula b">VINOVIM_BOOT</div>
+        </div>
+      </div>
+      <div>
+        <div className="grande">
+          8<small>GB</small>
+        </div>
+        <p>de disco viram o instalador. Depois desaparecem sozinhos.</p>
+      </div>
+    </div>
+  );
+}
 
 export function Hero({ release: inicial }: { release: Release | null }) {
   const release = useRelease(inicial);
   return (
     <div className="hero">
-      <div className="grade" aria-hidden="true" />
       <div className="wrap">
-        <div className="topo">
+        <motion.div className="rot" {...entrar(0)}>
+          <i /> {release ? `${release.versao} · ` : ""}Windows 10 e Windows 11
+        </motion.div>
+        <motion.h1 {...entrar(0.05)}>
+          Formate o Windows. <em>Sem pen-drive.</em>
+        </motion.h1>
+
+        <motion.div className="sob" {...entrar(0.15)}>
           <div>
-            <motion.div className="rot" {...entrar(0)}>
-              <i /> {release ? `${release.versao} · ` : ""}Windows 10 e Windows 11
-            </motion.div>
-            <motion.h1 {...entrar(0.05)}>Formate o Windows sem pen-drive.</motion.h1>
-          </div>
-          <motion.div className="lado" {...entrar(0.15)}>
             <p className="lead">
               Para quem não tem pen-drive ou tem o &quot;Repor este PC&quot; avariado. A app prepara o instalador oficial da
               Microsoft no próprio disco e arranca diretamente nele.
             </p>
-            <div className="acoes">
-              <DownloadButton release={release} />
-              <a className="btn" href="#como-funciona">
-                Como funciona
-                <Icon nome="arrowRight" tamanho={16} />
-              </a>
-            </div>
             <div className="meta">
               <span>
                 <b>Gratuito</b> e sem anúncios
               </span>
               <span>
-                <b>Sem instalação</b>, um só ficheiro
+                <b>Instalador</b> ou .exe portátil
               </span>
               <span>
                 <b>Código aberto</b>
               </span>
             </div>
-          </motion.div>
-        </div>
+          </div>
+          <div className="acoes">
+            <DownloadButton release={release} />
+            <a className="btn" href="#como-funciona">
+              Como funciona
+              <Icon nome="arrowRight" tamanho={16} />
+            </a>
+          </div>
+        </motion.div>
+
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          className="palco"
+          initial={{ opacity: 0, y: 48 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
         >
+          <CartaoDisco />
           <AppPreview />
         </motion.div>
       </div>
