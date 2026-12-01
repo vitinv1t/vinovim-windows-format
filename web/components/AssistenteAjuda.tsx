@@ -6,7 +6,6 @@ import { useIdioma } from "./Idioma";
 import { EXTRA, ITENS, SEM_RESPOSTA, procurar, type Item, type L4 } from "@/lib/ajudaBase";
 import { Logo } from "./Icon";
 import { VozBrilho } from "./VozBrilho";
-import { GITHUB_URL } from "@/lib/config";
 
 const T: Record<string, L4> = {
   ph: { "pt-PT": "Pergunte sobre a Vinovim Windows Format", en: "Ask about Vinovim Windows Format", es: "Pregunta sobre Vinovim Windows Format", "pt-BR": "Pergunte sobre o Vinovim Windows Format" },
@@ -183,10 +182,7 @@ function Voto({ voto, onVotar }: { voto?: "up" | "down"; onVotar: (v: "up" | "do
               T.obrigado[idioma]
             ) : (
               <>
-                {T.pena[idioma]}{" "}
-                <a href={`${GITHUB_URL}/issues/new/choose`} target="_blank" rel="noreferrer">
-                  {T.abrir[idioma]}
-                </a>
+                {T.pena[idioma]}
               </>
             )}
           </motion.span>
@@ -610,11 +606,6 @@ export function AssistenteAjuda() {
                               if (novo) registar({ tipo: "voto", voto: novo, tema: m.tema, pergunta: novo === "down" ? m.q : undefined, idioma });
                             }}
                           />}
-                        {m.sem && (
-                          <a className="rel-gh" href={`${GITHUB_URL}/issues/new/choose`} target="_blank" rel="noreferrer">
-                            {T.abrir[idioma]} ↗
-                          </a>
-                        )}
                       </>
                     )}
                   </div>

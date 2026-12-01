@@ -15,3 +15,6 @@ export const ECOSSISTEMA = [
   { nome: "Bot Discord", url: "https://vinovimdiscord.vercel.app" },
   { nome: "Windows Format", url: "/" },
 ] as const;
+
+/** Enquanto for true, o site não mostra downloads nem ligações para o GitHub (apresentação privada). */
+export const EM_BREVE = true;

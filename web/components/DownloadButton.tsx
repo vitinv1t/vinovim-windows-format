@@ -5,6 +5,7 @@ import { Icon } from "./Icon";
 import { useT } from "./Idioma";
 import type { Release } from "@/lib/release";
 import { useRelease } from "./useRelease";
+import { EM_BREVE } from "@/lib/config";
 
 type NavegadorComUA = Navigator & {
   userAgentData?: { getHighEntropyValues(dicas: string[]): Promise<{ architecture?: string; bitness?: string }> };
@@ -45,6 +46,14 @@ export function DownloadButton({ release: inicial, alternativa = false, escuro =
       .then((v) => setArm(v.architecture === "arm"))
       .catch(() => {});
   }, []);
+
+  if (EM_BREVE) {
+    return (
+      <span className={`btn ${escuro ? "k" : "p"} embreve`} aria-disabled="true">
+        {t("Em breve")}
+      </span>
+    );
+  }
 
   if (!release || !(release.setupX64 || release.setupArm64 || release.x64 || release.arm64)) {
     return (
