@@ -20,7 +20,7 @@ const ETAPAS: { titulo: string; texto: string; cmd: string; disco: Segmento[] }[
     cmd: "Resize-Partition · New-Partition VINOVIM_BOOT · robocopy",
     disco: [
       { id: "c", classe: "win", titulo: "C:", sub: "Windows atual", largura: 90 },
-      { id: "b", classe: "boot", titulo: "VINOVIM_BOOT", sub: "instalador", largura: 10 },
+      { id: "b", classe: "boot", titulo: "V:", sub: "instalador", largura: 10 },
     ],
   },
   {
@@ -29,7 +29,7 @@ const ETAPAS: { titulo: string; texto: string; cmd: string; disco: Segmento[] }[
     cmd: "bcdedit ramdisk=[V:]\\sources\\boot.wim · /bootsequence",
     disco: [
       { id: "c", classe: "livre", titulo: "Espaço livre", sub: "C: apagado no instalador", largura: 90 },
-      { id: "b", classe: "boot", titulo: "VINOVIM_BOOT", sub: "em uso", largura: 10 },
+      { id: "b", classe: "boot", titulo: "V:", sub: "em uso", largura: 10 },
     ],
   },
   {
