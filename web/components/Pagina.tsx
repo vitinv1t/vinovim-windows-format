@@ -10,6 +10,7 @@ import { rasgado } from "@/lib/rasgado";
 import { Icon, LogoPilula, type NomeIcone } from "./Icon";
 import { Reveal } from "./Reveal";
 import { BotaoLuz } from "./BotaoLuz";
+import { Mosaico } from "./Mosaico";
 import { Intro } from "./Intro";
 import { Gigante } from "./Gigante";
 import { Comandos } from "./Comandos";
@@ -256,11 +257,14 @@ export function Pagina({ release }: { release: Release | null }) {
               </p>
             </Reveal>
             <Reveal className="ed-ajuda-cta">
-              <div className="ed-ajuda-fundo" aria-hidden="true" />
+              <Mosaico />
               <div className="ed-ajuda-c">
                 <LogoPilula />
-                <p>{t("Tudo num só sítio: assistente por texto e voz, e guias passo a passo.")}</p>
-                <BotaoLuz onClick={() => { window.location.href = "/ajuda"; }}>{t("Abrir a Ajuda")}</BotaoLuz>
+                <div className="ed-ajuda-base">
+                  <h3>{t("Tudo num só sítio.")}</h3>
+                  <p>{t("Assistente por texto e voz, e guias passo a passo.")}</p>
+                  <BotaoLuz onClick={() => { window.location.href = "/ajuda"; }}>{t("Abrir a Ajuda")}</BotaoLuz>
+                </div>
               </div>
             </Reveal>
           </div>
