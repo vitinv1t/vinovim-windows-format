@@ -861,3 +861,13 @@ footer { position: relative; z-index: 2; margin-top: -26px; }
 .ed-ajuda-base p { font-family: var(--font-geist-sans), sans-serif; font-size: 16px; line-height: 1.45; max-width: 34ch; color: rgba(255, 255, 255, 0.9); }
 .ed-ajuda-c .vv-pilula { padding: 10px 22px 10px 16px; }
 .ed-ajuda-c .vv-pilula svg { width: 34px; height: 34px; }
+/* v10: entrada ao estilo do vídeo (painel cobalto com esfera em meio-tom e orla de blocos), conteúdo ao centro */
+.ed-ajuda-cta { overflow: visible; background: transparent; border-radius: 0; min-height: clamp(420px, 52vw, 600px); margin: 0 -64px; }
+@media (max-width: 700px) { .ed-ajuda-cta { margin: 0 -30px; } }
+.ed-mosaico { image-rendering: auto; pointer-events: none; }
+.ed-ajuda-c { align-items: center; justify-content: center; text-align: center; padding: 64px; gap: 22px; }
+@media (max-width: 700px) { .ed-ajuda-c { padding: 30px; } }
+.ed-ajuda-base { align-items: center; max-width: 640px; }
+.ed-ajuda-base h3 { font-size: clamp(38px, 5.6vw, 80px); }
+.ed-ajuda-base p { max-width: 38ch; }
+.ed-ajuda-c .vv-pilula { margin-bottom: 8px; }
