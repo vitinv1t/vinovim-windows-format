@@ -1,5 +1,5 @@
 import { infoIdioma, type Idioma } from "./i18n";
-import { GITHUB_REPO, GITHUB_URL } from "./config";
+import { GITHUB_REPO, GITHUB_URL, SUPABASE_ANON_KEY, SUPABASE_URL } from "./config";
 
 export type Artefacto = { nome: string; url: string; tamanho: number };
 
@@ -12,7 +12,7 @@ export type Release = {
   setupX64?: Artefacto;
   setupArm64?: Artefacto;
   sha256sums?: Artefacto;
-  /** Total de transferências dos instaladores em todas as versões (da API do GitHub). */
+  /** Total de transferências contadas pelo site, sem repetir o mesmo browser. */
   transferencias?: number;
 };
 
@@ -49,13 +49,19 @@ function cabecalhosGitHub() {
   return headers;
 }
 
-/** Soma as transferências dos .exe de todas as versões (cache de 1 hora). */
+/** Total de transferências contadas pelo site (no máximo uma por browser e por versão). Cache de 1 hora. */
 async function contarTransferencias(): Promise<number | undefined> {
+  const url = SUPABASE_URL;
+  const chave = SUPABASE_ANON_KEY;
   try {
-    const r = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases?per_page=100`, { headers: cabecalhosGitHub(), next: { revalidate: 3600 } });
+    const r = await fetch(`${url}/rest/v1/rpc/winformat_downloads_total`, {
+      method: "POST",
+      headers: { apikey: chave, Authorization: `Bearer ${chave}`, "Content-Type": "application/json" },
+      body: "{}",
+      next: { revalidate: 3600 },
+    });
     if (!r.ok) return undefined;
-    const lista = (await r.json()) as { assets: AssetGitHub[] }[];
-    return lista.reduce((t, rel) => t + rel.assets.filter((a) => a.name.toLowerCase().endsWith(".exe")).reduce((x, a) => x + (a.download_count ?? 0), 0), 0);
+    return Number(await r.json());
   } catch {
     return undefined;
   }
