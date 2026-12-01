@@ -41,13 +41,16 @@ public partial class MainWindow : Window
     private long _bytesUltimaAmostra;
     private double _velocidade;
     private Atualizacao? _atualizacao;
+    private bool _procurouIso;
+    private string? _isoEncontrada;
     private List<FaseExecucao> _fases = new();
 
     public MainWindow()
     {
         InitializeComponent();
         var versao = UpdateService.VersaoAtual;
-        TxtVersao.Text = $"Versão {versao.Major}.{versao.Minor}.{Math.Max(0, versao.Build)}\nRegisto: {IOPath.GetFileName(_log.Arquivo)}";
+        TxtVersao.Text = $"Versão {versao.Major}.{versao.Minor}.{Math.Max(0, versao.Build)}";
+        BtnDesinstalar.Visibility = UpdateService.CaminhoDesinstalador() is null ? Visibility.Collapsed : Visibility.Visible;
         _log.NovaLinha += linha => Dispatcher.InvokeAsync(() =>
         {
             TxtLog.AppendText(linha + Environment.NewLine);
@@ -152,13 +155,78 @@ public partial class MainWindow : Window
     {
         _atualizacao = await UpdateService.VerificarAsync();
         if (_atualizacao is null) return;
-        TxtAtualizacao.Text = $"Versão {_atualizacao.Etiqueta} disponível";
+        TxtAtualizacao.Text = $"A versão {_atualizacao.Etiqueta} já está disponível";
         PainelAtualizacao.Visibility = Visibility.Visible;
         Animar(PainelAtualizacao);
         _log.Info($"Há uma versão nova: {_atualizacao.Etiqueta}.");
     }
 
-    private void BtnAtualizar_Click(object sender, RoutedEventArgs e) => Abrir(_atualizacao?.Pagina ?? UpdateService.Site);
+    /// <summary>Descarrega o instalador da versão nova, abre-o em modo de atualização e fecha esta app.</summary>
+    private async void BtnAtualizar_Click(object sender, RoutedEventArgs e)
+    {
+        var nova = _atualizacao;
+        if (nova is null) return;
+        if (_ocupado || _execucaoIniciada)
+        {
+            MessageBox.Show("Há uma operação em curso. Atualize quando terminar.", "Vinovim Windows Format", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        if (nova.InstaladorUrl is null)
+        {
+            Abrir(nova.Pagina);
+            return;
+        }
+
+        BtnAtualizar.IsEnabled = false;
+        BarraAtualizacao.Value = 0;
+        BarraAtualizacao.Visibility = Visibility.Visible;
+        TxtAtualizacao.Text = "A descarregar a atualização…";
+        try
+        {
+            var progresso = new Progress<double>(p => BarraAtualizacao.Value = p);
+            var instalador = await UpdateService.BaixarInstaladorAsync(nova, progresso);
+            _log.Info("Atualização descarregada: " + instalador);
+            TxtAtualizacao.Text = "A abrir o instalador…";
+            Process.Start(new ProcessStartInfo(instalador, "/update") { UseShellExecute = true });
+            _fechar = true;
+            if (_caminhoIso is not null && !_setupIniciado)
+            {
+                try { await IsoService.DesmontarAsync(_caminhoIso); } catch { }
+            }
+            Close();
+        }
+        catch (Exception ex)
+        {
+            _log.Info("Falha na atualização: " + ex.Message);
+            BarraAtualizacao.Visibility = Visibility.Collapsed;
+            BtnAtualizar.IsEnabled = true;
+            TxtAtualizacao.Text = "Não foi possível atualizar. Tente outra vez ou use o site.";
+        }
+    }
+
+    private void BtnDesinstalar_Click(object sender, RoutedEventArgs e)
+    {
+        var desinstalador = UpdateService.CaminhoDesinstalador();
+        if (desinstalador is null) return;
+        if (_ocupado || _execucaoIniciada)
+        {
+            MessageBox.Show("Há uma operação em curso. Desinstale quando terminar.", "Vinovim Windows Format", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        var r = MessageBox.Show("Remover o Vinovim Windows Format deste computador?\n\nNão altera o Windows nem os seus ficheiros.",
+            "Vinovim Windows Format", MessageBoxButton.YesNo, MessageBoxImage.Question);
+        if (r != MessageBoxResult.Yes) return;
+        try
+        {
+            Process.Start(new ProcessStartInfo(desinstalador, "/uninstall") { UseShellExecute = true });
+            _fechar = true;
+            Close();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Não foi possível abrir o desinstalador: " + ex.Message, "Vinovim Windows Format", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
 
     private void DesenharPassos()
     {
@@ -170,9 +238,9 @@ public partial class MainWindow : Window
             var linha = new Grid { Margin = new Thickness(0, 0, 0, 4) };
             var fundo = new Border
             {
-                CornerRadius = new CornerRadius(20),
-                Padding = new Thickness(14, 10, 14, 10),
-                Background = atual ? (Brush)FindResource("Destaque") : Brushes.Transparent,
+                CornerRadius = new CornerRadius(12),
+                Padding = new Thickness(14, 12, 14, 12),
+                Background = atual ? (Brush)FindResource("DestaqueFundo") : Brushes.Transparent,
             };
             var conteudo = new StackPanel { Orientation = Orientation.Horizontal };
             var icone = new ShapePath
@@ -180,16 +248,16 @@ public partial class MainWindow : Window
                 Style = (Style)FindResource("Icone"),
                 Data = (Geometry)FindResource(feito && !atual ? "IcCheck" : _iconesPassos[i]),
                 Width = 16, Height = 16,
-                Margin = new Thickness(0, 0, 12, 0),
-                Stroke = (Brush)FindResource(atual ? "SobreDestaque" : feito ? "Destaque" : "TextoMudo"),
+                Margin = new Thickness(0, 0, 14, 0),
+                Stroke = (Brush)FindResource(atual ? "DestaqueTexto" : feito ? "Ok" : "TextoMudo"),
             };
             conteudo.Children.Add(icone);
             conteudo.Children.Add(new TextBlock
             {
                 Text = _nomesPassos[i],
-                FontSize = 13.5,
-                FontWeight = atual ? FontWeights.Bold : FontWeights.Normal,
-                Foreground = (Brush)FindResource(atual ? "SobreDestaque" : feito ? "TextoFraco" : "TextoMudo"),
+                FontSize = 14,
+                FontWeight = atual ? FontWeights.SemiBold : FontWeights.Normal,
+                Foreground = (Brush)FindResource(atual ? "Texto" : feito ? "TextoFraco" : "TextoMudo"),
             });
             fundo.Child = conteudo;
             linha.Children.Add(fundo);
@@ -258,20 +326,58 @@ public partial class MainWindow : Window
 
     // ───────────────────────── 1. Diagnóstico ─────────────────────────
 
+    private void MostrarEstado(string titulo, string detalhe, string? icone, string corIcone, string corFundo)
+    {
+        TxtEstadoTitulo.Text = titulo;
+        TxtResumo.Text = detalhe;
+        var conv = new BrushConverter();
+        CirculoEstado.Background = (Brush)conv.ConvertFrom(corFundo)!;
+        IcAnalisar.Visibility = icone is null ? Visibility.Visible : Visibility.Collapsed;
+        IcEstado.Visibility = icone is null ? Visibility.Collapsed : Visibility.Visible;
+        if (icone is not null)
+        {
+            IcEstado.Data = (Geometry)FindResource(icone);
+            IcEstado.Stroke = (Brush)FindResource(corIcone);
+        }
+    }
+
+    private void BtnVerTestes_Click(object sender, RoutedEventArgs e)
+    {
+        var mostrar = PainelListaDiag.Visibility != Visibility.Visible;
+        PainelListaDiag.Visibility = mostrar ? Visibility.Visible : Visibility.Collapsed;
+        BtnVerTestes.Content = mostrar ? "Ocultar os testes" : "Ver os testes";
+        if (mostrar) Animar(PainelListaDiag);
+    }
+
     private async Task DiagnosticarAsync()
     {
         Ocupado(true);
         _diagnosticoOk = false;
         ListaDiagnostico.ItemsSource = null;
-        TxtResumo.Text = "A analisar o computador…";
+        BtnVerTestes.Visibility = Visibility.Collapsed;
+        PainelListaDiag.Visibility = Visibility.Collapsed;
+        MostrarEstado("A analisar o computador…", "Isto demora poucos segundos.", null, "DestaqueTexto", "#1F0078D4");
         try
         {
             var (info, verificacoes) = await SystemChecks.ExecutarAsync();
             _sistema = info;
             ListaDiagnostico.ItemsSource = verificacoes;
-            TxtResumo.Text = info.Resumo;
             _diagnosticoOk = verificacoes.All(v => v.Status != CheckStatus.Erro);
             foreach (var v in verificacoes) _log.Info($"[{v.Status}] {v.Titulo}: {v.Detalhe}");
+
+            var erros = verificacoes.Count(v => v.Status == CheckStatus.Erro);
+            var avisos = verificacoes.Count(v => v.Status == CheckStatus.Aviso);
+            if (erros > 0)
+                MostrarEstado(erros == 1 ? "É preciso resolver 1 problema" : $"É preciso resolver {erros} problemas", info.Resumo, "IcX", "Erro", "#24F87171");
+            else if (avisos > 0)
+                MostrarEstado(avisos == 1 ? "Tudo pronto, com 1 aviso" : $"Tudo pronto, com {avisos} avisos", info.Resumo, "IcAlert", "Aviso", "#24FBBF24");
+            else
+                MostrarEstado("O seu PC está pronto", info.Resumo, "IcCheck", "Ok", "#244ADE80");
+
+            BtnVerTestes.Visibility = Visibility.Visible;
+            var abrir = erros > 0 || avisos > 0;
+            PainelListaDiag.Visibility = abrir ? Visibility.Visible : Visibility.Collapsed;
+            BtnVerTestes.Content = abrir ? "Ocultar os testes" : "Ver os testes";
 
             var chave = info.ChaveFirmware ?? (info.ChaveParcial is null ? null : $"XXXXX-XXXXX-XXXXX-XXXXX-{info.ChaveParcial}");
             PainelChave.Visibility = chave is null ? Visibility.Collapsed : Visibility.Visible;
@@ -284,7 +390,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            TxtResumo.Text = "Não foi possível concluir o diagnóstico: " + ex.Message;
+            MostrarEstado("Não foi possível analisar o PC", ex.Message, "IcX", "Erro", "#24F87171");
             _log.Info("Erro no diagnóstico: " + ex);
         }
         finally { Ocupado(false); }
@@ -302,7 +408,7 @@ public partial class MainWindow : Window
         var dlg = new SaveFileDialog { FileName = "Chave-Windows.txt", Filter = "Texto (*.txt)|*.txt" };
         if (dlg.ShowDialog(this) != true) return;
         File.WriteAllText(dlg.FileName,
-            $"Vinovim Windows Format · {DateTime.Now:g}\r\n{_sistema?.NomeProduto} {_sistema?.EdicaoAmigavel}\r\nChave: {TxtChave.Text}\r\n" +
+            $"Vinovim Windows Format · {DateTime.Now:g}\r\n{_sistema?.NomeSistema}\r\nChave: {TxtChave.Text}\r\n" +
             "Se a chave aparece com X, é uma licença digital: volta a ativar sozinha com a mesma conta/hardware.\r\n");
         if (BackupService.EstaNoDiscoDoSistema(dlg.FileName))
             MessageBox.Show("Guardou no disco do Windows, que vai ser apagado. Copie o ficheiro para o telemóvel, a nuvem ou outro disco.",
@@ -359,6 +465,69 @@ public partial class MainWindow : Window
             CmbVersao.SelectedIndex = _sistema is { IsWindows11: false } && !ArmPc ? 1 : 0;
         }
         if (_iso is not null && _sistema is not null) MostrarCompatibilidade();
+        if (_caminhoIso is null && !_procurouIso) _ = ProcurarIsoLocalAsync();
+    }
+
+    /// <summary>Procura ISOs do Windows já descarregadas (Transferências, Ambiente de trabalho, Documentos e discos extra).</summary>
+    private static List<FileInfo> ProcurarIsosLocais()
+    {
+        var pastas = new List<string>();
+        void Juntar(string? p) { if (!string.IsNullOrWhiteSpace(p) && Directory.Exists(p)) pastas.Add(p); }
+        var perfil = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        Juntar(IOPath.Combine(perfil, "Downloads"));
+        Juntar(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory));
+        Juntar(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments));
+        try
+        {
+            var sistema = IOPath.GetPathRoot(Environment.SystemDirectory);
+            foreach (var d in DriveInfo.GetDrives())
+                if (d.IsReady && (d.DriveType == DriveType.Fixed || d.DriveType == DriveType.Removable) && !string.Equals(d.RootDirectory.FullName, sistema, StringComparison.OrdinalIgnoreCase))
+                    Juntar(d.RootDirectory.FullName);
+        }
+        catch { /* sem discos extra */ }
+
+        var achadas = new List<FileInfo>();
+        foreach (var pasta in pastas.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            try
+            {
+                foreach (var f in new DirectoryInfo(pasta).EnumerateFiles("*.iso", System.IO.SearchOption.TopDirectoryOnly))
+                    if (f.Length is > 3L * 1024 * 1024 * 1024 and < 16L * 1024 * 1024 * 1024) achadas.Add(f);
+            }
+            catch { /* pasta sem acesso */ }
+        }
+        return achadas
+            .OrderByDescending(f => f.Name.Contains("win", StringComparison.OrdinalIgnoreCase))
+            .ThenByDescending(f => f.LastWriteTime)
+            .ToList();
+    }
+
+    private async Task ProcurarIsoLocalAsync()
+    {
+        _procurouIso = true;
+        try
+        {
+            var achadas = await Task.Run(ProcurarIsosLocais);
+            if (achadas.Count == 0 || _caminhoIso is not null) return;
+            var melhor = achadas[0];
+            _isoEncontrada = melhor.FullName;
+            var extra = achadas.Count > 1 ? $" (e mais {achadas.Count - 1})" : "";
+            TxtIsoEncontrada.Text = $"{melhor.Name} · {melhor.Length / 1024d / 1024 / 1024:0.0} GB · em {melhor.DirectoryName}{extra}";
+            PainelIsoEncontrada.Visibility = Visibility.Visible;
+            Animar(PainelIsoEncontrada);
+            _log.Info($"ISO encontrada neste PC: {melhor.FullName}");
+        }
+        catch (Exception ex)
+        {
+            _log.Info("Procura de ISO: " + ex.Message);
+        }
+    }
+
+    private async void BtnUsarIsoEncontrada_Click(object sender, RoutedEventArgs e)
+    {
+        if (_isoEncontrada is null || !File.Exists(_isoEncontrada)) { PainelIsoEncontrada.Visibility = Visibility.Collapsed; return; }
+        PainelIsoEncontrada.Visibility = Visibility.Collapsed;
+        await CarregarIsoAsync(_isoEncontrada);
     }
 
     private static void Abrir(string url) => Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
@@ -396,7 +565,9 @@ public partial class MainWindow : Window
         if (dlg.ShowDialog(this) != true) return;
         var pasta = dlg.FolderName;
 
-        var livre = new DriveInfo(IOPath.GetPathRoot(pasta)!).AvailableFreeSpace;
+        long livre;
+        try { livre = new DriveInfo(IOPath.GetPathRoot(pasta)!).AvailableFreeSpace; }
+        catch { livre = long.MaxValue; /* pasta de rede: deixa o download decidir */ }
         if (livre < 8L * 1024 * 1024 * 1024)
         {
             MessageBox.Show($"Só há {livre / 1024d / 1024 / 1024:0.0} GB livres nesse disco. A ISO precisa de cerca de 8 GB.",
@@ -464,8 +635,12 @@ public partial class MainWindow : Window
             BarraDownload.Value = 100;
             TxtProgressoDownload.Text = "Download concluído. A verificar a ISO…";
             _log.Info("ISO descarregada: " + destino);
-            if (_sistema is not null)
-                _sistema.EspacoLivre = new DriveInfo(IOPath.GetPathRoot(Environment.SystemDirectory)!).AvailableFreeSpace;
+            try
+            {
+                if (_sistema is not null)
+                    _sistema.EspacoLivre = new DriveInfo(IOPath.GetPathRoot(Environment.SystemDirectory)!).AvailableFreeSpace;
+            }
+            catch { /* mantém o valor do diagnóstico */ }
             await CarregarIsoAsync(destino);
         }
         else
@@ -626,8 +801,8 @@ public partial class MainWindow : Window
                 "O Windows vai ser reinstalado mantendo os ficheiros pessoais. Programas e definições vão ser removidos. O PC reinicia várias vezes: não o desligue.",
             _ => "A reparação não apaga ficheiros nem programas. Pode demorar 20 a 60 minutos; não desligue o PC até terminar.",
         };
-        AvisoApagar.Background = (Brush)new BrushConverter().ConvertFrom(Modo == ModoFormatacao.Reparar ? "#14D2FF3A" : "#14F87171")!;
-        AvisoApagar.BorderBrush = (Brush)new BrushConverter().ConvertFrom(Modo == ModoFormatacao.Reparar ? "#40D2FF3A" : "#40F87171")!;
+        AvisoApagar.Background = (Brush)new BrushConverter().ConvertFrom(Modo == ModoFormatacao.Reparar ? "#140078D4" : "#14F87171")!;
+        AvisoApagar.BorderBrush = (Brush)new BrushConverter().ConvertFrom(Modo == ModoFormatacao.Reparar ? "#400078D4" : "#40F87171")!;
 
         var iso = _iso is null ? "sem ISO" : $"{_iso.NomeWindows} {_iso.Versao} ({_iso.ArquiteturaNome})";
         var modo = Modo switch
@@ -639,7 +814,7 @@ public partial class MainWindow : Window
         PreencherResumo(new (string, string)[]
         {
             ("Modo", modo),
-            ("Este PC", $"{s.NomeProduto} {s.EdicaoAmigavel} {s.VersaoExibicao} · {s.Arquitetura}"),
+            ("Este PC", $"{s.NomeSistema} {s.VersaoExibicao} · {s.Arquitetura}"),
             ("Imagem ISO", iso),
             ("Disco do Windows", $"{s.UnidadeSistema} · {s.EspacoLivreGb:0.0} GB livres"),
             ("Antes de começar", "Ponto de restauro do sistema" + (s.BitLocker == BitLockerEstado.Ligado && Modo != ModoFormatacao.Reparar ? " e BitLocker suspenso" : "")),
@@ -794,11 +969,11 @@ public partial class MainWindow : Window
         TxtConcluidoTitulo.Text = titulo;
         TxtConcluidoTexto.Text = texto;
         var conv = new BrushConverter();
-        PainelConcluido.Background = (Brush)conv.ConvertFrom(sucesso ? "#14D2FF3A" : "#14F87171")!;
-        PainelConcluido.BorderBrush = (Brush)conv.ConvertFrom(sucesso ? "#40D2FF3A" : "#40F87171")!;
+        PainelConcluido.Background = (Brush)conv.ConvertFrom(sucesso ? "#144ADE80" : "#14F87171")!;
+        PainelConcluido.BorderBrush = (Brush)conv.ConvertFrom(sucesso ? "#404ADE80" : "#40F87171")!;
         IcConcluido.Data = (Geometry)FindResource(sucesso ? "IcCheck" : "IcX");
         IcConcluido.Stroke = (Brush)FindResource(sucesso ? "Ok" : "Erro");
-        ((Border)IcConcluido.Parent).Background = (Brush)conv.ConvertFrom(sucesso ? "#26D2FF3A" : "#26F87171")!;
+        ((Border)IcConcluido.Parent).Background = (Brush)conv.ConvertFrom(sucesso ? "#264ADE80" : "#26F87171")!;
         PainelConcluido.Visibility = Visibility.Visible;
         Animar(PainelConcluido);
     }

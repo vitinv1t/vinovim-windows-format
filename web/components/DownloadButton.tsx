@@ -36,7 +36,7 @@ export function DownloadButton({ release: inicial, alternativa = false, escuro =
       .catch(() => {});
   }, []);
 
-  if (!release?.x64) {
+  if (!release || !(release.setupX64 || release.setupArm64 || release.x64 || release.arm64)) {
     return (
       <a className={`btn ${escuro ? "k" : "p"}`} aria-disabled="true">
         <Icon nome="download" />
@@ -46,9 +46,10 @@ export function DownloadButton({ release: inicial, alternativa = false, escuro =
   }
 
   // Instalador (se existir) é o principal; o .exe portátil fica como alternativa.
-  const portatil = arm && release.arm64 ? release.arm64 : release.x64;
-  const instalador = arm && release.setupArm64 ? release.setupArm64 : release.setupX64;
+  const portatil = (arm && release.arm64 ? release.arm64 : release.x64) ?? release.arm64;
+  const instalador = (arm && release.setupArm64 ? release.setupArm64 : release.setupX64) ?? release.setupArm64;
   const principal = instalador ?? portatil;
+  if (!principal) return null;
   const ehArm = principal === release.arm64 || principal === release.setupArm64;
 
   return (
@@ -60,7 +61,7 @@ export function DownloadButton({ release: inicial, alternativa = false, escuro =
           {instalador ? "Instalador" : ehArm ? "ARM64" : "x64"} · {tamanhoMb(principal.tamanho)}
         </small>
       </a>
-      {alternativa && instalador && (
+      {alternativa && instalador && portatil && (
         <a className="btn" href={portatil.url} onClick={() => contar(ehArm ? "arm64" : "x64")}>
           Versão portátil
           <small>{tamanhoMb(portatil.tamanho)}</small>

@@ -72,8 +72,8 @@ export function Icon({ nome, tamanho = 18, className }: { nome: NomeIcone; taman
 export function Logo({ tamanho = 26 }: { tamanho?: number }) {
   return (
     <svg width={tamanho} height={tamanho} viewBox="0 0 96 96" aria-hidden="true">
-      <rect width="96" height="96" rx="26" fill="#D2FF3A" />
-      <path d="M19 27 H38 L48 51 L58 27 H77 L56 73 H40 Z" fill="#0A0A0A" stroke="#0A0A0A" strokeWidth="5" strokeLinejoin="round" />
+      <rect width="96" height="96" rx="26" fill="#0078D4" />
+      <path d="M19 27 H38 L48 51 L58 27 H77 L56 73 H40 Z" fill="#fff" stroke="#fff" strokeWidth="5" strokeLinejoin="round" />
     </svg>
   );
 }

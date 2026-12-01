@@ -74,8 +74,8 @@
 
           <StackPanel Grid.Row="2">
             <TextBlock Text="Formate o Windows." Foreground="{StaticResource SobreDestaque}" FontFamily="{StaticResource FonteTitulo}" FontSize="34" FontWeight="ExtraBold" LineHeight="36" TextWrapping="Wrap"/>
-            <TextBlock Text="Sem pen-drive." Foreground="#8C0A0A0A" FontFamily="{StaticResource FonteTitulo}" FontSize="34" FontWeight="ExtraBold" LineHeight="36"/>
-            <TextBlock x:Name="TxtVersao" Foreground="#990A0A0A" FontSize="12.5" FontWeight="SemiBold" Margin="0,22,0,0"/>
+            <TextBlock Text="Sem pen-drive." Foreground="#B3FFFFFF" FontFamily="{StaticResource FonteTitulo}" FontSize="34" FontWeight="ExtraBold" LineHeight="36"/>
+            <TextBlock x:Name="TxtVersao" Foreground="#CCFFFFFF" FontSize="12.5" FontWeight="SemiBold" Margin="0,22,0,0"/>
           </StackPanel>
         </Grid>
       </Border>
@@ -121,6 +121,7 @@
             <StackPanel Grid.Row="1" Orientation="Horizontal">
               <Button x:Name="BtnInstalar" Content="Instalar" Style="{StaticResource Primario}" Width="160" Click="Instalar_Click"/>
               <Button x:Name="BtnPersonalizar" Content="Personalizar" Margin="10,0,0,0" Click="Personalizar_Click"/>
+              <Button x:Name="BtnDesinstalarExistente" Content="Desinstalar" Margin="10,0,0,0" Visibility="Collapsed" Click="DesinstalarExistente_Click"/>
             </StackPanel>
           </Grid>
 

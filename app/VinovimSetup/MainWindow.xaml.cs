@@ -18,6 +18,8 @@ namespace VinovimSetup
         private const string ChaveRegisto = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\VinovimWindowsFormat";
 
         private readonly bool _remover;
+        private readonly bool _atualizar;
+        private const string NomeRemocao = "Desinstalar " + NomeApp;
         private readonly string _versao;
         private string _pastaInstalada;
         private bool _ocupado;
@@ -31,6 +33,7 @@ namespace VinovimSetup
             TxtVersao.Text = "Versão " + _versao;
 
             _remover = Array.Exists(Environment.GetCommandLineArgs(), a => a.Equals("/uninstall", StringComparison.OrdinalIgnoreCase));
+            _atualizar = Array.Exists(Environment.GetCommandLineArgs(), a => a.Equals("/update", StringComparison.OrdinalIgnoreCase));
             TxtPasta.Text = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", NomeApp);
 
             if (_remover)
@@ -47,7 +50,15 @@ namespace VinovimSetup
                 TxtTituloBoasVindas.Text = "Atualizar o Vinovim Windows Format";
                 TxtTextoBoasVindas.Text = "Já está instalado neste computador. A atualização mantém a pasta e os atalhos.";
                 BtnInstalar.Content = "Atualizar";
+                BtnDesinstalarExistente.Visibility = Visibility.Visible;
+                if (_atualizar) Loaded += (s, e) => _ = Instalar(true);
             }
+        }
+
+        // Já instalado: o utilizador pode desinstalar a qualquer momento, a partir deste mesmo instalador.
+        private void DesinstalarExistente_Click(object sender, RoutedEventArgs e)
+        {
+            Mostrar(PaginaRemover);
         }
 
         private void Arrastar(object sender, MouseButtonEventArgs e)
@@ -103,7 +114,7 @@ namespace VinovimSetup
 
         private void InstalarOpcoes_Click(object sender, RoutedEventArgs e) => _ = Instalar();
 
-        private async Task Instalar()
+        private async Task Instalar(bool abrirNoFim = false)
         {
             var pasta = TxtPasta.Text.Trim();
             string erro = ValidarPasta(pasta);
@@ -117,6 +128,7 @@ namespace VinovimSetup
             TxtErroPasta.Visibility = Visibility.Collapsed;
 
             var ambiente = ChkAmbiente.IsChecked == true;
+            if (abrirNoFim) ambiente = File.Exists(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), NomeApp + ".lnk"));
             var iniciar = ChkIniciar.IsChecked == true;
             Mostrar(PaginaProgresso);
             _ocupado = true;
@@ -125,7 +137,8 @@ namespace VinovimSetup
             {
                 await Task.Run(() => Executar(pasta, ambiente, iniciar));
                 _pastaInstalada = pasta;
-                MostrarFim(true, "Instalado.", "O Vinovim Windows Format está pronto. Encontra-o no menu Iniciar" + (ambiente ? " e no ambiente de trabalho" : "") + ".");
+                if (abrirNoFim) { Abrir_Click(null, null); return; }
+                MostrarFim(true, "Instalado.", "O Vinovim Windows Format está pronto. Encontra-o no menu Iniciar" + (ambiente ? " e no ambiente de trabalho" : "") + ". Para desinstalar, use Aplicações instaladas ou o atalho \"" + NomeRemocao + "\" no menu Iniciar.");
             }
             catch (Exception ex)
             {
@@ -161,6 +174,8 @@ namespace VinovimSetup
 
         private void Executar(string pasta, bool ambiente, bool iniciar)
         {
+            Progresso(2, "A fechar a aplicação, se estiver aberta…");
+            FecharAppAberta();
             Progresso(4, "A preparar a pasta…");
             Directory.CreateDirectory(pasta);
 
@@ -191,7 +206,9 @@ namespace VinovimSetup
             Progresso(88, "A criar atalhos…");
             var inicio = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), NomeApp + ".lnk");
             var trabalho = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), NomeApp + ".lnk");
+            var removerLnk = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), NomeRemocao + ".lnk");
             if (iniciar) CriarAtalho(inicio, destino, pasta); else ApagarSeExistir(inicio);
+            CriarAtalho(removerLnk, Path.Combine(pasta, ExeRemocao), pasta, "/uninstall", NomeRemocao);
             if (ambiente) CriarAtalho(trabalho, destino, pasta); else ApagarSeExistir(trabalho);
 
             Progresso(95, "A registar no Windows…");
@@ -217,7 +234,19 @@ namespace VinovimSetup
             try { if (File.Exists(ficheiro)) File.Delete(ficheiro); } catch { }
         }
 
-        private static void CriarAtalho(string atalho, string alvo, string pasta)
+        private static void FecharAppAberta()
+        {
+            try
+            {
+                foreach (var p in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(ExeApp)))
+                {
+                    try { if (!p.WaitForExit(8000)) { p.Kill(); p.WaitForExit(4000); } } catch { }
+                }
+            }
+            catch { }
+        }
+
+        private static void CriarAtalho(string atalho, string alvo, string pasta, string argumentos = null, string descricao = null)
         {
             var tipo = Type.GetTypeFromProgID("WScript.Shell");
             if (tipo == null) return;
@@ -226,7 +255,8 @@ namespace VinovimSetup
             l.TargetPath = alvo;
             l.WorkingDirectory = pasta;
             l.IconLocation = alvo + ",0";
-            l.Description = NomeApp;
+            l.Description = descricao ?? NomeApp;
+            if (argumentos != null) l.Arguments = argumentos;
             l.Save();
         }
 
@@ -267,6 +297,8 @@ namespace VinovimSetup
                     Progresso(20, "A remover os atalhos…");
                     ApagarSeExistir(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), NomeApp + ".lnk"));
                     ApagarSeExistir(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), NomeApp + ".lnk"));
+                    ApagarSeExistir(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), NomeRemocao + ".lnk"));
+                    FecharAppAberta();
                     Progresso(55, "A remover o registo…");
                     Registry.CurrentUser.DeleteSubKey(ChaveRegisto, false);
                     Progresso(80, "A remover os ficheiros…");

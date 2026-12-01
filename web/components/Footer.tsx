@@ -1,5 +1,5 @@
-import { ECOSSISTEMA, GITHUB_URL } from "@/lib/config";
-import { Logo } from "./Icon";
+import { GITHUB_URL } from "@/lib/config";
+import { Icon, Logo } from "./Icon";
 
 export function Footer() {
   return (
@@ -7,18 +7,17 @@ export function Footer() {
       <div className="wrap">
         <div className="linhas">
           <a className="marca" href="/">
-            <Logo tamanho={26} />
+            <Logo tamanho={28} />
             Vinovim
           </a>
-          <nav aria-label="Projetos Vinovim">
-            {ECOSSISTEMA.map((p) => (
-              <a key={p.nome} href={p.url} className={p.url === "/" ? "atual" : undefined}>
-                {p.nome}
-              </a>
-            ))}
-          </nav>
           <span className="e" />
-          <a href={GITHUB_URL}>Código no GitHub</a>
+          <a className="lig p" href="#download">
+            Windows Format
+          </a>
+          <a className="lig" href={GITHUB_URL}>
+            Código no GitHub
+            <Icon nome="arrowUpRight" tamanho={15} />
+          </a>
         </div>
         <div className="gigante" aria-hidden="true">
           vinovim<span>.</span>

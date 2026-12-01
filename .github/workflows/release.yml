@@ -46,7 +46,6 @@ jobs:
               -p:Version=${{ steps.versao.outputs.versao }} -o "out/$rid"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             $sufixo = if ($rid -eq 'win-x64') { 'x64' } else { 'arm64' }
-            Copy-Item "out/$rid/VinovimWindowsFormat.exe" "dist/VinovimWindowsFormat-${{ steps.versao.outputs.versao }}-$sufixo.exe"
 
             # Instalador: .NET Framework 4.8 (já vem no Windows) com a app comprimida lá dentro.
             $origem = (Resolve-Path "out/$rid/VinovimWindowsFormat.exe").Path
@@ -96,9 +95,10 @@ jobs:
           body: |
             Formata e reinstala o Windows 10/11 sem pen-drive.
 
-            - **VinovimWindowsFormat-Setup-${{ steps.versao.outputs.versao }}-x64.exe**: instalador (recomendado), a maioria dos PCs (Intel/AMD)
+            - **VinovimWindowsFormat-Setup-${{ steps.versao.outputs.versao }}-x64.exe**: instalador para a maioria dos PCs (Intel/AMD)
             - **VinovimWindowsFormat-Setup-${{ steps.versao.outputs.versao }}-arm64.exe**: instalador para PCs com processador ARM (Snapdragon)
-            - **VinovimWindowsFormat-${{ steps.versao.outputs.versao }}-x64.exe** e **-arm64.exe**: versões portáteis, sem instalação
+
+            Desinstala-se a qualquer momento em Aplicações instaladas, no menu Iniciar ou dentro da própria app.
 
             Verifique a integridade com `SHA256SUMS.txt`.
           files: |

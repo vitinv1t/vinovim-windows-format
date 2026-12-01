@@ -12,9 +12,9 @@
       <SolidColorBrush x:Key="Texto" Color="#F6F6F4"/>
       <SolidColorBrush x:Key="TextoFraco" Color="#A3A3A8"/>
       <SolidColorBrush x:Key="TextoMudo" Color="#6E6E75"/>
-      <SolidColorBrush x:Key="Destaque" Color="#D2FF3A"/>
-      <SolidColorBrush x:Key="DestaqueHover" Color="#E1FF7A"/>
-      <SolidColorBrush x:Key="SobreDestaque" Color="#0A0A0A"/>
+      <SolidColorBrush x:Key="Destaque" Color="#0078D4"/>
+      <SolidColorBrush x:Key="DestaqueHover" Color="#2B8FE0"/>
+      <SolidColorBrush x:Key="SobreDestaque" Color="#FFFFFF"/>
       <SolidColorBrush x:Key="Erro" Color="#F87171"/>
 
       <FontFamily x:Key="Fonte">Segoe UI Variable Text, Segoe UI</FontFamily>
