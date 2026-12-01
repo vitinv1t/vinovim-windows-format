@@ -6,20 +6,17 @@ import { EdHero } from "./EdHero";
 import { EdTopo } from "./EdTopo";
 import { Indice } from "./Indice";
 import { AppPreview } from "./AppPreview";
-import { AssistenteAjuda } from "./AssistenteAjuda";
-import { ITENS } from "@/lib/ajudaBase";
 import { rasgado } from "@/lib/rasgado";
 import { Icon, LogoPilula, type NomeIcone } from "./Icon";
 import { Reveal } from "./Reveal";
+import { BotaoLuz } from "./BotaoLuz";
 import { Intro } from "./Intro";
 import { Gigante } from "./Gigante";
 import { Comandos } from "./Comandos";
 import { Titulo } from "./Titulo";
 import { Inclinar } from "./Inclinar";
 import { Cartoes } from "./Cartoes";
-import { Ondas } from "./Ondas";
 import { Linha } from "./Linha";
-import { Telas } from "./Telas";
 import { useIdioma, useT } from "./Idioma";
 import type { Release } from "@/lib/release";
 
@@ -203,7 +200,6 @@ export function Pagina({ release }: { release: Release | null }) {
 
         {/* IV · Segurança, em escuro */}
         <section id="seguranca" className="ed-s ed-esc ed-rasga" style={{ clipPath: RASGO.d }}>
-          <Ondas className="canto" />
           <Gigante>{t("Segurança")}</Gigante>
           <div className="wrap">
             <Reveal className="ed-cab">
@@ -235,7 +231,6 @@ export function Pagina({ release }: { release: Release | null }) {
               <Titulo className="ed-h" texto={t("Tudo o que a app faz")} />
             </Reveal>
             <Inclinar className="ed-janela-g">
-              <Ondas />
               <AppPreview />
             </Inclinar>
             <div className="ed-app">
@@ -260,18 +255,14 @@ export function Pagina({ release }: { release: Release | null }) {
                 {t("Escreva ou fale. Responde com base nos guias da app, sem IA externa, e diz-lhe o que fazer em cada problema.")}
               </p>
             </Reveal>
-            <Telas />
-            <AssistenteAjuda />
-            <div className="ed-chips">
-              {ITENS.map((it, i) => (
-                <a key={i} href="/ajuda">
-                  {it.p[idioma]}
-                </a>
-              ))}
-              <a className="tudo" href="/ajuda">
-                {t("Abrir a página de ajuda completa")} →
-              </a>
-            </div>
+            <Reveal className="ed-ajuda-cta">
+              <div className="ed-ajuda-fundo" aria-hidden="true" />
+              <div className="ed-ajuda-c">
+                <LogoPilula />
+                <p>{t("Tudo num só sítio: assistente por texto e voz, e guias passo a passo.")}</p>
+                <BotaoLuz onClick={() => { window.location.href = "/ajuda"; }}>{t("Abrir a Ajuda")}</BotaoLuz>
+              </div>
+            </Reveal>
           </div>
         </section>
 
