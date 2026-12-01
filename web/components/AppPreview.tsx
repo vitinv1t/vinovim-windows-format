@@ -53,6 +53,13 @@ export function AppPreview() {
     return () => clearInterval(id);
   }, [passo]);
 
+  // nunca fica parada: depois de um clique, retoma sozinha ao fim de 6 s
+  useEffect(() => {
+    if (!pausado) return;
+    const id = setTimeout(() => setPausado(false), 6000);
+    return () => clearTimeout(id);
+  }, [pausado, passo]);
+
   const escolher = (i: number) => {
     setPasso(i);
     setPausado(true);
