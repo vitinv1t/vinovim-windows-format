@@ -49,6 +49,12 @@ export function DownloadPainel({ release: inicial }: { release: Release | null }
           <dd>{t("Windows 10 e 11")}</dd>
           <dt>{t("Processador")}</dt>
           <dd>{t("x64 e ARM64")}</dd>
+          {(inicial?.transferencias ?? 0) >= 25 && (
+            <>
+              <dt>{t("Transferências")}</dt>
+              <dd>{inicial!.transferencias!.toLocaleString(idioma)}</dd>
+            </>
+          )}
           <dt>{t("Todas as versões")}</dt>
           <dd>
             <a href={URL_RELEASES}>GitHub Releases</a>
