@@ -59,7 +59,9 @@ public partial class MainWindow
         PainelPalavra.Visibility = formatar ? Visibility.Visible : Visibility.Collapsed;
         ChkBackup.Visibility = formatar ? Visibility.Visible : Visibility.Collapsed;
         ChkBitLocker.Visibility = formatar && s.BitLocker == BitLockerEstado.Ligado ? Visibility.Visible : Visibility.Collapsed;
-        TxtConfirmacao.Text = "";
+        _formatarConfirmado = false;
+        BtnConfFormatar.Reiniciar();
+        BtnConfCancelar.Reiniciar();
         _ = MostrarResumoPessoalAsync(formatar);
     }
 

@@ -296,6 +296,8 @@ public partial class MainWindow
         AgenteIso.RefrescarIdioma();
         AgenteExec.RefrescarIdioma();
         BtnApagarIso.RefrescarIdioma();
+        BtnConfFormatar.RefrescarIdioma();
+        BtnConfCancelar.RefrescarIdioma();
         Medidor.RefrescarIdioma();
         CartaoNotif.RefrescarIdioma();
 

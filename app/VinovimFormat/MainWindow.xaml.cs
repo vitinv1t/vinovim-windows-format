@@ -49,6 +49,8 @@ public partial class MainWindow : Window
     {
         Loc.Definir(Loc.DeCodigo(_def.CodigoIdioma), false);
         InitializeComponent();
+        BtnConfFormatar.Confirmado += ConfFormatar_Confirmado;
+        BtnConfCancelar.Confirmado += ConfCancelar_Confirmado;
         AplicarEscala(_def.Escala);
         AplicarEcra(_def.EcraInteiro);
         AtualizarTextoVersao();
@@ -79,8 +81,8 @@ public partial class MainWindow : Window
     private bool ApagaTudo => Modo == ModoFormatacao.ParticaoTemporaria ||
                               (Modo == ModoFormatacao.ReinstalacaoDireta && Tipo == TipoReinstalacao.Limpa);
 
-    /// <summary>Palavra que a pessoa tem de escrever para confirmar (traduz-se com o idioma).</summary>
-    private string PalavraConfirmacao => Loc.T("FORMATAR");
+    /// <summary>A pessoa carregou em "Formatar" no botão de confirmação.</summary>
+    private bool _formatarConfirmado;
 
     private static MessageBoxResult Caixa(string textoPt, MessageBoxButton botoes = MessageBoxButton.OK,
         MessageBoxImage icone = MessageBoxImage.Information, params object?[] args) =>
@@ -250,12 +252,16 @@ public partial class MainWindow : Window
         if (_execucaoIniciada) return false;
         if (Modo == ModoFormatacao.Reparar) return true;
         var bitlockerOk = _sistema?.BitLocker != BitLockerEstado.Ligado || ChkBitLocker.IsChecked == true;
-        return ChkBackup.IsChecked == true && bitlockerOk
-            && string.Equals(TxtConfirmacao.Text.Trim(), PalavraConfirmacao, StringComparison.OrdinalIgnoreCase);
+        return ChkBackup.IsChecked == true && bitlockerOk && _formatarConfirmado;
     }
 
     private void AtualizarBotoes()
     {
+        var bitlockerLivre = _sistema?.BitLocker != BitLockerEstado.Ligado || ChkBitLocker.IsChecked == true;
+        var verificacoesOk = ChkBackup.IsChecked == true && bitlockerLivre;
+        if (!verificacoesOk && _formatarConfirmado) { _formatarConfirmado = false; BtnConfFormatar.Reiniciar(); }
+        BtnConfFormatar.IsEnabled = verificacoesOk && !_execucaoIniciada && !_ocupado;
+        BtnConfCancelar.IsEnabled = !_execucaoIniciada && !_ocupado;
         BtnVoltar.IsEnabled = _passo > 0 && !_ocupado && !_execucaoIniciada;
         BtnAvancar.IsEnabled = !_ocupado && PodeAvancar();
         BtnAvancar.Visibility = _execucaoIniciada ? Visibility.Collapsed : Visibility.Visible;
@@ -296,7 +302,16 @@ public partial class MainWindow : Window
 
     private void Opcao_Changed(object sender, RoutedEventArgs e) { if (IsLoaded) AtualizarBotoes(); }
 
-    private void TxtConfirmacao_TextChanged(object sender, TextChangedEventArgs e) { if (IsLoaded) AtualizarBotoes(); }
+    /// <summary>"Formatar" confirmado: avança logo para a execução, se tudo estiver em ordem.</summary>
+    private async void ConfFormatar_Confirmado()
+    {
+        _formatarConfirmado = true;
+        AtualizarBotoes();
+        if (PodeAvancar()) await ExecutarAsync();
+    }
+
+    /// <summary>"Cancelar" confirmado: volta ao início do assistente sem alterar nada.</summary>
+    private void ConfCancelar_Confirmado() => IrPara(0);
 
     // ───────────────────────── Atualizações da app ─────────────────────────
 
