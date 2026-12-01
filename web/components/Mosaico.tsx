@@ -207,7 +207,6 @@ export function Mosaico({ className = "" }: { className?: string }) {
 
     const cena = (c: CanvasRenderingContext2D, t: number) => {
       const u = H * 0.06;
-      flor(c, W * 0.8, H * 0.34, H * 0.34, t);
       // janela do assistente (esquerda)
       let y = H * 0.5 + Math.sin(t * 0.8) * u * 0.35;
       let x = W * 0.05;
