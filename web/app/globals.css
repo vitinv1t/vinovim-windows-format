@@ -968,3 +968,11 @@ footer { position: relative; z-index: 2; margin-top: -26px; }
 @media (max-width: 800px) { .fl-passos { grid-template-columns: 1fr 1fr; } .fl-passos::before { display: none; } }
 /* v19: rotação da flor em torno do seu centro (origem do utilizador 0 0) */
 .ed-petalas, .ed-petalas2 { transform-box: view-box !important; transform-origin: 0 0 !important; }
+
+/* v20: painel da ajuda com o mesmo fundo azul do hero (gradiente radial, raios a girar, pontos), calmo e proporcional ao resto */
+.ed-mosaico { display: none; }
+.ed-ajuda-cta { border-radius: 24px; background: #030a2e; min-height: clamp(380px, 40vw, 500px); box-shadow: 0 40px 80px -40px rgba(10, 40, 160, 0.6); }
+.ed-ajuda-fundo { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; background: radial-gradient(70% 90% at 62% 42%, #1c6cf0 0%, #0b3bb8 38%, #061a63 70%, #030a2e 100%); }
+.ed-ajuda-fundo::before { content: ""; position: absolute; inset: -40%; background: conic-gradient(from 200deg at 62% 42%, transparent 0 8%, rgba(120, 200, 255, 0.16) 12%, transparent 18% 40%, rgba(90, 160, 255, 0.14) 46%, transparent 52% 80%, rgba(150, 220, 255, 0.12) 86%, transparent 92%); filter: blur(26px); animation: ed-gira 70s linear infinite; }
+.ed-ajuda-fundo::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1.4px); background-size: 26px 26px; -webkit-mask-image: radial-gradient(60% 70% at 50% 50%, #000 0%, transparent 80%); mask-image: radial-gradient(60% 70% at 50% 50%, #000 0%, transparent 80%); opacity: 0.6; }
+.ed-ajuda-c { justify-content: center; padding-top: 0; }
