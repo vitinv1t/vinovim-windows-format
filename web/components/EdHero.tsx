@@ -128,7 +128,6 @@ export function EdHero({ release: inicial }: { release: Release | null }) {
           {t("Sem pen-drive, sem BIOS,")} <em>{t("sem complicações.")}</em>
         </p>
       </div>
-      <div className="ed-mini" aria-hidden="true">Vinovim Windows Format</div>
 
       <div className="ed-chamada">
         <p className="ed-grande">
