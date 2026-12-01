@@ -98,9 +98,15 @@ jobs:
             - **VinovimWindowsFormat-Setup-${{ steps.versao.outputs.versao }}-x64.exe**: instalador para a maioria dos PCs (Intel/AMD)
             - **VinovimWindowsFormat-Setup-${{ steps.versao.outputs.versao }}-arm64.exe**: instalador para PCs com processador ARM (Snapdragon)
 
-            Desinstala-se a qualquer momento em Aplicações instaladas, no menu Iniciar ou dentro da própria app.
+            Desinstala-se a qualquer momento em Aplicações instaladas, no menu Iniciar ou dentro da própria app. Verifique a integridade com `SHA256SUMS.txt`.
 
-            Verifique a integridade com `SHA256SUMS.txt`.
+            ---
+
+            **English:** formats and reinstalls Windows 10/11 without a USB stick. Use the x64 installer for Intel/AMD PCs and the arm64 installer for ARM (Snapdragon) PCs. The app, the website and the installer are available in English. Verify the files with `SHA256SUMS.txt`. [Read more](https://github.com/vitinv1t/vinovim-windows-format/blob/main/README.en.md)
+
+            **Español:** formatea y reinstala Windows 10/11 sin pendrive. Use el instalador x64 para PC Intel/AMD y el arm64 para PC ARM (Snapdragon). La app, el sitio web y el instalador están disponibles en español. Compruebe los archivos con `SHA256SUMS.txt`. [Más información](https://github.com/vitinv1t/vinovim-windows-format/blob/main/README.es.md)
+
+            **Português (Brasil):** formata e reinstala o Windows 10/11 sem pen drive. Use o instalador x64 para PCs Intel/AMD e o arm64 para PCs ARM (Snapdragon). O app, o site e o instalador estão disponíveis em português do Brasil. Confira os arquivos com `SHA256SUMS.txt`. [Saiba mais](https://github.com/vitinv1t/vinovim-windows-format/blob/main/README.pt-BR.md)
           files: |
             dist/*.exe
             dist/SHA256SUMS.txt
