@@ -144,20 +144,11 @@
   </Window.Resources>
 
   <DockPanel x:Name="Raiz">
-    <!-- Barra superior -->
-    <Border DockPanel.Dock="Top" Height="44" Background="{StaticResource Fundo}" BorderBrush="{StaticResource Linha}" BorderThickness="0,0,0,1">
-      <DockPanel Margin="14,0,8,0">
+    <!-- Barra superior flutuante -->
+    <Border DockPanel.Dock="Top" Height="50" Margin="14,12,14,2" Background="{StaticResource Superficie}" BorderBrush="{StaticResource Linha}" BorderThickness="1" CornerRadius="25">
+      <DockPanel Margin="10,0,8,0">
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-          <Button x:Name="BtnDefinicoes" Style="{StaticResource BotaoBarra}" Width="Auto" Padding="12,0" ToolTip="Definições" Click="BtnDefinicoes_Click">
-            <StackPanel Orientation="Horizontal">
-              <Path Style="{StaticResource Icone}" Data="{StaticResource IcSliders}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="15" Height="15" Margin="0,0,8,0"/>
-              <TextBlock Text="Definições" FontSize="12.5" FontWeight="SemiBold" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" VerticalAlignment="Center"/>
-            </StackPanel>
-          </Button>
-          <Border Width="1" Height="18" Background="{StaticResource Linha}" Margin="6,0"/>
-          <Button Style="{StaticResource BotaoBarra}" ToolTip="Minimizar" Click="BtnMinimizar_Click">
-            <Path Style="{StaticResource Icone}" Data="{StaticResource IcMin}" Width="14" Height="14" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
-          </Button>
+          <Button Style="{StaticResource BotaoBarra}" ToolTip="Minimizar" Click="BtnMinimizar_Click"><Path Style="{StaticResource Icone}" Data="{StaticResource IcMin}" Width="14" Height="14" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/></Button>
           <Button x:Name="BtnEcra" Style="{StaticResource BotaoBarra}" ToolTip="Ecrã inteiro (F11)" Click="BtnEcra_Click">
             <Path x:Name="IcEcra" Style="{StaticResource Icone}" Data="{StaticResource IcExitFull}" Width="14" Height="14" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
           </Button>
@@ -166,11 +157,13 @@
             <Path Style="{StaticResource Icone}" Data="{StaticResource IcX}" Width="14" Height="14" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
           </Button>
         </StackPanel>
-        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Background="Transparent" MouseLeftButtonDown="BarraTopo_MouseDown">
-          <Border Width="22" Height="22" CornerRadius="6" Background="{StaticResource Destaque}">
-            <Path Data="M19 27 H38 L48 51 L58 27 H77 L56 73 H40 Z" Fill="White" Stretch="Uniform" Width="11" Height="11"/>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Stretch" Background="Transparent" MouseLeftButtonDown="BarraTopo_MouseDown">
+          <Border Width="30" Height="30" CornerRadius="9" Background="{StaticResource Destaque}" VerticalAlignment="Center">
+            <Path Data="M19 27 H38 L48 51 L58 27 H77 L56 73 H40 Z" Fill="White" Stretch="Uniform" Width="14" Height="14"/>
           </Border>
-          <TextBlock Text="Vinovim Windows Format" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextoFraco}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+          <TextBlock VerticalAlignment="Center" Margin="12,0,0,0" FontSize="14.5">
+            <Run Text="Vinovim" FontWeight="Bold" Foreground="{StaticResource Texto}"/><Run Text=" Windows Format" Foreground="{StaticResource TextoMudo}"/>
+          </TextBlock>
         </StackPanel>
       </DockPanel>
     </Border>
@@ -199,8 +192,21 @@
               <Button x:Name="BtnAtualizar" Content="Atualizar agora" Style="{StaticResource Primario}" Height="32" FontSize="12.5" Click="BtnAtualizar_Click"/>
             </StackPanel>
           </Border>
-          <TextBlock x:Name="TxtVersao" Foreground="{StaticResource TextoMudo}" FontSize="12" TextWrapping="Wrap"/>
-          <Button x:Name="BtnDesinstalar" Content="Desinstalar" Style="{StaticResource Ligacao}" Margin="0,6,0,0" Visibility="Collapsed" Click="BtnDesinstalar_Click"/>
+          <TextBlock x:Name="TxtVersao" Foreground="{StaticResource TextoMudo}" FontSize="12" TextWrapping="Wrap" Margin="2,0,0,10"/>
+          <DockPanel LastChildFill="True">
+            <Button x:Name="BtnDesinstalar" DockPanel.Dock="Right" Style="{StaticResource VermelhoVidro}" Width="112" Margin="8,0,0,0" Visibility="Collapsed" Click="BtnDesinstalar_Click">
+              <StackPanel Orientation="Horizontal">
+                <Path Style="{StaticResource Icone}" Data="{StaticResource IcLixo}" Width="14" Height="14" Margin="0,0,7,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                <TextBlock Text="Desinstalar"/>
+              </StackPanel>
+            </Button>
+            <Button x:Name="BtnDefinicoes" Style="{StaticResource AzulVidro}" Click="BtnDefinicoes_Click">
+              <StackPanel Orientation="Horizontal">
+                <Path Style="{StaticResource Icone}" Data="{StaticResource IcSliders}" Width="14" Height="14" Margin="0,0,8,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                <TextBlock Text="Definições"/>
+              </StackPanel>
+            </Button>
+          </DockPanel>
         </StackPanel>
 
         <StackPanel x:Name="PainelPassos"/>

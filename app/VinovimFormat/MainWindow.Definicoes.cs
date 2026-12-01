@@ -22,11 +22,21 @@ public partial class MainWindow
     private void AplicarEcra(bool inteiro)
     {
         _ecraInteiro = inteiro;
-        // Sem moldura e sem redimensionar, a janela maximizada cobre tudo, incluindo a barra de tarefas.
-        // Com redimensionar ativo, o Windows mantém a barra de tarefas visível.
         WindowState = WindowState.Normal;
-        ResizeMode = inteiro ? ResizeMode.NoResize : ResizeMode.CanResize;
-        WindowState = WindowState.Maximized;
+        if (inteiro)
+        {
+            // Sem moldura e sem redimensionar, a janela maximizada cobre tudo, incluindo a barra de tarefas.
+            ResizeMode = ResizeMode.NoResize;
+            WindowState = WindowState.Maximized;
+        }
+        else
+        {
+            // Modo janela: ocupa a área de trabalho e deixa a barra de tarefas à vista.
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            ResizeMode = ResizeMode.CanResize;
+            var area = SystemParameters.WorkArea;
+            Left = area.Left; Top = area.Top; Width = area.Width; Height = area.Height;
+        }
         IcEcra.Data = (Geometry)FindResource(inteiro ? "IcExitFull" : "IcFull");
         BtnEcra.ToolTip = inteiro ? "Sair do ecrã inteiro (F11)" : "Ecrã inteiro (F11)";
     }
