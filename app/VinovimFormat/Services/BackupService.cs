@@ -13,6 +13,59 @@ public static class BackupService
         return string.Equals(raizSistema, raizPasta, StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>
+    /// Soma o tamanho das pastas pessoais que estão no disco do Windows (Documentos, Imagens, Ambiente de trabalho, Transferências, Música, Vídeos).
+    /// Ignora ficheiros só na nuvem (OneDrive) e atalhos de pasta.
+    /// </summary>
+    public static Task<(long Bytes, string[] Pastas)> TamanhoPastasPessoaisAsync() => Task.Run(() =>
+    {
+        var candidatas = new[]
+        {
+            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+            Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
+            Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
+            Environment.GetFolderPath(Environment.SpecialFolder.MyMusic),
+            Environment.GetFolderPath(Environment.SpecialFolder.MyVideos),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads"),
+        };
+        long total = 0;
+        var usadas = new List<string>();
+        foreach (var pasta in candidatas.Where(p => !string.IsNullOrEmpty(p) && Directory.Exists(p)).Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            if (!EstaNoDiscoDoSistema(pasta)) continue;
+            var t = TamanhoPasta(pasta);
+            if (t <= 0) continue;
+            total += t;
+            usadas.Add(Path.GetFileName(pasta.TrimEnd('\\')));
+        }
+        return (total, usadas.ToArray());
+    });
+
+    private static long TamanhoPasta(string pasta)
+    {
+        long soma = 0;
+        var pendentes = new Stack<string>();
+        pendentes.Push(pasta);
+        while (pendentes.Count > 0)
+        {
+            var atual = pendentes.Pop();
+            try
+            {
+                var dir = new DirectoryInfo(atual);
+                foreach (var f in dir.EnumerateFiles())
+                {
+                    // Ficheiros que só existem na nuvem não ocupam espaço neste disco.
+                    if ((f.Attributes & (FileAttributes.Offline | FileAttributes.ReparsePoint)) != 0) continue;
+                    soma += f.Length;
+                }
+                foreach (var d in dir.EnumerateDirectories())
+                    if ((d.Attributes & FileAttributes.ReparsePoint) == 0) pendentes.Push(d.FullName);
+            }
+            catch { /* sem permissão ou pasta a mudar: ignora */ }
+        }
+        return soma;
+    }
+
     /// <summary>Exporta todos os drivers instalados (Wi-Fi, vídeo, áudio...) com o DISM.</summary>
     public static Task<ResultadoProcesso> ExportarDriversAsync(string pastaBackup, Action<string> linha)
     {

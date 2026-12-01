@@ -335,4 +335,19 @@ public partial class MainWindow : Window
 
     private void BtnAbrirLog_Click(object sender, RoutedEventArgs e) =>
         Process.Start(new ProcessStartInfo(_log.Arquivo) { UseShellExecute = true });
+
+    private void BtnCopiarRelatorio_Click(object sender, RoutedEventArgs e)
+    {
+        var modo = RolagemDefinicoes.Visibility == Visibility.Visible ? null : Modo.ToString();
+        var texto = RelatorioService.Gerar(_sistema, _verificacoes, _iso, modo, _log.Arquivo);
+        try
+        {
+            Clipboard.SetText(texto);
+            Notificar(TipoNotificacao.Concluido, "Relatório copiado", "Cole-o numa mensagem ou numa issue do GitHub. Não inclui a chave do Windows.", "IcCheck", "#4ADE80");
+        }
+        catch
+        {
+            Caixa("Não foi possível copiar o relatório. Abra o ficheiro de registo e copie de lá.", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
 }

@@ -59,6 +59,23 @@ public partial class MainWindow
         ChkBackup.Visibility = formatar ? Visibility.Visible : Visibility.Collapsed;
         ChkBitLocker.Visibility = formatar && s.BitLocker == BitLockerEstado.Ligado ? Visibility.Visible : Visibility.Collapsed;
         TxtConfirmacao.Text = "";
+        _ = MostrarResumoPessoalAsync(formatar);
+    }
+
+    /// <summary>Avisa quantos GB das pastas pessoais só existem no disco que vai ser apagado.</summary>
+    private async Task MostrarResumoPessoalAsync(bool formatar)
+    {
+        TxtPessoal.Visibility = Visibility.Collapsed;
+        if (!formatar || (Modo == ModoFormatacao.ReinstalacaoDireta && Tipo != TipoReinstalacao.Limpa)) return;
+        try
+        {
+            var (bytes, pastas) = await BackupService.TamanhoPastasPessoaisAsync();
+            if (bytes < 50L * 1024 * 1024) return;
+            TxtPessoal.Text = Loc.F("Nas suas pastas pessoais ({0}) há {1} GB que só existem neste disco e vão ser apagados se não os copiar para fora.",
+                string.Join(", ", pastas), $"{bytes / 1024d / 1024 / 1024:0.0}");
+            TxtPessoal.Visibility = Visibility.Visible;
+        }
+        catch { /* só informativo */ }
     }
 
     private void PreencherResumo((string Rotulo, string Valor)[] linhas)
@@ -98,6 +115,7 @@ public partial class MainWindow
         Directory.CreateDirectory(pasta);
         TxtPastaBackup.Text = pasta;
         var noSistema = BackupService.EstaNoDiscoDoSistema(pasta);
+        if (noSistema) Notificar(TipoNotificacao.Diagnostico, "A cópia de segurança está no disco do Windows", "Essa pasta vai ser apagada com o resto. Escolha outro disco ou copie-a para fora depois de guardar.", "IcAlert", "#FBBF24");
         TxtAvisoPasta.Visibility = noSistema ? Visibility.Visible : Visibility.Collapsed;
         TxtAvisoPasta.Text = Loc.T("Esta pasta está no disco do Windows e vai ser apagada. Depois de guardar, copie-a para o telemóvel, a nuvem ou outro disco.");
     }

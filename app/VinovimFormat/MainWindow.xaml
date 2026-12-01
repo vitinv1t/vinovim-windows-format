@@ -278,12 +278,15 @@
             </DockPanel>
           </Border>
 
-          <Button x:Name="BtnDiagnostico" HorizontalAlignment="Left" Click="BtnDiagnostico_Click">
-            <StackPanel Orientation="Horizontal">
-              <Path Style="{StaticResource Icone}" Data="{StaticResource IcRefresh}" Width="14" Height="14" Margin="0,0,8,0"/>
-              <TextBlock Text="Analisar outra vez"/>
-            </StackPanel>
-          </Button>
+          <WrapPanel>
+            <Button x:Name="BtnDiagnostico" Margin="0,0,8,8" Click="BtnDiagnostico_Click">
+              <StackPanel Orientation="Horizontal">
+                <Path Style="{StaticResource Icone}" Data="{StaticResource IcRefresh}" Width="14" Height="14" Margin="0,0,8,0"/>
+                <TextBlock Text="Analisar outra vez"/>
+              </StackPanel>
+            </Button>
+            <Button x:Name="BtnCopiarRelatorioDiag" Content="Copiar relatório" Margin="0,0,8,8" Click="BtnCopiarRelatorio_Click"/>
+          </WrapPanel>
         </StackPanel>
 
         <!-- 2. MODO -->
@@ -454,6 +457,7 @@
               <Button Content="Escolher pasta…" DockPanel.Dock="Right" Margin="10,0,0,0" Click="BtnEscolherPasta_Click"/>
               <TextBox x:Name="TxtPastaBackup" IsReadOnly="True" VerticalContentAlignment="Center" Height="38"/>
             </DockPanel>
+            <TextBlock x:Name="TxtPessoal" Foreground="{StaticResource TextoFraco}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,10" Visibility="Collapsed"/>
             <TextBlock x:Name="TxtAvisoPasta" Foreground="{StaticResource Aviso}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,10" Visibility="Collapsed"/>
             <WrapPanel Margin="0,0,0,10">
               <Button x:Name="BtnDrivers" Content="Guardar drivers" Margin="0,0,8,8" Click="BtnDrivers_Click"/>
@@ -508,6 +512,7 @@
               <Button x:Name="BtnReiniciar" Content="Reiniciar agora" Style="{StaticResource Primario}" Margin="0,0,8,8" Visibility="Collapsed" Click="BtnReiniciar_Click"/>
               <Button x:Name="BtnMostrarLog" Content="Mostrar registo detalhado" Margin="0,0,8,8" Click="BtnMostrarLog_Click"/>
               <Button x:Name="BtnAbrirLog" Content="Abrir ficheiro de registo" Margin="0,0,8,8" Click="BtnAbrirLog_Click"/>
+              <Button x:Name="BtnCopiarRelatorio" Content="Copiar relatório" Margin="0,0,8,8" Click="BtnCopiarRelatorio_Click"/>
             </WrapPanel>
             <TextBox x:Name="TxtLog" Style="{StaticResource Log}" Height="280" Visibility="Collapsed"/>
           </StackPanel>
