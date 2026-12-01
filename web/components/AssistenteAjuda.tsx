@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useIdioma } from "./Idioma";
 import { EXTRA, ITENS, SEM_RESPOSTA, procurar, type Item, type L4 } from "@/lib/ajudaBase";
 import { Logo } from "./Icon";
+import { VozBrilho } from "./VozBrilho";
 import { GITHUB_URL } from "@/lib/config";
 
 const T: Record<string, L4> = {
@@ -80,7 +81,6 @@ type Reconhecimento = {
 };
 type CtorReconhecimento = new () => Reconhecimento;
 const LANG_VOZ: Record<string, string> = { "pt-PT": "pt-PT", en: "en-US", es: "es-ES", "pt-BR": "pt-BR" };
-const BARRAS = 36;
 
 function ctorVoz(): CtorReconhecimento | null {
   if (typeof window === "undefined") return null;
@@ -238,7 +238,7 @@ export function AssistenteAjuda() {
   const [ouvido, setOuvido] = useState("");
   const [aviso, setAviso] = useState<Aviso>(null);
   const [seg, setSeg] = useState(0);
-  const barras = useRef<(HTMLSpanElement | null)[]>([]);
+  const nivel = useRef(0);
   const rec = useRef<Reconhecimento | null>(null);
   const stream = useRef<MediaStream | null>(null);
   const ctx = useRef<AudioContext | null>(null);
@@ -249,6 +249,7 @@ export function AssistenteAjuda() {
 
   const fecharVoz = () => {
     cancelAnimationFrame(raf.current);
+    nivel.current = 0;
     const r = rec.current;
     rec.current = null;
     if (r) {
@@ -452,20 +453,11 @@ export function AssistenteAjuda() {
       an.fftSize = 256;
       ac.createMediaStreamSource(st).connect(an);
       const dados = new Uint8Array(an.frequencyBinCount);
-      const hist = new Array(BARRAS).fill(0.12);
-      let ult = 0;
-      const tick = (t: number) => {
-        if (t - ult > 70) {
-          ult = t;
-          an.getByteTimeDomainData(dados);
-          let max = 0;
-          for (let i = 0; i < dados.length; i++) max = Math.max(max, Math.abs(dados[i] - 128) / 128);
-          hist.shift();
-          hist.push(Math.max(0.12, Math.min(1, max * 2.2)));
-          barras.current.forEach((b, i) => {
-            if (b) b.style.transform = `scaleY(${hist[i].toFixed(3)})`;
-          });
-        }
+      const tick = () => {
+        an.getByteTimeDomainData(dados);
+        let max = 0;
+        for (let i = 0; i < dados.length; i++) max = Math.max(max, Math.abs(dados[i] - 128) / 128);
+        nivel.current = Math.min(1, max * 2.4);
         raf.current = requestAnimationFrame(tick);
       };
       raf.current = requestAnimationFrame(tick);
@@ -655,6 +647,7 @@ export function AssistenteAjuda() {
           )}
         </AnimatePresence>
 
+        <VozBrilho nivel={nivel} ativo={voz} processando={ocupado}>
         {voz ? (
           <div className="pb voz">
             <div className="voz-topo">
@@ -663,16 +656,6 @@ export function AssistenteAjuda() {
                 {String(Math.floor(seg / 60)).padStart(2, "0")}:{String(seg % 60).padStart(2, "0")}
               </span>
               <span className="legenda">{ouvido || T.ouvir[idioma]}</span>
-            </div>
-            <div className="onda" aria-hidden="true">
-              {Array.from({ length: BARRAS }).map((_, i) => (
-                <span
-                  key={i}
-                  ref={(el) => {
-                    barras.current[i] = el;
-                  }}
-                />
-              ))}
             </div>
             <div className="voz-acoes">
               <button className="vcancel" onClick={fecharVoz}>
@@ -733,6 +716,7 @@ export function AssistenteAjuda() {
             </button>
           </div>
         )}
+        </VozBrilho>
       </div>
       <p className="assist-nota">{T.nota[idioma]}</p>
       <div className="assist-pilha" ref={pilha} aria-hidden="true" />
