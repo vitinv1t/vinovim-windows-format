@@ -48,7 +48,7 @@ function densidade(cam: number, u: number, v: number, asp: number, t: number) {
     const col = g * sm(0.74, 0.12, v);
     const n = fbm(x * 2.6 + t * 0.05, v * 2.6 - t * 0.012);
     const farr = sm(0.55, 0.9, fbm(x * 1.4 - t * 0.03 + 20, v * 3.2 + 4)) * sm(0.5, 0.2, v) * 0.9;
-    return Math.max(col * 1.5 + (n - 0.5) * 1.1, farr * 0.8 + (n - 0.5) * 0.5);
+    return Math.max(col * 0.2 + (n - 0.5) * 0.4, farr * 0.8 + (n - 0.5) * 0.5);
   }
   const base = sm(0.62, 1.05, v) * 1.45;
   const n = fbm(x * 2.4 - t * 0.07, v * 5.5 + 40);
@@ -113,7 +113,6 @@ export function Mosaico({ className = "" }: { className?: string }) {
       reveloT = reduzido ? 99 : -1;
     let fundo!: HTMLCanvasElement, nuvA!: HTMLCanvasElement, nuvB!: HTMLCanvasElement, quadroC!: HTMLCanvasElement, pix!: HTMLCanvasElement;
     let nuvT = -9;
-    const fumos: { x: number; y: number; t: number }[] = [];
 
     const montar = () => {
       const r = cv.getBoundingClientRect();
@@ -139,88 +138,97 @@ export function Mosaico({ className = "" }: { className?: string }) {
       nuvA = criar(sw, sh);
       nuvB = criar(sw, sh);
       nuvT = -9;
-      // viaduto
-      const deck = H * 0.74;
-      c.fillStyle = "#0a1450";
-      c.fillRect(0, deck, W, H * 0.022);
-      c.fillStyle = "#6f8cff";
-      c.fillRect(0, deck, W, Math.max(1, dpr));
-      const pil = W / 22;
-      for (let x = pil * 0.4; x < W; x += pil) {
-        const g = c.createLinearGradient(0, deck, 0, H);
-        g.addColorStop(0, "#0d1b66");
-        g.addColorStop(1, "rgba(13,27,102,0)");
-        c.fillStyle = g;
-        c.fillRect(x, deck + H * 0.022, pil * 0.18, H * 0.3);
-      }
-
     };
 
-    const roda = (c: CanvasRenderingContext2D, x: number, y: number, r: number, ang: number) => {
-      c.fillStyle = "#0a1450";
+    const rr = (c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) => {
       c.beginPath();
-      c.arc(x, y, r, 0, Math.PI * 2);
+      c.roundRect(x, y, w, h, r);
+    };
+    const vidro = (c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, u: number, titulo: boolean) => {
+      c.save();
+      c.shadowColor = "rgba(5,20,90,0.35)";
+      c.shadowBlur = u * 1.2;
+      c.shadowOffsetY = u * 0.4;
+      const g = c.createLinearGradient(x, y, x, y + h);
+      g.addColorStop(0, "rgba(255,255,255,0.34)");
+      g.addColorStop(1, "rgba(255,255,255,0.14)");
+      c.fillStyle = g;
+      rr(c, x, y, w, h, u * 0.35);
       c.fill();
-      c.strokeStyle = "#9fb4ff";
-      c.lineWidth = Math.max(1, r * 0.12);
-      c.beginPath();
-      c.moveTo(x + Math.cos(ang) * r * 0.8, y + Math.sin(ang) * r * 0.8);
-      c.lineTo(x - Math.cos(ang) * r * 0.8, y - Math.sin(ang) * r * 0.8);
+      c.restore();
+      c.strokeStyle = "rgba(255,255,255,0.55)";
+      c.lineWidth = Math.max(1, dpr);
+      rr(c, x, y, w, h, u * 0.35);
       c.stroke();
+      if (titulo) {
+        for (let i = 0; i < 3; i++) {
+          c.fillStyle = "rgba(255,255,255,0.8)";
+          c.beginPath();
+          c.arc(x + u * (0.5 + i * 0.4), y + u * 0.5, u * 0.11, 0, Math.PI * 2);
+          c.fill();
+        }
+      }
+    };
+    const bolha = (c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, u: number, azul: boolean) => {
+      c.fillStyle = azul ? "#1f6bff" : "rgba(255,255,255,0.92)";
+      rr(c, x, y, w, h, u * 0.3);
+      c.fill();
+      c.fillStyle = azul ? "rgba(255,255,255,0.85)" : "rgba(20,60,160,0.45)";
+      rr(c, x + u * 0.3, y + h * 0.3, w * 0.62, h * 0.14, u * 0.07);
+      c.fill();
+      rr(c, x + u * 0.3, y + h * 0.58, w * 0.4, h * 0.14, u * 0.07);
+      c.fill();
+    };
+    const flor = (c: CanvasRenderingContext2D, cx: number, cy: number, R: number, t: number) => {
+      const g = c.createRadialGradient(cx, cy, 0, cx, cy, R * 2.2);
+      g.addColorStop(0, "rgba(190,225,255,0.55)");
+      g.addColorStop(0.45, "rgba(90,160,255,0.18)");
+      g.addColorStop(1, "rgba(60,130,255,0)");
+      c.fillStyle = g;
+      c.fillRect(cx - R * 2.3, cy - R * 2.3, R * 4.6, R * 4.6);
+      c.save();
+      c.translate(cx, cy);
+      c.globalCompositeOperation = "screen";
+      for (let i = 0; i < 8; i++) {
+        c.save();
+        c.rotate((i * Math.PI) / 4 + t * 0.12);
+        const pg = c.createLinearGradient(0, 0, 0, -R);
+        pg.addColorStop(0, "rgba(255,255,255,0.75)");
+        pg.addColorStop(0.5, "rgba(120,190,255,0.5)");
+        pg.addColorStop(1, "rgba(40,110,255,0.05)");
+        c.fillStyle = pg;
+        c.beginPath();
+        c.ellipse(0, -R * 0.52, R * 0.2, R * 0.5, 0, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      }
+      c.restore();
     };
 
-    const comboio = (c: CanvasRenderingContext2D, x0: number, deck: number, u: number, t: number) => {
-      const ang = t * 6;
-      // carruagens
-      const carr = (x: number) => {
-        c.fillStyle = "#f4f1ea";
-        c.fillRect(x, deck - u * 1.05, u * 1.9, u * 0.82);
-        c.fillStyle = "#0a1450";
-        c.fillRect(x - u * 0.02, deck - u * 1.1, u * 1.94, u * 0.1);
-        for (let i = 0; i < 3; i++) {
-          const g = c.createLinearGradient(0, deck - u * 0.95, 0, deck - u * 0.5);
-          g.addColorStop(0, "#5fb0ff");
-          g.addColorStop(1, "#1456d8");
-          c.fillStyle = g;
-          c.fillRect(x + u * (0.14 + i * 0.6), deck - u * 0.9, u * 0.46, u * 0.4);
-          c.fillStyle = "rgba(255,255,255,0.85)";
-          c.fillRect(x + u * (0.14 + i * 0.6), deck - u * 0.9, u * 0.46, u * 0.04);
-        }
-        c.fillStyle = "#1456d8";
-        c.fillRect(x, deck - u * 0.3, u * 1.9, u * 0.06);
-        roda(c, x + u * 0.4, deck - u * 0.12, u * 0.14, ang);
-        roda(c, x + u * 1.5, deck - u * 0.12, u * 0.14, ang);
-      };
-      carr(x0);
-      c.fillStyle = "#0a1450";
-      c.fillRect(x0 + u * 1.9, deck - u * 0.2, u * 0.12, u * 0.05);
-      carr(x0 + u * 2.02);
-      c.fillRect(x0 + u * 3.92, deck - u * 0.2, u * 0.12, u * 0.05);
-      // locomotiva
-      const L = x0 + u * 4.04;
-      c.fillStyle = "#0a1450";
-      c.beginPath();
-      c.roundRect(L, deck - u * 0.95, u * 1.5, u * 0.6, u * 0.1);
+    const cena = (c: CanvasRenderingContext2D, t: number) => {
+      const u = H * 0.06;
+      flor(c, W * 0.8, H * 0.34, H * 0.34, t);
+      // janela do assistente (esquerda)
+      let y = H * 0.5 + Math.sin(t * 0.8) * u * 0.35;
+      let x = W * 0.05;
+      vidro(c, x, y, u * 7.2, u * 4.6, u, true);
+      bolha(c, x + u * 0.6, y + u * 1.1, u * 4, u * 1.3, u, false);
+      bolha(c, x + u * 2.6, y + u * 2.8, u * 4, u * 1.3, u, true);
+      // janela de formatar (direita)
+      y = H * 0.56 + Math.sin(t * 0.7 + 2) * u * 0.35;
+      x = W * 0.66;
+      vidro(c, x, y, u * 7.4, u * 4.2, u, true);
+      c.fillStyle = "rgba(255,255,255,0.35)";
+      rr(c, x + u * 0.6, y + u * 1.2, u * 6.2, u * 0.34, u * 0.17);
       c.fill();
-      c.fillStyle = "#1c6cf0";
-      c.fillRect(L + u * 0.1, deck - u * 0.62, u * 1.3, u * 0.08);
-      c.fillStyle = "#f4f1ea"; // cabine
-      c.fillRect(L, deck - u * 1.2, u * 0.55, u * 0.85);
-      c.fillStyle = "#0a1450";
-      c.fillRect(L - u * 0.03, deck - u * 1.26, u * 0.61, u * 0.08);
-      c.fillStyle = "#5fb0ff";
-      c.fillRect(L + u * 0.1, deck - u * 1.05, u * 0.3, u * 0.3);
-      c.fillStyle = "#0a1450"; // chaminé e cúpula
-      c.fillRect(L + u * 1.2, deck - u * 1.2, u * 0.16, u * 0.3);
-      c.fillRect(L + u * 1.16, deck - u * 1.26, u * 0.24, u * 0.08);
-      c.beginPath();
-      c.arc(L + u * 0.85, deck - u * 0.95, u * 0.16, Math.PI, 0);
+      c.fillStyle = "#ffffff";
+      rr(c, x + u * 0.6, y + u * 1.2, u * 6.2 * (0.35 + 0.65 * ((t * 0.12) % 1)), u * 0.34, u * 0.17);
       c.fill();
-      roda(c, L + u * 0.35, deck - u * 0.2, u * 0.2, ang);
-      roda(c, L + u * 0.85, deck - u * 0.2, u * 0.2, ang);
-      roda(c, L + u * 1.35, deck - u * 0.14, u * 0.14, ang);
-      // fumo
-      if (Math.random() < 0.18) fumos.push({ x: L + u * 1.28, y: deck - u * 1.28, t: 0 });
+      c.fillStyle = "rgba(255,255,255,0.8)";
+      rr(c, x + u * 0.6, y + u * 2.1, u * 4.4, u * 0.22, u * 0.1);
+      c.fill();
+      rr(c, x + u * 0.6, y + u * 2.7, u * 3.2, u * 0.22, u * 0.1);
+      c.fill();
     };
 
     const compor = (t: number, dt: number) => {
@@ -235,23 +243,7 @@ export function Mosaico({ className = "" }: { className?: string }) {
       c.imageSmoothingEnabled = true;
       c.imageSmoothingQuality = "high";
       c.drawImage(nuvA, 0, 0, W, H);
-      const deck = H * 0.74;
-      const u = H * 0.105;
-      const larg = u * 5.7;
-      const v = W * 0.085; // velocidade em px/s
-      const x0 = (((t * v) % (W + larg * 2)) - larg * 1.1);
-      comboio(c, x0, deck, u, t);
-      for (const f of fumos) {
-        f.t += dt;
-        f.x -= dt * u * 0.5;
-        f.y -= dt * u * 0.8;
-        const a = Math.max(0, 1 - f.t / 2.2);
-        c.fillStyle = `rgba(250,248,244,${a * 0.75})`;
-        c.beginPath();
-        c.arc(f.x, f.y, u * (0.1 + f.t * 0.12), 0, Math.PI * 2);
-        c.fill();
-      }
-      while (fumos.length && fumos[0].t > 2.2) fumos.shift();
+      cena(c, t);
       c.drawImage(nuvB, 0, 0, W, H);
     };
 
