@@ -14,7 +14,15 @@ function tamanhoMb(bytes: number) {
   return `${(bytes / 1024 / 1024).toFixed(0)} MB`;
 }
 
-function contar(arquitetura: "x64" | "arm64") {
+/** Conta no máximo uma vez por browser e por versão, para as transferências de teste não inflacionarem o número. */
+function contar(arquitetura: "x64" | "arm64", versao: string) {
+  try {
+    const chave = `vv_contado_${versao}`;
+    if (localStorage.getItem(chave)) return;
+    localStorage.setItem(chave, "1");
+  } catch {
+    /* sem armazenamento: conta na mesma */
+  }
   try {
     const corpo = new Blob([JSON.stringify({ arquitetura })], { type: "application/json" });
     if (!navigator.sendBeacon?.("/api/contar", corpo))
@@ -56,7 +64,7 @@ export function DownloadButton({ release: inicial, alternativa = false, escuro =
 
   return (
     <>
-      <a className={`btn ${escuro ? "k" : "p"}`} href={principal.url} onClick={() => contar(ehArm ? "arm64" : "x64")}>
+      <a className={`btn ${escuro ? "k" : "p"}`} href={principal.url} onClick={() => contar(ehArm ? "arm64" : "x64", release?.versao ?? "?")}>
         <Icon nome="download" />
         {t("Descarregar")} {release.versao}
         <small>
@@ -64,7 +72,7 @@ export function DownloadButton({ release: inicial, alternativa = false, escuro =
         </small>
       </a>
       {alternativa && instalador && portatil && (
-        <a className="btn" href={portatil.url} onClick={() => contar(ehArm ? "arm64" : "x64")}>
+        <a className="btn" href={portatil.url} onClick={() => contar(ehArm ? "arm64" : "x64", release?.versao ?? "?")}>
           {t("Versão portátil")}
           <small>{tamanhoMb(portatil.tamanho)}</small>
         </a>
