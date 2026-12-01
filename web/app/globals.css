@@ -659,3 +659,53 @@ footer { position: relative; z-index: 2; margin-top: -26px; }
   .ed-estrelas svg, .ed-tela { animation: none; }
   .ed-palco:not(.entrou) * { opacity: 1 !important; }
 }
+
+/* ===== redesenho: papel de parede Windows, tipografia fina como na referência ===== */
+:root { --papel: #e6e4dc; --tinta2: #5d5c56; }
+.ed-hero { background: #050d2e; }
+.ed-hero::after { opacity: 0.1; }
+.ed-hero::before { background: radial-gradient(120% 100% at 60% 45%, transparent 50%, rgba(2, 6, 24, 0.6) 100%); }
+.ed-ceu { background: radial-gradient(70% 80% at 62% 48%, #1c6cf0 0%, #0b3bb8 38%, #061a63 68%, #030a2e 100%); }
+.ed-raios { position: absolute; inset: -20%; z-index: 1; background: conic-gradient(from 200deg at 62% 48%, transparent 0 8%, rgba(120, 200, 255, 0.16) 12%, transparent 18% 40%, rgba(90, 160, 255, 0.14) 46%, transparent 52% 80%, rgba(150, 220, 255, 0.12) 86%, transparent 92%); filter: blur(30px); animation: ed-gira 60s linear infinite; }
+@keyframes ed-gira { to { transform: rotate(360deg); } }
+.ed-flor { position: absolute; z-index: 2; left: 62%; top: 48%; width: min(120vh, 90vw); height: min(120vh, 90vw); margin: calc(min(120vh, 90vw) / -2) 0 0 calc(min(120vh, 90vw) / -2); filter: drop-shadow(0 0 60px rgba(60, 140, 255, 0.55)); animation: ed-respira 12s ease-in-out infinite; }
+.ed-petalas { transform-origin: center; animation: ed-gira 140s linear infinite; }
+.ed-brilho { animation: ed-pulsa 7s ease-in-out infinite; transform-origin: center; }
+@keyframes ed-respira { 50% { transform: scale(1.04); } }
+@keyframes ed-pulsa { 50% { opacity: 0.6; transform: scale(1.15); } }
+.ed-palco .ed-flor { translate: calc(var(--ed-k) * -8vw) calc(var(--ed-k) * -10vh); scale: calc(1 + var(--ed-k) * 0.5); }
+
+/* hero: tudo mais pequeno e limpo, sem sobreposições */
+.ed-caixa { left: max(250px, 20vw); top: 40%; width: 212px; min-height: 270px; padding: 16px 16px 18px; border-color: rgba(255, 255, 255, 0.5); backdrop-filter: none; background: transparent; }
+.ed-caixa h1 { font-size: 17px; line-height: 1.02; letter-spacing: -0.04em; font-weight: 600; }
+.ed-caixa-b p { font-size: 11px; margin: 20px 0 10px; max-width: 22ch; opacity: 0.8; }
+.ed-caixa li a { font-size: 11px; font-weight: 600; letter-spacing: -0.02em; }
+.ed-caixa i { font-size: 9.5px; }
+.ed-flutua { right: 3vw; bottom: 14vh; width: min(52vw, 740px); }
+.ed-chamada { left: max(250px, 20vw); right: auto; bottom: 0; padding: 0 24px 38px 0; max-width: min(620px, 56vw); }
+.ed-grande { font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 4.2vw, 64px); line-height: 1; letter-spacing: -0.015em; max-width: none; text-shadow: 0 2px 30px rgba(0, 10, 50, 0.5); }
+.ed-grande em { font-weight: 300; display: inline; }
+.ed-acoes { margin-top: 18px; }
+@media (max-width: 1100px) { .ed-caixa, .ed-chamada { left: 24px; } .ed-chamada { max-width: calc(100vw - 48px); } }
+.ed-mini { font-size: 13px; }
+
+/* títulos: serif fina e itálica, como no vídeo */
+.ed-h { font-weight: 300; font-size: clamp(34px, 4.4vw, 68px); line-height: 1.02; letter-spacing: -0.02em; }
+.ed-h::first-letter { font-size: 1.2em; font-style: italic; }
+.ed-h em { opacity: 0.6; }
+.ed-n { font-size: 11px; padding: 4px 10px; margin-bottom: 18px; }
+.ed-sub { font-size: 16px; line-height: 1.5; max-width: 50ch; letter-spacing: -0.01em; }
+.ed-frase { font-weight: 300; font-size: clamp(34px, 5vw, 78px); line-height: 1; }
+.ed-modo-t h3, .ed-app-i h3 { font-weight: 400; }
+.ed-modo-t h3 { font-size: clamp(26px, 2.8vw, 40px); }
+.ed-rom { font-weight: 300; }
+.ed-faq summary { font-weight: 400; font-size: clamp(20px, 2.1vw, 28px); }
+.ed-s { padding: 110px 0 96px; }
+.ed .wrap, .ed-s p, .ed-s dd, .ed-s dt { letter-spacing: -0.012em; }
+.ajuda h1 { font-weight: 300; }
+
+/* secções escuras em azul-noite do Windows */
+.ed-esc { background: radial-gradient(80% 60% at 70% 0%, #0b2a6e 0%, transparent 70%), #040a1c; }
+.ed-pint { background: radial-gradient(70% 55% at 80% 0%, #0f3b9c 0%, transparent 70%), radial-gradient(60% 50% at 10% 100%, #0a2a6c 0%, transparent 70%), #050c26; }
+.ed-gigante { color: rgba(110, 170, 255, 0.07); font-weight: 600; }
+.ed-blob { background: #040a1c; }
