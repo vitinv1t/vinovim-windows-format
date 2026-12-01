@@ -14,8 +14,9 @@ import { Icon, type NomeIcone } from "./Icon";
 import { Reveal } from "./Reveal";
 import { Intro } from "./Intro";
 import { Gigante } from "./Gigante";
-import { Estrelas } from "./Estrelas";
 import { Comandos } from "./Comandos";
+import { Titulo } from "./Titulo";
+import { Inclinar } from "./Inclinar";
 import { Telas } from "./Telas";
 import { useIdioma, useT } from "./Idioma";
 import { GITHUB_URL } from "@/lib/config";
@@ -155,14 +156,11 @@ export function Pagina({ release }: { release: Release | null }) {
 
         {/* II · Como funciona, em escuro */}
         <section id="como-funciona" className="ed-s ed-esc ed-rasga" style={{ clipPath: RASGO.b }}>
-          <Estrelas />
           <Gigante>{t("Partição")}</Gigante>
           <div className="wrap">
             <Reveal className="ed-cab">
               <span className="ed-n">II</span>
-              <h2 className="ed-h">
-                {t("Como funciona sem pen-drive")}
-              </h2>
+              <Titulo className="ed-h" texto={t("Como funciona sem pen-drive")} />
             </Reveal>
             <ComoFunciona />
           </div>
@@ -174,14 +172,12 @@ export function Pagina({ release }: { release: Release | null }) {
           <div className="wrap">
             <Reveal className="ed-cab">
               <span className="ed-n">III</span>
-              <h2 className="ed-h">
-                {t("Escolha o que")} <em>{t("o PC precisa.")}</em>
-              </h2>
+              <Titulo className="ed-h" texto={t("Escolha o que")} em={t("o PC precisa.")} />
               <p className="ed-sub">{t("Formatar do zero, reinstalar sem sair do Windows, ou só reparar. A app recomenda e explica cada um.")}</p>
             </Reveal>
             <div className="ed-modos">
               {MODOS.map((m, i) => (
-                <Reveal key={m.nome} className="ed-modo">
+                <Reveal key={m.nome} className="ed-modo" atraso={i * 0.1}>
                   <span className="ed-rom">{["I", "II", "III"][i]}</span>
                   <div className="ed-modo-t">
                     {i === 0 && <span className="ed-sel">{t("Recomendado")}</span>}
@@ -205,14 +201,11 @@ export function Pagina({ release }: { release: Release | null }) {
 
         {/* IV · Segurança, em escuro */}
         <section id="seguranca" className="ed-s ed-esc ed-rasga" style={{ clipPath: RASGO.d }}>
-          <Estrelas />
           <Gigante>{t("Segurança")}</Gigante>
           <div className="wrap">
             <Reveal className="ed-cab">
               <span className="ed-n">IV</span>
-              <h2 className="ed-h">
-                {t("Diagnóstico primeiro,")} <em>{t("confirmação depois.")}</em>
-              </h2>
+              <Titulo className="ed-h" texto={t("Diagnóstico primeiro,")} em={t("confirmação depois.")} />
               <p className="ed-sub">
                 {t("Cria um ponto de restauro, mostra um registo em tempo real e só altera o disco depois de escrever FORMATAR. Há também um modo de teste que não altera nada.")}
               </p>
@@ -236,14 +229,14 @@ export function Pagina({ release }: { release: Release | null }) {
           <div className="wrap">
             <Reveal className="ed-cab">
               <span className="ed-n">V</span>
-              <h2 className="ed-h">{t("Tudo o que a app faz")}</h2>
+              <Titulo className="ed-h" texto={t("Tudo o que a app faz")} />
             </Reveal>
-            <Reveal className="ed-janela-g">
+            <Inclinar className="ed-janela-g">
               <AppPreview />
-            </Reveal>
+            </Inclinar>
             <div className="ed-app">
               {APP.map(([titulo, texto], i) => (
-                <Reveal key={titulo} className="ed-app-i">
+                <Reveal key={titulo} className="ed-app-i" atraso={(i % 4) * 0.08}>
                   <span>{String(i + 1).padStart(2, "0")}</span>
                   <h3>{t(titulo)}</h3>
                   <p>{t(texto)}</p>
@@ -258,9 +251,7 @@ export function Pagina({ release }: { release: Release | null }) {
           <div className="wrap">
             <Reveal className="ed-cab">
               <span className="ed-n">VI</span>
-              <h2 className="ed-h">
-                {t("Dúvidas?")} <em>{t("Pergunte ao assistente.")}</em>
-              </h2>
+              <Titulo className="ed-h" texto={t("Dúvidas?")} em={t("Pergunte ao assistente.")} />
               <p className="ed-sub">
                 {t("Escreva ou fale. Responde com base nos guias da app, sem IA externa, e diz-lhe o que fazer em cada problema.")}
               </p>
@@ -282,7 +273,6 @@ export function Pagina({ release }: { release: Release | null }) {
 
         {/* VII · Descarregar, em escuro */}
         <section id="download" className="ed-s ed-esc ed-rasga" style={{ clipPath: RASGO.g }}>
-          <Estrelas />
           <Gigante>Windows</Gigante>
           <div className="wrap">
             <Reveal className="ed-cab">
@@ -306,9 +296,7 @@ export function Pagina({ release }: { release: Release | null }) {
           <div className="wrap">
             <Reveal className="ed-cab">
               <span className="ed-n">VIII</span>
-              <h2 className="ed-h">
-                {t("Antes de")} <em>{t("formatar.")}</em>
-              </h2>
+              <Titulo className="ed-h" texto={t("Antes de")} em={t("formatar.")} />
               <p className="ed-sub">
                 {t("Não encontrou a resposta? Abra uma questão no")} <a href={`${GITHUB_URL}/issues`}>GitHub</a>.
               </p>
