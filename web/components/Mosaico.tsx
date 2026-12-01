@@ -73,7 +73,7 @@ export function Mosaico({ className = "" }: { className?: string }) {
       raf = 0,
       visivel = false,
       reveloT = reduzido ? 99 : -1;
-    let fundo: HTMLCanvasElement, mar: HTMLCanvasElement, quadroC: HTMLCanvasElement, pix: HTMLCanvasElement;
+    let fundo!: HTMLCanvasElement, mar!: HTMLCanvasElement, quadroC!: HTMLCanvasElement, pix!: HTMLCanvasElement;
     const fumos: { x: number; y: number; t: number }[] = [];
 
     const montar = () => {
