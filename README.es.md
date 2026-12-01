@@ -12,7 +12,7 @@
   <a href="#cómo-funciona">Cómo funciona</a>
 </p>
 
-<p align="center">[Português (Portugal)](README.md) · [English](README.en.md) · **Español** · [Português (Brasil)](README.pt-BR.md)</p>
+<p align="center"><a href="README.md">Português (Portugal)</a> · <a href="README.en.md">English</a> · <b>Español</b> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 
 ---
 
