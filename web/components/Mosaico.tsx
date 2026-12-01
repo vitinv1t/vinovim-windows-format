@@ -85,8 +85,8 @@ export function Mosaico({ className = "" }: { className?: string }) {
       // esfera em meio-tom
       const S = 7 * dpr;
       const ox = ix + iw * (0.5 + (rato.x - 0.5) * 0.18);
-      const oy = iy + ih * (0.44 + (rato.y - 0.4) * 0.25) + Math.sin(t * 0.9) * 6 * dpr;
-      const R = Math.min(iw * 0.27, ih * 0.5);
+      const oy = iy + ih * (0.34 + (rato.y - 0.4) * 0.2) + Math.sin(t * 0.9) * 6 * dpr;
+      const R = Math.min(iw * 0.22, ih * 0.36);
       const pulso = 0.5 + 0.5 * Math.sin(t * 1.4);
       ctx.save();
       ctx.beginPath();
