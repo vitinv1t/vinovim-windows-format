@@ -10,7 +10,6 @@ import { rasgado } from "@/lib/rasgado";
 import { Icon, LogoPilula, type NomeIcone } from "./Icon";
 import { Reveal } from "./Reveal";
 import { BotaoLuz } from "./BotaoLuz";
-import { Mosaico } from "./Mosaico";
 import { Intro } from "./Intro";
 import { Gigante } from "./Gigante";
 import { Titulo } from "./Titulo";
@@ -278,7 +277,7 @@ export function Pagina({ release }: { release: Release | null }) {
               </p>
             </Reveal>
             <Reveal className="ed-ajuda-cta">
-              <Mosaico />
+              <div className="ed-ajuda-fundo" aria-hidden="true" />
               <div className="ed-ajuda-c">
                 <LogoPilula />
                 <div className="ed-ajuda-base">
