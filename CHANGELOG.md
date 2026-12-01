@@ -4,7 +4,8 @@
 - Novo botão **Copiar relatório**: junta diagnóstico, ISO e registo num só texto para colar num pedido de ajuda (sem a chave do Windows).
 - Antes de formatar, a app mostra quantos GB de Documentos, Imagens e Ambiente de trabalho existem só no disco do Windows e avisa se a pasta da cópia de segurança está nesse disco.
 - Traduções completas em português (Portugal), inglês, espanhol e português (Brasil).
-- Site: pré-visualização atualizada para a versão 4, página de ajuda com problemas comuns, imagem de partilha, sitemap e robots.
+- Site: pré-visualização atualizada para a versão 4, página de ajuda com problemas comuns e assistente (escrita ou voz), imagem de partilha, sitemap e robots.
+- GitHub: modelos de pedido, CONTRIBUTING, SECURITY e notas de versão a partir deste ficheiro.
 
 ## 4.0.2
 - Barra de navegação inferior com fundo translúcido em vez de preto.
