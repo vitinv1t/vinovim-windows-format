@@ -441,6 +441,8 @@ internal static class LocEs
         ["A operação parou antes de alterar o arranque."] = "La operación se detuvo antes de cambiar el arranque.",
         ["{0}{1}"] = "{0}{1}",
         ["Copiar relatório"] = "Copiar informe",
+        ["Resumo: {0} passos concluídos, {1} com erro, em {2}."] = "Resumen: {0} pasos completados, {1} con errores, en {2}.",
+        ["Resumo: {0} passos concluídos em {1}."] = "Resumen: {0} pasos completados en {1}.",
         ["Relatório copiado"] = "Informe copiado",
         ["Cole-o numa mensagem ou numa issue do GitHub. Não inclui a chave do Windows."] = "Péguelo en un mensaje o en una incidencia de GitHub. No incluye la clave de Windows.",
         ["Não foi possível copiar o relatório. Abra o ficheiro de registo e copie de lá."] = "No se pudo copiar el informe. Abra el archivo de registro y copie desde allí.",
