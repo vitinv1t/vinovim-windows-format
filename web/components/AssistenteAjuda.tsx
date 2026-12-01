@@ -4,28 +4,60 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useIdioma } from "./Idioma";
 import { EXTRA, ITENS, SEM_RESPOSTA, procurar, type L4 } from "@/lib/ajudaBase";
+import { GITHUB_URL } from "@/lib/config";
 
 const T: Record<string, L4> = {
   ph: { "pt-PT": "Pergunte sobre a Vinovim Windows Format", en: "Ask about Vinovim Windows Format", es: "Pregunta sobre Vinovim Windows Format", "pt-BR": "Pergunte sobre o Vinovim Windows Format" },
-  think: { "pt-PT": "A pensar", en: "Thinking", es: "Pensando", "pt-BR": "Pensando" },
   send: { "pt-PT": "Enviar", en: "Send", es: "Enviar", "pt-BR": "Enviar" },
   stop: { "pt-PT": "Parar", en: "Stop", es: "Detener", "pt-BR": "Parar" },
-  util: { "pt-PT": "Foi útil", en: "Helpful", es: "Útil", "pt-BR": "Foi útil" },
+  util: { "pt-PT": "Útil", en: "Helpful", es: "Útil", "pt-BR": "Útil" },
+  inutil: { "pt-PT": "Não útil", en: "Not helpful", es: "No útil", "pt-BR": "Não útil" },
+  obrigado: { "pt-PT": "Obrigado!", en: "Thanks!", es: "¡Gracias!", "pt-BR": "Obrigado!" },
+  pena: { "pt-PT": "Pena. Pode abrir um pedido no GitHub.", en: "Sorry about that. You can open an issue on GitHub.", es: "Lo sentimos. Puedes abrir una incidencia en GitHub.", "pt-BR": "Que pena. Você pode abrir um pedido no GitHub." },
+  abrir: { "pt-PT": "Abrir pedido", en: "Open issue", es: "Abrir incidencia", "pt-BR": "Abrir pedido" },
+  titulo: { "pt-PT": "Como posso ajudar?", en: "How can I help?", es: "¿En qué puedo ayudar?", "pt-BR": "Como posso ajudar?" },
+  sub: { "pt-PT": "Escreva ou use a voz. Escolha uma pergunta frequente:", en: "Type or use your voice. Pick a common question:", es: "Escribe o usa la voz. Elige una pregunta frecuente:", "pt-BR": "Escreva ou use a voz. Escolha uma pergunta frequente:" },
   nota: {
-    "pt-PT": "As respostas vêm dos guias do site, sem IA externa; o texto escrito não sai do seu browser. No modo de voz, o reconhecimento de fala é feito pelo serviço do próprio browser (no Chrome e no Edge, em servidores da Google e da Microsoft).",
-    en: "Answers come from the site's guides, with no external AI; typed text stays in your browser. In voice mode, speech recognition is done by your browser's own service (in Chrome and Edge, on Google and Microsoft servers).",
-    es: "Las respuestas salen de las guías del sitio, sin IA externa; el texto escrito no sale de tu navegador. En el modo de voz, el reconocimiento de voz lo hace el servicio del propio navegador (en Chrome y Edge, en servidores de Google y Microsoft).",
-    "pt-BR": "As respostas vêm dos guias do site, sem IA externa; o texto digitado não sai do seu navegador. No modo de voz, o reconhecimento de fala é feito pelo serviço do próprio navegador (no Chrome e no Edge, em servidores do Google e da Microsoft).",
+    "pt-PT": "Respostas dos guias do site, sem IA externa. O texto escrito não sai do seu browser. Na voz, o reconhecimento é feito pelo serviço do próprio browser (Chrome e Edge usam servidores da Google e da Microsoft).",
+    en: "Answers come from the site's guides, with no external AI. Typed text stays in your browser. For voice, recognition is done by your browser's own service (Chrome and Edge use Google and Microsoft servers).",
+    es: "Respuestas de las guías del sitio, sin IA externa. El texto escrito no sale de tu navegador. En voz, el reconocimiento lo hace el servicio del propio navegador (Chrome y Edge usan servidores de Google y Microsoft).",
+    "pt-BR": "Respostas dos guias do site, sem IA externa. O texto digitado não sai do seu navegador. Na voz, o reconhecimento é feito pelo serviço do próprio navegador (Chrome e Edge usam servidores do Google e da Microsoft).",
   },
-  ouvir: { "pt-PT": "A ouvir…", en: "Listening…", es: "Escuchando…", "pt-BR": "Ouvindo…" },
-  falar: { "pt-PT": "Fale a sua pergunta", en: "Say your question", es: "Di tu pregunta", "pt-BR": "Fale sua pergunta" },
+  ouvir: { "pt-PT": "Fale a sua pergunta", en: "Say your question", es: "Di tu pregunta", "pt-BR": "Fale sua pergunta" },
   cancelar: { "pt-PT": "Cancelar", en: "Cancel", es: "Cancelar", "pt-BR": "Cancelar" },
   mic: { "pt-PT": "Perguntar por voz", en: "Ask by voice", es: "Preguntar por voz", "pt-BR": "Perguntar por voz" },
+  pedTit: { "pt-PT": "Permitir o microfone?", en: "Allow the microphone?", es: "¿Permitir el micrófono?", "pt-BR": "Permitir o microfone?" },
+  pedTxt: {
+    "pt-PT": "Para ouvir a sua pergunta, o browser vai pedir acesso ao microfone. A voz só é usada enquanto esta caixa estiver a gravar e é convertida em texto pelo serviço do browser.",
+    en: "To hear your question, the browser will ask for microphone access. Your voice is only used while this box is recording and is turned into text by the browser's service.",
+    es: "Para oír tu pregunta, el navegador pedirá acceso al micrófono. Tu voz solo se usa mientras esta caja graba y el servicio del navegador la convierte en texto.",
+    "pt-BR": "Para ouvir sua pergunta, o navegador vai pedir acesso ao microfone. A voz só é usada enquanto esta caixa estiver gravando e é convertida em texto pelo serviço do navegador.",
+  },
+  permitir: { "pt-PT": "Permitir", en: "Allow", es: "Permitir", "pt-BR": "Permitir" },
+  agoraNao: { "pt-PT": "Agora não", en: "Not now", es: "Ahora no", "pt-BR": "Agora não" },
+  negado: {
+    "pt-PT": "O microfone está bloqueado. Clique no ícone de cadeado ao lado do endereço, permita o microfone para este site e tente outra vez.",
+    en: "The microphone is blocked. Click the lock icon next to the address, allow the microphone for this site and try again.",
+    es: "El micrófono está bloqueado. Haz clic en el candado junto a la dirección, permite el micrófono para este sitio e inténtalo de nuevo.",
+    "pt-BR": "O microfone está bloqueado. Clique no ícone de cadeado ao lado do endereço, permita o microfone para este site e tente de novo.",
+  },
+  semVoz: {
+    "pt-PT": "Este browser não tem reconhecimento de voz (o Brave, por exemplo, desativa-o). Use o Chrome ou o Edge, ou escreva a pergunta.",
+    en: "This browser has no speech recognition (Brave, for example, disables it). Use Chrome or Edge, or type your question.",
+    es: "Este navegador no tiene reconocimiento de voz (Brave, por ejemplo, lo desactiva). Usa Chrome o Edge, o escribe tu pregunta.",
+    "pt-BR": "Este navegador não tem reconhecimento de voz (o Brave, por exemplo, o desativa). Use o Chrome ou o Edge, ou escreva a pergunta.",
+  },
+  rede: {
+    "pt-PT": "O serviço de voz do browser não respondeu. Verifique a ligação ou escreva a pergunta.",
+    en: "The browser's speech service didn't respond. Check your connection or type your question.",
+    es: "El servicio de voz del navegador no respondió. Revisa la conexión o escribe tu pregunta.",
+    "pt-BR": "O serviço de voz do navegador não respondeu. Verifique a conexão ou escreva a pergunta.",
+  },
   semMic: {
-    "pt-PT": "Não consegui aceder ao microfone. Verifique a permissão do browser.",
-    en: "Couldn't access the microphone. Check the browser permission.",
-    es: "No pude acceder al micrófono. Revisa el permiso del navegador.",
-    "pt-BR": "Não consegui acessar o microfone. Verifique a permissão do navegador.",
+    "pt-PT": "Não encontrei nenhum microfone neste dispositivo.",
+    en: "No microphone was found on this device.",
+    es: "No se encontró ningún micrófono en este dispositivo.",
+    "pt-BR": "Não encontrei nenhum microfone neste dispositivo.",
   },
 };
 
@@ -33,11 +65,10 @@ type Reconhecimento = {
   lang: string;
   continuous: boolean;
   interimResults: boolean;
-  onresult: ((e: { resultIndex: number; results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null;
-  onerror: (() => void) | null;
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onerror: ((e: { error: string }) => void) | null;
   onend: (() => void) | null;
   start: () => void;
-  stop: () => void;
   abort: () => void;
 };
 type CtorReconhecimento = new () => Reconhecimento;
@@ -49,63 +80,99 @@ function ctorVoz(): CtorReconhecimento | null {
   const w = window as unknown as { SpeechRecognition?: CtorReconhecimento; webkitSpeechRecognition?: CtorReconhecimento };
   return w.SpeechRecognition || w.webkitSpeechRecognition || null;
 }
+function eBrave() {
+  return typeof navigator !== "undefined" && !!(navigator as unknown as { brave?: unknown }).brave;
+}
 
-type Msg = { id: number; q: string; palavras: string[]; estado: "pensa" | "escreve" | "fim"; parou?: boolean };
+type Msg = { id: number; q: string; palavras: string[]; estado: "pensa" | "escreve" | "fim"; parou?: boolean; voto?: "up" | "down" };
+type Aviso = { tipo: "pedir" | "erro"; texto: string } | null;
 
 const SUGESTOES = [ITENS[0], ITENS[1], ITENS[2], EXTRA[1]];
 
-function Gosto() {
-  const [on, setOn] = useState(false);
-  const [k, setK] = useState(0);
-  const { idioma } = useIdioma();
-  const cores = ["#ff4d6d", "#ff9f0a", "#ffd23f", "#34d17a", "#3ec9ff", "#c69bff", "#ff6ad5", "#ff4d6d"];
+function Seta({ cima }: { cima: boolean }) {
   return (
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      {cima ? (
+        <path d="M7 11v9H4v-9h3zm0 0 4-8a2 2 0 0 1 2 2v4h6a2 2 0 0 1 2 2.3l-1 6A2 2 0 0 1 18 20H7" />
+      ) : (
+        <path d="M17 13V4h3v9h-3zm0 0-4 8a2 2 0 0 1-2-2v-4H5a2 2 0 0 1-2-2.3l1-6A2 2 0 0 1 6 4h11" />
+      )}
+    </svg>
+  );
+}
+
+function Explosao({ k, cores }: { k: number; cores: string[] }) {
+  return (
+    <>
+      {cores.map((c, i) => {
+        const a = (i / cores.length) * Math.PI * 2 + 0.2;
+        const r = 20 + (i % 2) * 6;
+        return (
+          <motion.i
+            key={`${k}-${i}`}
+            className="ponto"
+            style={{ background: c }}
+            initial={{ x: Math.cos(a) * 7, y: Math.sin(a) * 7, opacity: 1, scale: 1 }}
+            animate={{ x: Math.cos(a) * r, y: Math.sin(a) * r, opacity: 0, scale: 0.3 }}
+            transition={{ duration: 0.55, ease: "easeOut" }}
+          />
+        );
+      })}
+    </>
+  );
+}
+
+const CORES_UP = ["#34d17a", "#ffd23f", "#3ec9ff", "#c69bff", "#ff6ad5", "#ff9f0a", "#34d17a", "#3ec9ff"];
+const CORES_DOWN = ["#8b93a7", "#6b7280", "#a1a8b8", "#6b7280", "#8b93a7", "#a1a8b8"];
+
+function Voto({ voto, onVotar }: { voto?: "up" | "down"; onVotar: (v: "up" | "down") => void }) {
+  const { idioma } = useIdioma();
+  const [k, setK] = useState(0);
+  const botao = (v: "up" | "down", txt: string) => (
     <button
-      className={`gosto ${on ? "on" : ""}`}
-      aria-pressed={on}
+      className={`voto ${v} ${voto === v ? "on" : ""}`}
+      aria-pressed={voto === v}
       onClick={() => {
-        setOn(!on);
-        if (!on) setK((x) => x + 1);
+        setK((x) => x + 1);
+        onVotar(v);
       }}
     >
       <span className="hw">
-        <AnimatePresence>
-          {on &&
-            cores.map((c, i) => {
-              const a = (i / cores.length) * Math.PI * 2 + 0.2;
-              const r = 22 + (i % 2) * 6;
-              return (
-                <motion.i
-                  key={`${k}-${i}`}
-                  className="ponto"
-                  style={{ background: c }}
-                  initial={{ x: Math.cos(a) * 8, y: Math.sin(a) * 8, opacity: 1, scale: 1 }}
-                  animate={{ x: Math.cos(a) * r, y: Math.sin(a) * r, opacity: 0, scale: 0.3 }}
-                  transition={{ duration: 0.55, ease: "easeOut" }}
-                />
-              );
-            })}
-        </AnimatePresence>
-        <motion.svg
-          viewBox="0 0 24 24"
-          width="18"
-          height="18"
-          key={`h${k}${on}`}
-          initial={{ scale: on ? 0.6 : 0.85 }}
+        <AnimatePresence>{voto === v && <Explosao k={k} cores={v === "up" ? CORES_UP : CORES_DOWN} />}</AnimatePresence>
+        <motion.span
+          key={`${v}${k}`}
+          style={{ display: "grid" }}
+          initial={{ scale: voto === v ? 0.6 : 1 }}
           animate={{ scale: 1 }}
           transition={{ type: "spring", stiffness: 520, damping: 13 }}
         >
-          <path
-            d="M12 20.3s-7.6-4.6-9.2-9.4C1.7 7.6 3.9 4.5 7.1 4.5c2 0 3.6 1.1 4.9 3 1.3-1.9 2.9-3 4.9-3 3.2 0 5.4 3.1 4.3 6.4-1.6 4.8-9.2 9.4-9.2 9.4z"
-            fill={on ? "#ff4d6d" : "transparent"}
-            stroke={on ? "#ff4d6d" : "currentColor"}
-            strokeWidth="1.9"
-            strokeLinejoin="round"
-          />
-        </motion.svg>
+          <Seta cima={v === "up"} />
+        </motion.span>
       </span>
-      {T.util[idioma]}
+      {txt}
     </button>
+  );
+  return (
+    <div className="votos">
+      {botao("up", T.util[idioma])}
+      {botao("down", T.inutil[idioma])}
+      <AnimatePresence mode="wait">
+        {voto && (
+          <motion.span key={voto} className="agradece" initial={{ opacity: 0, x: -4 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }}>
+            {voto === "up" ? (
+              T.obrigado[idioma]
+            ) : (
+              <>
+                {T.pena[idioma]}{" "}
+                <a href={`${GITHUB_URL}/issues/new/choose`} target="_blank" rel="noreferrer">
+                  {T.abrir[idioma]}
+                </a>
+              </>
+            )}
+          </motion.span>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
 
@@ -120,11 +187,7 @@ function PontosGoo() {
       </svg>
       <span className="goo-c">
         {[0, 1, 2].map((i) => (
-          <motion.i
-            key={i}
-            animate={{ y: [0, -9, 0] }}
-            transition={{ duration: 0.7, repeat: Infinity, delay: i * 0.16, ease: "easeInOut" }}
-          />
+          <motion.i key={i} animate={{ y: [0, -9, 0] }} transition={{ duration: 0.7, repeat: Infinity, delay: i * 0.16, ease: "easeInOut" }} />
         ))}
       </span>
     </span>
@@ -137,13 +200,13 @@ export function AssistenteAjuda() {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [ocupado, setOcupado] = useState(false);
   const campo = useRef<HTMLTextAreaElement>(null);
-  const fim = useRef<HTMLDivElement>(null);
+  const rolo = useRef<HTMLDivElement>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const idRef = useRef(0);
   const [voz, setVoz] = useState(false);
   const [vozOk, setVozOk] = useState(false);
   const [ouvido, setOuvido] = useState("");
-  const [erroMic, setErroMic] = useState(false);
+  const [aviso, setAviso] = useState<Aviso>(null);
   const [seg, setSeg] = useState(0);
   const barras = useRef<(HTMLSpanElement | null)[]>([]);
   const rec = useRef<Reconhecimento | null>(null);
@@ -151,7 +214,8 @@ export function AssistenteAjuda() {
   const ctx = useRef<AudioContext | null>(null);
   const raf = useRef(0);
   const ouvidoRef = useRef("");
-  useEffect(() => setVozOk(!!ctorVoz() && !!navigator.mediaDevices?.getUserMedia), []);
+  const fatal = useRef(false);
+  useEffect(() => setVozOk(typeof navigator !== "undefined" && !!navigator.mediaDevices?.getUserMedia), []);
 
   const fecharVoz = () => {
     cancelAnimationFrame(raf.current);
@@ -161,7 +225,11 @@ export function AssistenteAjuda() {
       r.onend = null;
       r.onresult = null;
       r.onerror = null;
-      try { r.abort(); } catch {}
+      try {
+        r.abort();
+      } catch {
+        /* já parado */
+      }
     }
     stream.current?.getTracks().forEach((t) => t.stop());
     stream.current = null;
@@ -178,10 +246,65 @@ export function AssistenteAjuda() {
     return () => clearInterval(id);
   }, [voz]);
 
-  const iniciarVoz = async () => {
+  const limpar = () => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+  };
+  useEffect(() => limpar, []);
+
+  useEffect(() => {
+    const el = campo.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = Math.min(el.scrollHeight, 88) + "px";
+  }, [texto]);
+
+  // Segue o fim da conversa só dentro da caixa, sem mexer na página.
+  useEffect(() => {
+    const el = rolo.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [msgs]);
+
+  const atualizar = (id: number, p: Partial<Msg>) => setMsgs((m) => m.map((x) => (x.id === id ? { ...x, ...p } : x)));
+
+  const enviar = (pergunta: string) => {
+    const q = pergunta.trim();
+    if (!q || ocupado) return;
+    const id = ++idRef.current;
+    const achado = procurar(q);
+    const resposta = achado ? achado.r.map((r) => r[idioma]).join(" ") : SEM_RESPOSTA[idioma];
+    const palavras = resposta.split(" ");
+    setMsgs((m) => [...m.slice(-5), { id, q, palavras: [], estado: "pensa" }]);
+    setTexto("");
+    setAviso(null);
+    setOcupado(true);
+    timers.current.push(
+      setTimeout(() => {
+        atualizar(id, { estado: "escreve" });
+        palavras.forEach((_, i) =>
+          timers.current.push(
+            setTimeout(() => {
+              const fim = i === palavras.length - 1;
+              atualizar(id, { palavras: palavras.slice(0, i + 1), ...(fim ? { estado: "fim" as const } : {}) });
+              if (fim) setOcupado(false);
+            }, i * 38),
+          ),
+        );
+      }, 900),
+    );
+  };
+
+  const parar = () => {
+    limpar();
+    setMsgs((m) => m.map((x) => (x.estado !== "fim" ? { ...x, estado: "fim", parou: true } : x)));
+    setOcupado(false);
+  };
+
+  const comecarGravar = async () => {
     const Ctor = ctorVoz();
-    if (!Ctor || ocupado) return;
-    setErroMic(false);
+    if (!Ctor) return;
+    setAviso(null);
+    fatal.current = false;
     try {
       const st = await navigator.mediaDevices.getUserMedia({ audio: true });
       stream.current = st;
@@ -198,7 +321,7 @@ export function AssistenteAjuda() {
           ult = t;
           an.getByteTimeDomainData(dados);
           let max = 0;
-          for (const v of dados) max = Math.max(max, Math.abs(v - 128) / 128);
+          for (let i = 0; i < dados.length; i++) max = Math.max(max, Math.abs(dados[i] - 128) / 128);
           hist.shift();
           hist.push(Math.max(0.12, Math.min(1, max * 2.2)));
           barras.current.forEach((b, i) => {
@@ -221,17 +344,49 @@ export function AssistenteAjuda() {
         ouvidoRef.current = txt.trim();
         setOuvido(txt.trim());
       };
-      r.onerror = () => {};
+      r.onerror = (e) => {
+        const code = e.error;
+        if (code === "no-speech" || code === "aborted") return;
+        fatal.current = true;
+        const texto = code === "not-allowed" || code === "service-not-allowed" ? (eBrave() ? T.semVoz : T.negado) : code === "audio-capture" ? T.semMic : code === "network" ? (eBrave() ? T.semVoz : T.rede) : T.rede;
+        fecharVoz();
+        setAviso({ tipo: "erro", texto: texto[idioma] });
+      };
       r.onend = () => {
-        try { r.start(); } catch {}
+        if (fatal.current || !rec.current) return;
+        try {
+          r.start();
+        } catch {
+          /* já a correr */
+        }
       };
       rec.current = r;
       r.start();
       setVoz(true);
-    } catch {
+    } catch (e) {
       fecharVoz();
-      setErroMic(true);
+      const nome = (e as { name?: string }).name;
+      setAviso({ tipo: "erro", texto: (nome === "NotFoundError" ? T.semMic : T.negado)[idioma] });
     }
+  };
+
+  // Primeiro toque no microfone: explica e pede licença antes de o browser pedir a dele.
+  const tocarMic = async () => {
+    if (ocupado) return;
+    if (!ctorVoz() || eBrave()) {
+      setAviso({ tipo: "erro", texto: T.semVoz[idioma] });
+      return;
+    }
+    let estado: string = "prompt";
+    try {
+      const p = await navigator.permissions.query({ name: "microphone" as PermissionName });
+      estado = p.state;
+    } catch {
+      /* alguns browsers não expõem a permissão */
+    }
+    if (estado === "denied") setAviso({ tipo: "erro", texto: T.negado[idioma] });
+    else if (estado === "granted") comecarGravar();
+    else setAviso({ tipo: "pedir", texto: "" });
   };
 
   const enviarVoz = () => {
@@ -240,160 +395,135 @@ export function AssistenteAjuda() {
     if (q) enviar(q);
   };
 
-  const limpar = () => {
-    timers.current.forEach(clearTimeout);
-    timers.current = [];
-  };
-  useEffect(() => limpar, []);
-
-  useEffect(() => {
-    const el = campo.current;
-    if (!el) return;
-    el.style.height = "auto";
-    el.style.height = Math.min(el.scrollHeight, 88) + "px";
-  }, [texto]);
-
-  const atualizar = (id: number, p: Partial<Msg>) => setMsgs((m) => m.map((x) => (x.id === id ? { ...x, ...p } : x)));
-
-  const enviar = (pergunta: string) => {
-    const q = pergunta.trim();
-    if (!q || ocupado) return;
-    const id = ++idRef.current;
-    const achado = procurar(q);
-    const resposta = achado ? achado.r.map((r) => r[idioma]).join(" ") : SEM_RESPOSTA[idioma];
-    const palavras = resposta.split(" ");
-    setMsgs((m) => [...m.slice(-3), { id, q, palavras: [], estado: "pensa" }]);
-    setTexto("");
-    setOcupado(true);
-    timers.current.push(
-      setTimeout(() => {
-        atualizar(id, { estado: "escreve" });
-        palavras.forEach((_, i) =>
-          timers.current.push(
-            setTimeout(() => {
-              atualizar(id, { palavras: palavras.slice(0, i + 1) });
-              if (i === palavras.length - 1) {
-                atualizar(id, { estado: "fim" });
-                setOcupado(false);
-              }
-            }, i * 55),
-          ),
-        );
-      }, 1100),
-    );
-  };
-
-  const parar = () => {
-    limpar();
-    setMsgs((m) => m.map((x) => (x.estado !== "fim" ? { ...x, estado: "fim", parou: true } : x)));
-    setOcupado(false);
-  };
-
-  useEffect(() => {
-    fim.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  }, [msgs]);
-
   const pronto = ocupado || !!texto.trim();
 
   return (
     <section className="assist" aria-label="Assistente">
-      <div className="assist-msgs" aria-live="polite">
-        {msgs.map((m) => (
-          <div key={m.id} className="assist-par">
-            <motion.div className="eu" initial={{ opacity: 0, y: 12, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }}>
-              {m.q}
-            </motion.div>
-            <motion.div layout className="ia" transition={{ type: "spring", stiffness: 300, damping: 26 }}>
-              {m.estado === "pensa" ? (
-                <PontosGoo />
-              ) : (
-                <p>
-                  {m.palavras.map((w, i) => (
-                    <motion.span
-                      key={i}
-                      className="wd"
-                      initial={{ opacity: 0, y: 6, filter: "blur(4px)" }}
-                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                      transition={{ type: "spring", stiffness: 340, damping: 26 }}
-                    >
-                      {w}{" "}
-                    </motion.span>
-                  ))}
-                </p>
-              )}
-              {m.estado === "fim" && !m.parou && <Gosto />}
-            </motion.div>
-          </div>
-        ))}
-        <div ref={fim} />
-      </div>
-
-      {!msgs.length && (
-        <div className="assist-sug">
-          {SUGESTOES.map((s, i) => (
-            <button key={i} onClick={() => enviar(s.p[idioma])}>
-              {s.p[idioma]}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {voz ? (
-        <div className="pb voz">
-          <div className="voz-topo">
-            <span className="rec" aria-hidden="true" />
-            <span className="tempo">{String(Math.floor(seg / 60)).padStart(2, "0")}:{String(seg % 60).padStart(2, "0")}</span>
-            <span className="legenda">{ouvido || T.falar[idioma]}</span>
-          </div>
-          <div className="onda" aria-hidden="true">
-            {Array.from({ length: BARRAS }).map((_, i) => (
-              <span key={i} ref={(el) => { barras.current[i] = el; }} />
-            ))}
-          </div>
-          <div className="voz-acoes">
-            <button className="vcancel" onClick={fecharVoz}>{T.cancelar[idioma]}</button>
-            <button className="vsend" onClick={enviarVoz} disabled={!ouvido}>{T.send[idioma]}</button>
-          </div>
-        </div>
-      ) : (
-        <div className="pb">
-          <textarea
-            ref={campo}
-            rows={1}
-            value={texto}
-            placeholder={T.ph[idioma]}
-            aria-label={T.ph[idioma]}
-            onChange={(e) => setTexto(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
-                e.preventDefault();
-                enviar(texto);
-              }
-            }}
-          />
-          {vozOk && (
-            <button className="mic" aria-label={T.mic[idioma]} title={T.mic[idioma]} onClick={iniciarVoz} disabled={ocupado}>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="9" y="3" width="6" height="12" rx="3" />
-                <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
-              </svg>
-            </button>
+      <div className="assist-card">
+        <div className="assist-msgs" ref={rolo} aria-live="polite">
+          {!msgs.length ? (
+            <div className="assist-vazio">
+              <h2>{T.titulo[idioma]}</h2>
+              <p>{T.sub[idioma]}</p>
+              <div className="assist-sug">
+                {SUGESTOES.map((s, i) => (
+                  <button key={i} onClick={() => enviar(s.p[idioma])}>
+                    {s.p[idioma]}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            msgs.map((m) => (
+              <div key={m.id} className="assist-par">
+                <motion.div className="eu" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
+                  {m.q}
+                </motion.div>
+                <div className="ia">
+                  {m.estado === "pensa" ? (
+                    <PontosGoo />
+                  ) : (
+                    <p>
+                      {m.palavras.map((w, i) => (
+                        <motion.span key={i} className="wd" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+                          {w}{" "}
+                        </motion.span>
+                      ))}
+                    </p>
+                  )}
+                  {m.estado === "fim" && !m.parou && <Voto voto={m.voto} onVotar={(v) => atualizar(m.id, { voto: m.voto === v ? undefined : v })} />}
+                </div>
+              </div>
+            ))
           )}
-          <button
-            className={`send ${pronto ? "ready" : ""}`}
-            aria-label={ocupado ? T.stop[idioma] : T.send[idioma]}
-            onClick={() => (ocupado ? parar() : enviar(texto))}
-          >
-            <motion.i animate={{ scale: ocupado ? 0 : 1, rotate: ocupado ? 90 : 0 }} className="seta">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
-                <path d="M12 19V5M6 11l6-6 6 6" />
-              </svg>
-            </motion.i>
-            <motion.i animate={{ scale: ocupado ? 1 : 0 }} className="quad" />
-          </button>
         </div>
-      )}
-      {erroMic && <p className="assist-nota" role="alert">{T.semMic[idioma]}</p>}
+
+        <AnimatePresence>
+          {aviso && !voz && (
+            <motion.div className={`assist-aviso ${aviso.tipo}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} role="alert">
+              {aviso.tipo === "pedir" ? (
+                <>
+                  <b>{T.pedTit[idioma]}</b>
+                  <span>{T.pedTxt[idioma]}</span>
+                  <div className="acoes">
+                    <button className="vcancel" onClick={() => setAviso(null)}>
+                      {T.agoraNao[idioma]}
+                    </button>
+                    <button className="vsend" onClick={comecarGravar}>
+                      {T.permitir[idioma]}
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <span>{aviso.texto}</span>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {voz ? (
+          <div className="pb voz">
+            <div className="voz-topo">
+              <span className="rec" aria-hidden="true" />
+              <span className="tempo">
+                {String(Math.floor(seg / 60)).padStart(2, "0")}:{String(seg % 60).padStart(2, "0")}
+              </span>
+              <span className="legenda">{ouvido || T.ouvir[idioma]}</span>
+            </div>
+            <div className="onda" aria-hidden="true">
+              {Array.from({ length: BARRAS }).map((_, i) => (
+                <span
+                  key={i}
+                  ref={(el) => {
+                    barras.current[i] = el;
+                  }}
+                />
+              ))}
+            </div>
+            <div className="voz-acoes">
+              <button className="vcancel" onClick={fecharVoz}>
+                {T.cancelar[idioma]}
+              </button>
+              <button className="vsend" onClick={enviarVoz} disabled={!ouvido}>
+                {T.send[idioma]}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="pb">
+            <textarea
+              ref={campo}
+              rows={1}
+              value={texto}
+              placeholder={T.ph[idioma]}
+              aria-label={T.ph[idioma]}
+              onChange={(e) => setTexto(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  enviar(texto);
+                }
+              }}
+            />
+            {vozOk && (
+              <button className="mic" aria-label={T.mic[idioma]} title={T.mic[idioma]} onClick={tocarMic} disabled={ocupado}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="9" y="3" width="6" height="12" rx="3" />
+                  <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+                </svg>
+              </button>
+            )}
+            <button className={`send ${pronto ? "ready" : ""}`} aria-label={ocupado ? T.stop[idioma] : T.send[idioma]} onClick={() => (ocupado ? parar() : enviar(texto))}>
+              <motion.i animate={{ scale: ocupado ? 0 : 1, rotate: ocupado ? 90 : 0 }} className="seta">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+                  <path d="M12 19V5M6 11l6-6 6 6" />
+                </svg>
+              </motion.i>
+              <motion.i animate={{ scale: ocupado ? 1 : 0 }} className="quad" />
+            </button>
+          </div>
+        )}
+      </div>
       <p className="assist-nota">{T.nota[idioma]}</p>
     </section>
   );
