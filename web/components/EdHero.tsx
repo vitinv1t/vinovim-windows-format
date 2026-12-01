@@ -1,11 +1,13 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Ancora from "./Ancora";
 import { AppPreview } from "./AppPreview";
 import { DownloadButton } from "./DownloadButton";
 import { Icon } from "./Icon";
 import { useT } from "./Idioma";
 import { SECCOES } from "./Indice";
+import { Estrelas } from "./Estrelas";
 import { useRelease } from "./useRelease";
 import type { Release } from "@/lib/release";
 
@@ -25,7 +27,39 @@ function Cipreste({ className }: { className: string }) {
 export function EdHero({ release: inicial }: { release: Release | null }) {
   const release = useRelease(inicial);
   const t = useT();
+  const palco = useRef<HTMLDivElement>(null);
+  const [entrou, setEntrou] = useState(false);
+
+  // progresso do scroll dentro do palco (0 a 1) em --ed-k; a entrada é uma classe posta após o 1.º frame
+  useEffect(() => {
+    const el = palco.current;
+    if (!el) return;
+    const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const id = requestAnimationFrame(() => setEntrou(true));
+    if (reduzido) return () => cancelAnimationFrame(id);
+    let raf = 0;
+    const atualizar = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const k = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)));
+      el.style.setProperty("--ed-k", k.toFixed(4));
+    };
+    const pedir = () => {
+      if (!raf) raf = requestAnimationFrame(atualizar);
+    };
+    atualizar();
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    return () => {
+      cancelAnimationFrame(id);
+      window.removeEventListener("scroll", pedir);
+      window.removeEventListener("resize", pedir);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
+    <div ref={palco} className={`ed-palco${entrou ? " entrou" : ""}`}>
     <div id="inicio" className="ed-hero">
       <div className="ed-ceu" aria-hidden="true" />
       <div className="ed-nuvens" aria-hidden="true">
@@ -71,6 +105,11 @@ export function EdHero({ release: inicial }: { release: Release | null }) {
         </div>
       </div>
 
+      <div className="ed-blob" aria-hidden="true">
+        <Estrelas />
+      </div>
+      <div className="ed-mini" aria-hidden="true">Vinovim Windows Format</div>
+
       <div className="ed-chamada">
         <p className="ed-grande">
           {t("Formate o Windows.")} <em>{t("Sem pen-drive.")}</em>
@@ -83,6 +122,7 @@ export function EdHero({ release: inicial }: { release: Release | null }) {
           </Ancora>
         </div>
       </div>
+    </div>
     </div>
   );
 }
