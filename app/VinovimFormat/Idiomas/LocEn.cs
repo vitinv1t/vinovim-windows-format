@@ -337,7 +337,7 @@ internal static class LocEn
         ["Continuar a segurar…"] = "Keep holding…",
         ["Apagado"] = "Deleted",
         ["A trabalhar"] = "Working",
-        ["ou clique para escolher o ficheiro .iso"] = "or click to choose the .iso file",
+        ["clique para escolher o ficheiro .iso ou copie-o no Explorador e carregue em Ctrl+V"] = "click to choose the .iso file, or copy it in File Explorer and press Ctrl+V",
         ["Expandir"] = "Expand",
         ["Sair do ecrã inteiro (F11)"] = "Exit full screen (F11)",
         ["{0} · veja os avisos abaixo ou escolha outra ISO."] = "{0} · see the warnings below or choose another ISO.",

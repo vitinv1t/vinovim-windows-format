@@ -1,5 +1,8 @@
 # Alterações
 
+## 4.2.3
+- Passo 3: pode copiar a ISO no Explorador e carregar em **Ctrl+V** na app. O Windows não deixa arrastar ficheiros de um Explorador normal para uma app de administrador, mas a área de transferência funciona sempre. Arrastar continua disponível quando o Windows o permite.
+
 ## 4.2.2
 - Arrastar a ISO para a zona do passo 3 passa a funcionar também com a app a correr como administrador (o Windows bloqueava o arrastar a partir do Explorador). Se o seu Windows ainda o bloquear, clicar na zona abre o seletor de ficheiros.
 

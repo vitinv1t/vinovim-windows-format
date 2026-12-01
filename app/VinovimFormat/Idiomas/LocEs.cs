@@ -337,7 +337,7 @@ internal static class LocEs
         ["Continuar a segurar…"] = "Siga manteniendo…",
         ["Apagado"] = "Eliminado",
         ["A trabalhar"] = "Trabajando",
-        ["ou clique para escolher o ficheiro .iso"] = "o haga clic para elegir el archivo .iso",
+        ["clique para escolher o ficheiro .iso ou copie-o no Explorador e carregue em Ctrl+V"] = "haz clic para elegir el archivo .iso, o cópialo en el Explorador y pulsa Ctrl+V",
         ["Expandir"] = "Expandir",
         ["Sair do ecrã inteiro (F11)"] = "Salir de pantalla completa (F11)",
         ["{0} · veja os avisos abaixo ou escolha outra ISO."] = "{0} · vea los avisos de abajo o elija otra ISO.",

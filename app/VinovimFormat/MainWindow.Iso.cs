@@ -553,7 +553,7 @@ public partial class MainWindow
         TxtHashResultado.Text = "";
         ListaIso.ItemsSource = null;
         BtnApagarIso.Reiniciar();
-        Zona.Definir(EstadoZona.Vazio, "Largue aqui a ISO do Windows", "ou clique para escolher o ficheiro .iso");
+        Zona.Definir(EstadoZona.Vazio, "Largue aqui a ISO do Windows", "clique para escolher o ficheiro .iso ou copie-o no Explorador e carregue em Ctrl+V");
         AtualizarBotoes();
     }
 }
