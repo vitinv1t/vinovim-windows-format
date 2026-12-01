@@ -90,7 +90,6 @@
             <ControlTemplate TargetType="Button">
               <Border x:Name="B" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
                       BorderThickness="1" CornerRadius="12" RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
-                <Border.RenderTransform><ScaleTransform x:Name="Escala" ScaleX="1" ScaleY="1"/></Border.RenderTransform>
                 <Grid>
                   <Border x:Name="Brilho" CornerRadius="11" Background="{StaticResource BrilhoBotao}" Opacity="0" IsHitTestVisible="False"/>
                   <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
@@ -106,8 +105,9 @@
                   </Trigger.ExitActions>
                 </Trigger>
                 <Trigger Property="IsPressed" Value="True">
-                  <Setter TargetName="Escala" Property="ScaleX" Value="0.97"/>
-                  <Setter TargetName="Escala" Property="ScaleY" Value="0.97"/>
+                  <Setter TargetName="B" Property="RenderTransform">
+                    <Setter.Value><ScaleTransform ScaleX="0.97" ScaleY="0.97"/></Setter.Value>
+                  </Setter>
                 </Trigger>
                 <Trigger Property="IsKeyboardFocused" Value="True">
                   <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource DestaqueTexto}"/>
