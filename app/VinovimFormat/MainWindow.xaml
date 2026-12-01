@@ -515,10 +515,15 @@
           </RadialGradientBrush>
         </Grid.Background>
         <StackPanel Margin="56,36,56,48" MaxWidth="880" HorizontalAlignment="Stretch">
-          <Button Content="Voltar à app" Style="{StaticResource Ligacao}" Foreground="{StaticResource DestaqueTexto}" Height="32" Margin="0,0,0,18" Click="BtnDefinicoes_Click"/>
-          <TextBlock Style="{StaticResource Passo}" Text="DEFINIÇÕES"/>
-          <TextBlock Style="{StaticResource Titulo}" Text="A app, à sua maneira"/>
-          <TextBlock x:Name="TxtSobreSistema" Style="{StaticResource Paragrafo}" Text="As alterações guardam-se sozinhas."/>
+          <Button Style="{StaticResource AzulVidro}" HorizontalAlignment="Left" Height="38" Padding="16,0" Margin="0,0,0,26" Click="BtnDefinicoes_Click">
+            <StackPanel Orientation="Horizontal">
+              <Path Style="{StaticResource Icone}" Data="{StaticResource IcBack}" Width="14" Height="14" Margin="0,0,9,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+              <TextBlock Text="Voltar à app" FontWeight="SemiBold"/>
+            </StackPanel>
+          </Button>
+          <TextBlock Style="{StaticResource Passo}" Text="PERSONALIZAR"/>
+          <TextBlock Style="{StaticResource Titulo}" FontFamily="Georgia, Cambria, Palatino Linotype" FontWeight="Normal" FontSize="42" Text="Definições"/>
+          <TextBlock x:Name="TxtSobreSistema" Style="{StaticResource Paragrafo}" Text="A app à sua maneira. As alterações guardam-se sozinhas."/>
           <TextBlock Style="{StaticResource Rotulo}" Text="ECRÃ" Margin="0,22,0,10"/>
           <Border Style="{StaticResource Painel}" Padding="26,2">
             <StackPanel>
