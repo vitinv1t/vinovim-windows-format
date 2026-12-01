@@ -93,10 +93,21 @@ public partial class MainWindow : Window
 
     [DllImport("user32.dll", SetLastError = true)]
     private static extern bool ChangeWindowMessageFilterEx(IntPtr hwnd, uint mensagem, uint acao, IntPtr info);
+    [DllImport("ole32.dll")]
+    private static extern int RevokeDragDrop(IntPtr hwnd);
+    [DllImport("shell32.dll")]
+    private static extern void DragAcceptFiles(IntPtr hwnd, bool aceitar);
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+    private static extern uint DragQueryFile(IntPtr hDrop, uint indice, System.Text.StringBuilder? ficheiro, uint tamanho);
+    [DllImport("shell32.dll")]
+    private static extern void DragFinish(IntPtr hDrop);
+
+    private const int WmDropFiles = 0x0233;
 
     /// <summary>
-    /// A app corre como administrador e o Explorador não: por segurança o Windows bloqueia largar ficheiros em cima
-    /// de uma janela elevada. Estas mensagens são as que o arrastar-e-largar precisa, por isso são permitidas.
+    /// A app corre como administrador e o Explorador não: o Windows bloqueia o arrastar "moderno" (OLE) para uma
+    /// janela elevada. O arrastar antigo (WM_DROPFILES) pode ser permitido, por isso a janela deixa o OLE e passa a
+    /// aceitar ficheiros pelo método antigo, que funciona a partir de um Explorador normal.
     /// </summary>
     private void PermitirArrastarFicheiros()
     {
@@ -104,10 +115,36 @@ public partial class MainWindow : Window
         {
             var hwnd = new WindowInteropHelper(this).Handle;
             const uint permitir = 1; // MSGFLT_ALLOW
-            foreach (var m in new uint[] { 0x0233 /* WM_DROPFILES */, 0x004A /* WM_COPYDATA */, 0x0049 /* WM_COPYGLOBALDATA */ })
+            foreach (var m in new uint[] { WmDropFiles, 0x004A /* WM_COPYDATA */, 0x0049 /* WM_COPYGLOBALDATA */ })
                 ChangeWindowMessageFilterEx(hwnd, m, permitir, IntPtr.Zero);
+            RevokeDragDrop(hwnd);
+            DragAcceptFiles(hwnd, true);
+            HwndSource.FromHwnd(hwnd)?.AddHook(GancharArrastar);
         }
-        catch { /* sem isto só se perde o arrastar: clicar na zona continua a funcionar */ }
+        catch { /* sem isto só se perde o arrastar: clicar na zona e Ctrl+V continuam a funcionar */ }
+    }
+
+    private IntPtr GancharArrastar(IntPtr hwnd, int mensagem, IntPtr wParam, IntPtr lParam, ref bool tratado)
+    {
+        if (mensagem != WmDropFiles) return IntPtr.Zero;
+        tratado = true;
+        try
+        {
+            var n = DragQueryFile(wParam, 0xFFFFFFFF, null, 0);
+            for (uint i = 0; i < n; i++)
+            {
+                var sb = new System.Text.StringBuilder(1024);
+                DragQueryFile(wParam, i, sb, (uint)sb.Capacity);
+                var caminho = sb.ToString();
+                if (!caminho.EndsWith(".iso", StringComparison.OrdinalIgnoreCase)) continue;
+                if (_passo == 2 && !_ocupado && !_execucaoIniciada && Zona.Estado != EstadoZona.Processando)
+                    _ = CarregarIsoAsync(caminho);
+                break;
+            }
+        }
+        catch { /* ignorado */ }
+        finally { DragFinish(wParam); }
+        return IntPtr.Zero;
     }
 
     private void Window_SourceInitialized(object? sender, EventArgs e)
