@@ -167,11 +167,12 @@ section { padding: 140px 0; }
 .disco .rot2 { font-size: 12px; color: var(--mudo); letter-spacing: 0.06em; margin-bottom: 18px; display: flex; justify-content: space-between; }
 .disco .barra { display: flex; gap: 8px; height: 120px; }
 .disco .seg { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px 20px; font-size: 13px; overflow: hidden; white-space: nowrap; border-radius: 999px; min-width: 0; }
-.disco .seg b { font-weight: 700; display: block; font-size: 15px; letter-spacing: -0.02em; }
+.disco .seg b { font-weight: 700; display: block; font-size: 15px; letter-spacing: -0.02em; overflow: hidden; text-overflow: ellipsis; }
+.disco .seg.boot b { font-size: 14px; }
 .disco .seg small { color: inherit; opacity: 0.6; font-size: 12px; }
 .disco .seg.win { background: var(--sup2); border: 1px solid var(--linha2); }
 .disco .seg.novo { background: var(--ac); color: var(--ink); }
-.disco .seg.boot { background: transparent; border: 2px solid var(--ac); color: var(--act); }
+.disco .seg.boot { flex-shrink: 0; min-width: 150px; padding: 16px 18px; background: transparent; border: 2px solid var(--ac); color: var(--act); }
 .disco .seg.livre { background: repeating-linear-gradient(135deg, transparent 0 7px, rgba(255, 255, 255, 0.05) 7px 14px); border: 1px dashed var(--linha2); color: var(--fraco); }
 .disco .legenda { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px; margin-top: 32px; font-size: 14px; color: var(--fraco); }
 .disco .legenda div { display: flex; gap: 10px; align-items: flex-start; }
