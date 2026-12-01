@@ -19,6 +19,10 @@ export function Flor() {
           <stop offset="0.35" stopColor="#9fdcff" stopOpacity="0.55" />
           <stop offset="1" stopColor="#1e6fff" stopOpacity="0" />
         </radialGradient>
+        <mask id="ed-mv" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
+          <rect width="96" height="96" fill="#fff" />
+          <path d="M29 34L48 66L67 34" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+        </mask>
       </defs>
       <g className="ed-petalas">
         {petalas.map((r, i) => (
@@ -33,12 +37,14 @@ export function Flor() {
           </g>
         ))}
       </g>
-      <circle r="260" fill="url(#ed-c)" className="ed-brilho" />
-      {[0, 1, 2, 3, 4].map((i) => (
-        <g key={i} className="ed-spin" style={{ animationDelay: `${-i * 0.16}s` }}>
-          <circle cx="0" cy="-130" r={13 - i * 1.4} fill="#fff" opacity={1 - i * 0.12} />
-        </g>
-      ))}
+      <g className="ed-vivo">
+        <path
+          transform="translate(-150 -150) scale(3.12)"
+          d="M48 5.5Q51 4 54 5.8L82 22Q86 24.3 86 29V67Q86 71.7 82 74L54 90.2Q51 92 48 92Q45 92 42 90.2L14 74Q10 71.7 10 67V29Q10 24.3 14 22L42 5.8Q45 4 48 5.5Z"
+          fill="#fff"
+          mask="url(#ed-mv)"
+        />
+      </g>
     </svg>
   );
 }
