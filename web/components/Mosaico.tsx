@@ -2,49 +2,87 @@
 
 import { useEffect, useRef } from "react";
 
-/** Gerador pseudo-aleatório determinístico (para as nuvens serem sempre iguais). */
-function lcg(seed: number) {
-  let s = seed;
-  return () => (s = (s * 16807) % 2147483647) / 2147483647;
-}
 
-type Puff = { x: number; y: number; r: number };
-
-/** Torre de cúmulo: muitas bolas sobrepostas, mais largas a meio e a afunilar no topo. */
-function torre(W: number, H: number): Puff[] {
-  const a = lcg(7);
-  const out: Puff[] = [];
-  for (let i = 0; i < 150; i++) {
-    const t = a(); // 0 base, 1 topo
-    const larg = Math.pow(Math.sin(Math.PI * Math.min(1, 0.12 + t * 0.9)), 0.8);
-    const cx = W * (0.74 + 0.04 * Math.sin(t * 4.2) - 0.05 * t);
-    const x = cx + (a() - 0.5) * W * 0.34 * larg;
-    const y = H * (0.74 - t * 0.7) + (a() - 0.5) * H * 0.05;
-    const r = H * (0.06 + 0.11 * larg * (0.5 + a() * 0.7));
-    out.push({ x, y, r });
+const N = 256;
+const GRADE = (() => {
+  const g = new Float32Array(N * N);
+  let x = 123456789;
+  for (let i = 0; i < g.length; i++) {
+    x = (x * 1664525 + 1013904223) >>> 0;
+    g[i] = x / 4294967296;
   }
-  return out.sort((p, q) => p.y - q.y);
+  return g;
+})();
+function vn(x: number, y: number) {
+  const xi = Math.floor(x),
+    yi = Math.floor(y);
+  const fx = x - xi,
+    fy = y - yi;
+  const sx = fx * fx * (3 - 2 * fx),
+    sy = fy * fy * (3 - 2 * fy);
+  const x0 = xi & 255,
+    x1 = (xi + 1) & 255,
+    y0 = yi & 255,
+    y1 = (yi + 1) & 255;
+  const a = GRADE[y0 * N + x0],
+    b = GRADE[y0 * N + x1],
+    c = GRADE[y1 * N + x0],
+    d = GRADE[y1 * N + x1];
+  return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
+}
+function fbm(x: number, y: number) {
+  return vn(x, y) * 0.5 + vn(x * 2.03 + 7.1, y * 2.03 + 3.3) * 0.27 + vn(x * 4.1 + 1.7, y * 4.1 + 9.2) * 0.14 + vn(x * 8.2 + 5.3, y * 8.2 + 2.1) * 0.09;
+}
+const sm = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/** Densidade de nuvem em (u,v) normalizados; asp = largura/altura. camada 0: torre e farrapos; 1: mar de nuvens. */
+function densidade(cam: number, u: number, v: number, asp: number, t: number) {
+  const x = u * asp;
+  if (cam === 0) {
+    const cx = 0.7 * asp;
+    const g = Math.exp(-Math.pow((x - cx - 0.1 * (0.8 - v)) / (0.2 + 0.22 * Math.sin(Math.PI * Math.min(1, Math.max(0, (0.85 - v) / 0.85)))), 2));
+    const col = g * sm(0.74, 0.12, v);
+    const n = fbm(x * 2.6 + t * 0.05, v * 2.6 - t * 0.012);
+    const farr = sm(0.55, 0.9, fbm(x * 1.4 - t * 0.03 + 20, v * 3.2 + 4)) * sm(0.5, 0.2, v) * 0.9;
+    return Math.max(col * 1.5 + (n - 0.5) * 1.1, farr * 0.8 + (n - 0.5) * 0.5);
+  }
+  const base = sm(0.7, 1.0, v) * 1.7 + sm(0.83, 0.97, v) * 0.4;
+  const n = fbm(x * 3.2 - t * 0.07, v * 4.2 + 40);
+  return base + (n - 0.5) * 1.15 - 0.15;
 }
 
-function desenharNuvem(c: CanvasRenderingContext2D, puffs: Puff[], luz: boolean) {
-  for (const p of puffs) {
-    const ox = luz ? -p.r * 0.12 : p.r * 0.1;
-    const oy = luz ? -p.r * 0.14 : p.r * 0.12;
-    const g = c.createRadialGradient(p.x + ox, p.y + oy, p.r * 0.1, p.x + ox, p.y + oy, p.r);
-    if (luz) {
-      g.addColorStop(0, "rgba(255,252,244,0.95)");
-      g.addColorStop(0.55, "rgba(247,240,232,0.8)");
-      g.addColorStop(1, "rgba(235,236,248,0)");
-    } else {
-      g.addColorStop(0, "rgba(110,128,196,0.55)");
-      g.addColorStop(0.6, "rgba(120,140,205,0.3)");
-      g.addColorStop(1, "rgba(120,140,205,0)");
+/** Pinta uma camada de nuvens com sombra e luz suaves num canvas pequeno. */
+function pintarNuvens(dst: HTMLCanvasElement, cam: number, t: number) {
+  const c = dst.getContext("2d")!;
+  const w = dst.width,
+    h = dst.height,
+    asp = w / h;
+  const img = c.createImageData(w, h);
+  const d = img.data;
+  for (let j = 0; j < h; j++) {
+    const v = j / h;
+    for (let i = 0; i < w; i++) {
+      const u = i / w;
+      const d0 = densidade(cam, u, v, asp, t);
+      const a = sm(0.32, 0.62, d0);
+      const k = (j * w + i) * 4;
+      if (a <= 0.003) {
+        d[k + 3] = 0;
+        continue;
+      }
+      const d1 = densidade(cam, u - 0.018 / asp, v - 0.03, asp, t);
+      const luz = Math.min(1, Math.max(0, 0.62 - (d1 - d0) * 2.6 + (0.5 - v) * 0.25));
+      d[k] = mix(118, 255, luz);
+      d[k + 1] = mix(142, 250, luz);
+      d[k + 2] = mix(214, 238, luz);
+      d[k + 3] = a * 255;
     }
-    c.fillStyle = g;
-    c.beginPath();
-    c.arc(p.x + ox, p.y + oy, p.r, 0, Math.PI * 2);
-    c.fill();
   }
+  c.putImageData(img, 0, 0);
 }
 
 function criar(w: number, h: number) {
@@ -73,7 +111,8 @@ export function Mosaico({ className = "" }: { className?: string }) {
       raf = 0,
       visivel = false,
       reveloT = reduzido ? 99 : -1;
-    let fundo!: HTMLCanvasElement, mar!: HTMLCanvasElement, quadroC!: HTMLCanvasElement, pix!: HTMLCanvasElement;
+    let fundo!: HTMLCanvasElement, nuvA!: HTMLCanvasElement, nuvB!: HTMLCanvasElement, quadroC!: HTMLCanvasElement, pix!: HTMLCanvasElement;
+    let nuvT = -9;
     const fumos: { x: number; y: number; t: number }[] = [];
 
     const montar = () => {
@@ -86,27 +125,20 @@ export function Mosaico({ className = "" }: { className?: string }) {
       quadroC = criar(W, H);
       pix = criar(W, H);
 
-      // céu + nuvens
+      // céu
       fundo = criar(W, H);
       const c = fundo.getContext("2d")!;
       const sky = c.createLinearGradient(0, 0, 0, H);
-      sky.addColorStop(0, "#0b3fd0");
-      sky.addColorStop(0.55, "#2f7cf0");
-      sky.addColorStop(0.85, "#8cc2ff");
-      sky.addColorStop(1, "#cfe6ff");
+      sky.addColorStop(0, "#0a38c8");
+      sky.addColorStop(0.55, "#2a74ee");
+      sky.addColorStop(1, "#5aa6f8");
       c.fillStyle = sky;
       c.fillRect(0, 0, W, H);
-      const puffs = torre(W, H);
-      desenharNuvem(c, puffs, false);
-      desenharNuvem(c, puffs, true);
-      // pequenas nuvens soltas
-      const a = lcg(21);
-      for (let i = 0; i < 9; i++) {
-        const x = a() * W * 0.55,
-          y = H * (0.08 + a() * 0.4),
-          rr = H * (0.03 + a() * 0.05);
-        desenharNuvem(c, [{ x, y, r: rr }, { x: x + rr * 0.9, y: y + rr * 0.1, r: rr * 0.8 }], true);
-      }
+      const sw = Math.max(40, Math.round(W / (6 * dpr)));
+      const sh = Math.max(24, Math.round(H / (6 * dpr)));
+      nuvA = criar(sw, sh);
+      nuvB = criar(sw, sh);
+      nuvT = -9;
       // viaduto
       const deck = H * 0.74;
       c.fillStyle = "#0a1450";
@@ -122,15 +154,6 @@ export function Mosaico({ className = "" }: { className?: string }) {
         c.fillRect(x, deck + H * 0.022, pil * 0.18, H * 0.3);
       }
 
-      // mar de nuvens (largura dupla, para deslizar em ciclo)
-      mar = criar(W * 2, Math.round(H * 0.4));
-      const m = mar.getContext("2d")!;
-      const b = lcg(99);
-      const ps: Puff[] = [];
-      for (let i = 0; i < 90; i++) ps.push({ x: b() * W * 2, y: mar.height * (0.35 + b() * 0.6), r: H * (0.07 + b() * 0.09) });
-      ps.sort((p, q) => p.y - q.y);
-      desenharNuvem(m, ps, false);
-      desenharNuvem(m, ps, true);
     };
 
     const roda = (c: CanvasRenderingContext2D, x: number, y: number, r: number, ang: number) => {
@@ -204,6 +227,14 @@ export function Mosaico({ className = "" }: { className?: string }) {
       const c = quadroC.getContext("2d")!;
       c.clearRect(0, 0, W, H);
       c.drawImage(fundo, 0, 0);
+      if (t - nuvT > 0.07) {
+        pintarNuvens(nuvA, 0, t);
+        pintarNuvens(nuvB, 1, t);
+        nuvT = t;
+      }
+      c.imageSmoothingEnabled = true;
+      c.imageSmoothingQuality = "high";
+      c.drawImage(nuvA, 0, 0, W, H);
       const deck = H * 0.74;
       const u = H * 0.105;
       const larg = u * 5.7;
@@ -221,11 +252,7 @@ export function Mosaico({ className = "" }: { className?: string }) {
         c.fill();
       }
       while (fumos.length && fumos[0].t > 2.2) fumos.shift();
-      // mar de nuvens por cima do comboio e dos pilares, a deslizar
-      const off = (t * W * 0.012) % W;
-      const my = H - mar.height;
-      c.drawImage(mar, -off, my);
-      c.drawImage(mar, W * 2 - off, my);
+      c.drawImage(nuvB, 0, 0, W, H);
     };
 
     let ultimo = performance.now();
