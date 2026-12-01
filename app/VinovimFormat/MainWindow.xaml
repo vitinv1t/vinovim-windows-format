@@ -191,7 +191,7 @@
       <!-- Conteúdo: segundo cartão flutuante -->
       <Border x:Name="CartaoConteudo" Grid.Column="1" Margin="14,12,14,14" CornerRadius="22" BorderBrush="{StaticResource Linha}" BorderThickness="1">
         <Border.Background>
-          <RadialGradientBrush Center="0.5,0" GradientOrigin="0.5,0" RadiusX="0.8" RadiusY="0.5">
+          <RadialGradientBrush Center="0.5,0" GradientOrigin="0.5,0" RadiusX="0.9" RadiusY="0.7">
             <GradientStop Color="#1F0078D4" Offset="0"/>
             <GradientStop Color="#0A0A0C" Offset="1"/>
           </RadialGradientBrush>
@@ -199,7 +199,7 @@
         <Grid x:Name="CorpoConteudo">
           <DockPanel>
             <!-- Navegação -->
-            <Border x:Name="BarraNavegacao" DockPanel.Dock="Bottom" Background="#66000000" BorderBrush="{StaticResource Linha}" BorderThickness="0,1,0,0" Padding="32,14">
+            <Border x:Name="BarraNavegacao" DockPanel.Dock="Bottom" Background="#0AFFFFFF" BorderBrush="{StaticResource Linha}" BorderThickness="0,1,0,0" Padding="32,14">
               <DockPanel>
                 <Button x:Name="BtnSair" Content="Sair" DockPanel.Dock="Left" Click="BtnSair_Click"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
