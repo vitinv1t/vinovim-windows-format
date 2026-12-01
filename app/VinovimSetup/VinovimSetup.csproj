@@ -13,7 +13,7 @@
     <ApplicationIcon>Assets\vinovim.ico</ApplicationIcon>
     <AssemblyName>VinovimSetup</AssemblyName>
     <RootNamespace>VinovimSetup</RootNamespace>
-    <Version>1.2.0</Version>
+    <Version>1.3.0</Version>
     <Product>Vinovim Windows Format</Product>
     <Company>Vinovim</Company>
     <Copyright>© 2026 Vinovim</Copyright>

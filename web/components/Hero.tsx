@@ -60,7 +60,7 @@ export function Hero({ release: inicial }: { release: Release | null }) {
                 <b>Gratuito</b> e sem anúncios
               </span>
               <span>
-                <b>Instalador</b> ou .exe portátil
+                <b>Instalador</b> simples e desinstalável
               </span>
               <span>
                 <b>Código aberto</b>

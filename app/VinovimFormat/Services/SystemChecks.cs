@@ -101,13 +101,13 @@ public static class SystemChecks
         var r = new List<CheckResult>();
 
         r.Add(s.Admin
-            ? new("Permissão de administrador", CheckStatus.Ok, "A aplicação está rodando como administrador.")
+            ? new("Permissão de administrador", CheckStatus.Ok, "A aplicação está a correr como administrador.")
             : new("Permissão de administrador", CheckStatus.Erro, "Feche e abra a aplicação com \"Executar como administrador\"."));
 
         if (s.Build < 10240)
             r.Add(new("Versão do Windows", CheckStatus.Erro, $"{s.NomeProduto} não é suportado. A aplicação funciona com Windows 10 e 11."));
         else
-            r.Add(new("Versão do Windows", CheckStatus.Ok, $"{s.NomeProduto} ({s.EdicaoAmigavel}) {s.VersaoExibicao}, build {s.Build}, {s.Arquitetura}, idioma {s.Idioma}."));
+            r.Add(new("Versão do Windows", CheckStatus.Ok, $"{s.NomeSistema} {s.VersaoExibicao}, build {s.Build}, {s.Arquitetura}, idioma {s.Idioma}."));
 
         var gb = s.EspacoLivre / 1024d / 1024 / 1024;
         r.Add(s.EspacoLivre >= EspacoMinimoBytes
@@ -144,9 +144,9 @@ public static class SystemChecks
 
         r.Add(s.BitLocker switch
         {
-            BitLockerEstado.Ligado => new("BitLocker / criptografia", CheckStatus.Aviso, $"O disco {s.UnidadeSistema} está criptografado. No passo 4, guarde a chave de recuperação FORA deste PC antes de continuar."),
-            BitLockerEstado.Desligado => new("BitLocker / criptografia", CheckStatus.Ok, "Disco sem criptografia ativa."),
-            _ => new("BitLocker / criptografia", CheckStatus.Info, "Não foi possível verificar o BitLocker. Se usa criptografia, guarde a chave de recuperação antes de continuar."),
+            BitLockerEstado.Ligado => new("BitLocker / encriptação", CheckStatus.Aviso, $"O disco {s.UnidadeSistema} está encriptado. No passo 4, guarde a chave de recuperação FORA deste PC antes de continuar."),
+            BitLockerEstado.Desligado => new("BitLocker / encriptação", CheckStatus.Ok, "Disco sem encriptação ativa."),
+            _ => new("BitLocker / encriptação", CheckStatus.Info, "Não foi possível verificar o BitLocker. Se usa criptografia, guarde a chave de recuperação antes de continuar."),
         });
 
         if (s.IsWindows11 && s.Tpm is not null && !s.Tpm.StartsWith("2"))

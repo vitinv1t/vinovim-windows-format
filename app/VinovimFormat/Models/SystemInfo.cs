@@ -45,9 +45,15 @@ public sealed class SystemInfo
         _ => Edicao,
     };
 
+    /// <summary>"Windows 11 Pro": o nome do produto já traz a edição na maioria dos PCs, por isso não se repete.</summary>
+    public string NomeSistema =>
+        string.IsNullOrWhiteSpace(EdicaoAmigavel) || NomeProduto.Contains(EdicaoAmigavel, StringComparison.OrdinalIgnoreCase)
+            ? NomeProduto
+            : $"{NomeProduto} {EdicaoAmigavel}";
+
     public double EspacoLivreGb => EspacoLivre / 1024d / 1024 / 1024;
 
     public string Resumo =>
-        $"{NomeProduto} {EdicaoAmigavel} {VersaoExibicao}  ·  build {Build}  ·  {Arquitetura}  ·  {Idioma}  ·  " +
+        $"{NomeSistema} {VersaoExibicao}  ·  build {Build}  ·  {Arquitetura}  ·  {Idioma}  ·  " +
         $"{(Uefi ? "UEFI" : "BIOS Legacy")}  ·  {EspacoLivreGb:0.0} GB livres em {UnidadeSistema}";
 }

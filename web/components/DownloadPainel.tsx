@@ -15,6 +15,7 @@ const REQUISITOS = [
 export function DownloadPainel({ release: inicial }: { release: Release | null }) {
   const release = useRelease(inicial);
   const sha = release?.sha256sums;
+  const ficheiro = release?.setupX64 ?? release?.x64;
 
   return (
     <>
@@ -23,13 +24,13 @@ export function DownloadPainel({ release: inicial }: { release: Release | null }
           <i /> Download
         </div>
         <h2>{release ? `Versão ${release.versao.replace(/^v/, "")}` : "Primeira versão a caminho"}</h2>
-        <p className="lead">Instalador com assistente, ou um único .exe portátil. Abra, aceite o pedido de administrador e siga os 4 passos.</p>
+        <p className="lead">Instale em dois cliques. A app abre em ecrã inteiro, pede permissão de administrador e guia-o pelos 4 passos.</p>
         <div className="acoes">
           <DownloadButton release={release} alternativa escuro />
         </div>
-        {sha && release?.x64 && (
+        {sha && ficheiro && (
           <p className="cmdl">
-            Verificar: <a href={sha.url}>SHA256SUMS.txt</a> · Get-FileHash .\{release.x64.nome} -Algorithm SHA256
+            Verificar: <a href={sha.url}>SHA256SUMS.txt</a> · Get-FileHash .\{ficheiro.nome} -Algorithm SHA256
           </p>
         )}
       </div>
@@ -40,7 +41,7 @@ export function DownloadPainel({ release: inicial }: { release: Release | null }
           <dt>Publicada</dt>
           <dd>{release ? formatarData(release.data) : "-"}</dd>
           <dt>Tamanho</dt>
-          <dd>{release?.x64 ? formatarTamanho(release.x64.tamanho) : "-"}</dd>
+          <dd>{ficheiro ? formatarTamanho(ficheiro.tamanho) : "-"}</dd>
           <dt>Sistemas</dt>
           <dd>Windows 10 e 11</dd>
           <dt>Processador</dt>

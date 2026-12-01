@@ -6,17 +6,19 @@
   <Application.Resources>
     <ResourceDictionary>
       <!-- Paleta Vinovim -->
-      <SolidColorBrush x:Key="Fundo" Color="#050506"/>
-      <SolidColorBrush x:Key="Superficie" Color="#0E0E10"/>
-      <SolidColorBrush x:Key="Superficie2" Color="#161619"/>
+      <SolidColorBrush x:Key="Fundo" Color="#09090B"/>
+      <SolidColorBrush x:Key="Superficie" Color="#121215"/>
+      <SolidColorBrush x:Key="Superficie2" Color="#18181C"/>
       <SolidColorBrush x:Key="Linha" Color="#12FFFFFF"/>
       <SolidColorBrush x:Key="LinhaForte" Color="#2EFFFFFF"/>
       <SolidColorBrush x:Key="Texto" Color="#F5F5F7"/>
       <SolidColorBrush x:Key="TextoFraco" Color="#A1A1AA"/>
       <SolidColorBrush x:Key="TextoMudo" Color="#71717A"/>
-      <SolidColorBrush x:Key="Destaque" Color="#D2FF3A"/>
-      <SolidColorBrush x:Key="DestaqueHover" Color="#E1FF7A"/>
-      <SolidColorBrush x:Key="SobreDestaque" Color="#0A0A0A"/>
+      <SolidColorBrush x:Key="Destaque" Color="#0078D4"/>
+      <SolidColorBrush x:Key="DestaqueHover" Color="#1A86DD"/>
+      <SolidColorBrush x:Key="SobreDestaque" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="DestaqueTexto" Color="#4CA3EB"/>
+      <SolidColorBrush x:Key="DestaqueFundo" Color="#1F0078D4"/>
       <SolidColorBrush x:Key="Ok" Color="#4ADE80"/>
       <SolidColorBrush x:Key="Aviso" Color="#FBBF24"/>
       <SolidColorBrush x:Key="Erro" Color="#F87171"/>
@@ -58,15 +60,15 @@
         <Setter Property="Foreground" Value="{StaticResource Texto}"/>
         <Setter Property="Background" Value="{StaticResource Superficie2}"/>
         <Setter Property="BorderBrush" Value="{StaticResource Linha}"/>
-        <Setter Property="Padding" Value="22,0"/>
-        <Setter Property="Height" Value="40"/>
+        <Setter Property="Padding" Value="18,0"/>
+        <Setter Property="Height" Value="38"/>
         <Setter Property="FontSize" Value="13.5"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Template">
           <Setter.Value>
             <ControlTemplate TargetType="Button">
               <Border x:Name="B" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                      BorderThickness="1" CornerRadius="20" Padding="{TemplateBinding Padding}">
+                      BorderThickness="1" CornerRadius="10" Padding="{TemplateBinding Padding}">
                 <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
               </Border>
               <ControlTemplate.Triggers>
@@ -109,7 +111,7 @@
         <Setter Property="Template">
           <Setter.Value>
             <ControlTemplate TargetType="TextBox">
-              <Border x:Name="B" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="14">
+              <Border x:Name="B" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="10">
                 <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
               </Border>
               <ControlTemplate.Triggers>
@@ -170,7 +172,7 @@
         <Setter Property="Template">
           <Setter.Value>
             <ControlTemplate TargetType="RadioButton">
-              <Border x:Name="B" Background="{StaticResource Superficie}" BorderBrush="{StaticResource Linha}" BorderThickness="1" CornerRadius="20" Padding="18,15">
+              <Border x:Name="B" Background="{StaticResource Superficie}" BorderBrush="{StaticResource Linha}" BorderThickness="1" CornerRadius="14" Padding="18,16">
                 <Grid>
                   <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -188,6 +190,7 @@
                 </Trigger>
                 <Trigger Property="IsChecked" Value="True">
                   <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Destaque}"/>
+                  <Setter TargetName="B" Property="Background" Value="{StaticResource DestaqueFundo}"/>
                   <Setter TargetName="Anel" Property="BorderBrush" Value="{StaticResource Destaque}"/>
                   <Setter TargetName="Ponto" Property="Visibility" Value="Visible"/>
                 </Trigger>
@@ -201,7 +204,7 @@
       <!-- ComboBox escuro -->
       <Style TargetType="ComboBox">
         <Setter Property="Foreground" Value="{StaticResource Texto}"/>
-        <Setter Property="Height" Value="40"/>
+        <Setter Property="Height" Value="38"/>
         <Setter Property="MaxDropDownHeight" Value="320"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Template">
@@ -212,7 +215,7 @@
                               IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
                   <ToggleButton.Template>
                     <ControlTemplate TargetType="ToggleButton">
-                      <Border x:Name="B" Background="{StaticResource Superficie}" BorderBrush="{StaticResource Linha}" BorderThickness="1" CornerRadius="20">
+                      <Border x:Name="B" Background="{StaticResource Superficie}" BorderBrush="{StaticResource Linha}" BorderThickness="1" CornerRadius="10">
                         <Path Data="{StaticResource IcChevron}" Style="{StaticResource Icone}" Width="14" Height="14" HorizontalAlignment="Right" Margin="0,0,12,0"/>
                       </Border>
                       <ControlTemplate.Triggers>
@@ -233,7 +236,7 @@
                 <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}"
                        AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
                   <Border Background="{StaticResource Superficie2}" BorderBrush="{StaticResource LinhaForte}" BorderThickness="1"
-                          CornerRadius="18" Margin="0,4,0,0" Padding="6"
+                          CornerRadius="12" Margin="0,4,0,0" Padding="6"
                           MinWidth="{Binding ActualWidth, ElementName=Raiz}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                       <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
@@ -257,7 +260,7 @@
         <Setter Property="Template">
           <Setter.Value>
             <ControlTemplate TargetType="ComboBoxItem">
-              <Border x:Name="B" Background="Transparent" CornerRadius="12" Padding="12,8">
+              <Border x:Name="B" Background="Transparent" CornerRadius="8" Padding="12,8">
                 <ContentPresenter/>
               </Border>
               <ControlTemplate.Triggers>
@@ -265,12 +268,81 @@
                   <Setter TargetName="B" Property="Background" Value="{StaticResource Linha}"/>
                 </Trigger>
                 <Trigger Property="IsSelected" Value="True">
-                  <Setter TargetName="B" Property="Background" Value="#33D2FF3A"/>
+                  <Setter TargetName="B" Property="Background" Value="#330078D4"/>
                 </Trigger>
               </ControlTemplate.Triggers>
             </ControlTemplate>
           </Setter.Value>
         </Setter>
+      </Style>
+
+      <!-- Barra de deslocamento fina e discreta (sem a barra branca do Windows) -->
+      <Style x:Key="BotaoInvisivel" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="RepeatButton">
+              <Border Background="Transparent"/>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <Style x:Key="PolegarFino" TargetType="Thumb">
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Thumb">
+              <Border x:Name="P" Background="#33FFFFFF" CornerRadius="3" Margin="3"/>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="P" Property="Background" Value="#55FFFFFF"/>
+                </Trigger>
+                <Trigger Property="IsDragging" Value="True">
+                  <Setter TargetName="P" Property="Background" Value="#77FFFFFF"/>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <Style TargetType="ScrollBar">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Width" Value="12"/>
+        <Setter Property="MinWidth" Value="12"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="ScrollBar">
+              <Grid Background="Transparent">
+                <Track x:Name="PART_Track" IsDirectionReversed="True">
+                  <Track.DecreaseRepeatButton>
+                    <RepeatButton Command="ScrollBar.PageUpCommand" Style="{StaticResource BotaoInvisivel}"/>
+                  </Track.DecreaseRepeatButton>
+                  <Track.IncreaseRepeatButton>
+                    <RepeatButton Command="ScrollBar.PageDownCommand" Style="{StaticResource BotaoInvisivel}"/>
+                  </Track.IncreaseRepeatButton>
+                  <Track.Thumb>
+                    <Thumb Style="{StaticResource PolegarFino}"/>
+                  </Track.Thumb>
+                </Track>
+              </Grid>
+              <ControlTemplate.Triggers>
+                <Trigger Property="Orientation" Value="Horizontal">
+                  <Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="False"/>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+          <Trigger Property="Orientation" Value="Horizontal">
+            <Setter Property="Width" Value="Auto"/>
+            <Setter Property="MinWidth" Value="0"/>
+            <Setter Property="Height" Value="12"/>
+            <Setter Property="MinHeight" Value="12"/>
+          </Trigger>
+        </Style.Triggers>
       </Style>
 
       <Style TargetType="ProgressBar">
