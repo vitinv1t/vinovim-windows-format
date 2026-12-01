@@ -1,22 +1,27 @@
+"use client";
+
 import Ancora from "./Ancora";
+import { SeletorIdioma, useT } from "./Idioma";
 import { Logo } from "./Icon";
 
 export function Nav() {
+  const t = useT();
   return (
     <header className="nav">
       <div className="caixa">
-        <a className="marca" href="/" aria-label="Vinovim Windows Format, início">
+        <a className="marca" href="/" aria-label={t("Vinovim Windows Format, início")}>
           <Logo />
           Vinovim <span>Windows</span>
         </a>
-        <nav className="links" aria-label="Secções">
-          <Ancora alvo="como-funciona">Como funciona</Ancora>
-          <Ancora alvo="modos">Modos</Ancora>
-          <Ancora alvo="seguranca">Segurança</Ancora>
-          <Ancora alvo="perguntas">Perguntas</Ancora>
+        <nav className="links" aria-label={t("Secções")}>
+          <Ancora alvo="como-funciona">{t("Como funciona")}</Ancora>
+          <Ancora alvo="modos">{t("Modos")}</Ancora>
+          <Ancora alvo="seguranca">{t("Segurança")}</Ancora>
+          <Ancora alvo="perguntas">{t("Perguntas")}</Ancora>
         </nav>
+        <SeletorIdioma />
         <Ancora className="btn s p" alvo="download">
-          Descarregar
+          {t("Descarregar")}
         </Ancora>
       </div>
     </header>

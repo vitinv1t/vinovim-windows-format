@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useT } from "@/components/Idioma";
 
 /** Volta ao início assim que a manutenção terminar. */
 export function EstadoManutencao() {
@@ -19,4 +20,14 @@ export function EstadoManutencao() {
     return () => clearInterval(id);
   }, []);
   return null;
+}
+
+export function TextoManutencao() {
+  const t = useT();
+  return (
+    <>
+      <h1>{t("Voltamos já.")}</h1>
+      <p>{t("O Vinovim Windows Format está em manutenção por uns minutos. A página abre sozinha quando estiver tudo pronto.")}</p>
+    </>
+  );
 }

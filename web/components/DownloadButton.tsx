@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Icon } from "./Icon";
+import { useT } from "./Idioma";
 import type { Release } from "@/lib/release";
 import { useRelease } from "./useRelease";
 
@@ -26,6 +27,7 @@ function contar(arquitetura: "x64" | "arm64") {
 /** Botão principal: mostra a versão e o tamanho da release mais recente e escolhe x64 ou ARM64. */
 export function DownloadButton({ release: inicial, alternativa = false, escuro = false }: { release: Release | null; alternativa?: boolean; escuro?: boolean }) {
   const release = useRelease(inicial);
+  const t = useT();
   const [arm, setArm] = useState(false);
 
   useEffect(() => {
@@ -40,7 +42,7 @@ export function DownloadButton({ release: inicial, alternativa = false, escuro =
     return (
       <a className={`btn ${escuro ? "k" : "p"}`} aria-disabled="true">
         <Icon nome="download" />
-        Primeira versão a sair
+        {t("Primeira versão a sair")}
       </a>
     );
   }
@@ -56,14 +58,14 @@ export function DownloadButton({ release: inicial, alternativa = false, escuro =
     <>
       <a className={`btn ${escuro ? "k" : "p"}`} href={principal.url} onClick={() => contar(ehArm ? "arm64" : "x64")}>
         <Icon nome="download" />
-        Descarregar {release.versao}
+        {t("Descarregar")} {release.versao}
         <small>
-          {instalador ? "Instalador" : ehArm ? "ARM64" : "x64"} · {tamanhoMb(principal.tamanho)}
+          {instalador ? t("Instalador") : ehArm ? "ARM64" : "x64"} · {tamanhoMb(principal.tamanho)}
         </small>
       </a>
       {alternativa && instalador && portatil && (
         <a className="btn" href={portatil.url} onClick={() => contar(ehArm ? "arm64" : "x64")}>
-          Versão portátil
+          {t("Versão portátil")}
           <small>{tamanhoMb(portatil.tamanho)}</small>
         </a>
       )}

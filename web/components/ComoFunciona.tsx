@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Icon } from "./Icon";
+import { useT } from "./Idioma";
 
 type Segmento = { id: string; classe: string; titulo: string; sub: string; largura: number };
 
@@ -40,6 +41,7 @@ const ETAPAS: { titulo: string; texto: string; cmd: string; disco: Segmento[] }[
 ];
 
 export function ComoFunciona() {
+  const t = useT();
   const [etapa, setEtapa] = useState(0);
   const [auto, setAuto] = useState(true);
 
@@ -66,15 +68,15 @@ export function ComoFunciona() {
           >
             {i === etapa && <motion.span layoutId="marca-etapa" className="marca-on" />}
             <span className="n">0{i + 1}</span>
-            <span className="t">{e.titulo}</span>
-            <span className="x">{e.texto}</span>
+            <span className="t">{t(e.titulo)}</span>
+            <span className="x">{t(e.texto)}</span>
           </button>
         ))}
       </div>
 
       <div className="disco" aria-live="polite">
         <div className="rot2">
-          <span>DISCO 0 · SSD 512 GB</span>
+          <span>{t("DISCO 0 · SSD 512 GB")}</span>
           <span>
             {etapa + 1} / {ETAPAS.length}
           </span>
@@ -89,30 +91,30 @@ export function ComoFunciona() {
               animate={{ flexBasis: `${s.largura}%` }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
-              <b>{s.titulo}</b>
-              <small>{s.sub}</small>
+              <b>{t(s.titulo)}</b>
+              <small>{t(s.sub)}</small>
             </motion.div>
           ))}
         </div>
         <motion.div key={etapa} className="cmd" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
-          <span>$</span> {atual.cmd}
+          <span>$</span> {t(atual.cmd)}
         </motion.div>
         <div className="legenda">
           <div>
             <Icon nome="hardDrive" tamanho={16} />
-            Tudo acontece no disco interno; nada é escrito noutros discos.
+            {t("Tudo acontece no disco interno; nada é escrito noutros discos.")}
           </div>
           <div>
             <Icon nome="disc" tamanho={16} />
-            Usa a ISO oficial da Microsoft, verificada por SHA-256.
+            {t("Usa a ISO oficial da Microsoft, verificada por SHA-256.")}
           </div>
           <div>
             <Icon nome="rotate" tamanho={16} />
-            Se algo falhar antes de reiniciar, a app desfaz a partição sozinha.
+            {t("Se algo falhar antes de reiniciar, a app desfaz a partição sozinha.")}
           </div>
           <div>
             <Icon nome="shield" tamanho={16} />
-            Nada é alterado sem escrever FORMATAR para confirmar.
+            {t("Nada é alterado sem escrever FORMATAR para confirmar.")}
           </div>
         </div>
       </div>

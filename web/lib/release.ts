@@ -1,3 +1,4 @@
+import { infoIdioma, type Idioma } from "./i18n";
 import { GITHUB_REPO, GITHUB_URL } from "./config";
 
 export type Artefacto = { nome: string; url: string; tamanho: number };
@@ -63,6 +64,6 @@ export function formatarTamanho(bytes: number) {
   return `${(bytes / 1024 / 1024).toFixed(1).replace(".", ",")} MB`;
 }
 
-export function formatarData(iso: string) {
-  return new Intl.DateTimeFormat("pt-PT", { day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
+export function formatarData(iso: string, idioma: Idioma = "pt-PT") {
+  return new Intl.DateTimeFormat(infoIdioma(idioma).intl, { day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
 }
