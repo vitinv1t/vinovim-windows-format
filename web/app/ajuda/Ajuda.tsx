@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Logo } from "@/components/Icon";
 import { GITHUB_URL } from "@/lib/config";
 import { AssistenteAjuda } from "@/components/AssistenteAjuda";
-import { ITENS } from "@/lib/ajudaBase";
+import { ITENS, type L4 } from "@/lib/ajudaBase";
 
 const TITULO: L4 = {
   "pt-PT": "Problemas comuns",
