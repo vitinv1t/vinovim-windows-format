@@ -901,3 +901,4 @@ footer { position: relative; z-index: 2; margin-top: -26px; }
 .ed-blob { background: radial-gradient(80% 70% at 60% 40%, rgba(10, 42, 120, 0.55) 0%, rgba(4, 10, 28, 0.6) 70%); }
 @media (max-width: 1000px) { .ed-flor { left: 50%; } }
 .aj-hero .ed-flor { left: 50%; top: 52%; }
+.ed-flor { width: min(116vh, 120vw); height: min(116vh, 120vw); margin: calc(min(116vh, 120vw) / -2) 0 0 calc(min(116vh, 120vw) / -2); }
