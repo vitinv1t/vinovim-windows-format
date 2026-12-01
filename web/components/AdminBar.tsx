@@ -57,6 +57,10 @@ export function AdminBar() {
         <b>{total}</b> downloads
       </span>
       <span className="sep" />
+      <a href="/admin/ajuda" className="lig-admin" title="Ver o que o assistente de ajuda recebeu">
+        Ajuda
+      </a>
+      <span className="sep" />
       <button
         className="interruptor"
         role="switch"

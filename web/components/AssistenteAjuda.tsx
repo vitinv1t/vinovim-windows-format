@@ -25,10 +25,10 @@ const T: Record<string, L4> = {
   tentar: { "pt-PT": "Quis dizer:", en: "Did you mean:", es: "¿Quisiste decir:", "pt-BR": "Quis dizer:" },
   limite: { "pt-PT": "Limite de letras", en: "Letter limit", es: "Límite de letras", "pt-BR": "Limite de letras" },
   nota: {
-    "pt-PT": "Respostas dos guias do site, sem IA externa. O texto escrito não sai do seu browser. Na voz, o reconhecimento é feito pelo serviço do próprio browser (Chrome e Edge usam servidores da Google e da Microsoft).",
-    en: "Answers come from the site's guides, with no external AI. Typed text stays in your browser. For voice, recognition is done by your browser's own service (Chrome and Edge use Google and Microsoft servers).",
-    es: "Respuestas de las guías del sitio, sin IA externa. El texto escrito no sale de tu navegador. En voz, el reconocimiento lo hace el servicio del propio navegador (Chrome y Edge usan servidores de Google y Microsoft).",
-    "pt-BR": "Respostas dos guias do site, sem IA externa. O texto digitado não sai do seu navegador. Na voz, o reconhecimento é feito pelo serviço do próprio navegador (Chrome e Edge usam servidores do Google e da Microsoft).",
+    "pt-PT": "Respostas dos guias do site, sem IA externa. Para melhorar a ajuda, guardamos de forma anónima as perguntas sem resposta e os votos \"Não útil\" (o texto da pergunta, sem dados pessoais). Na voz, o reconhecimento é feito pelo serviço do próprio browser (Chrome e Edge usam servidores da Google e da Microsoft).",
+    en: "Answers come from the site's guides, with no external AI. To improve the help, we anonymously store unanswered questions and \"Not helpful\" votes (just the question text, no personal data). For voice, recognition is done by your browser's own service (Chrome and Edge use Google and Microsoft servers).",
+    es: "Respuestas de las guías del sitio, sin IA externa. Para mejorar la ayuda, guardamos de forma anónima las preguntas sin respuesta y los votos \"No útil\" (solo el texto de la pregunta, sin datos personales). En voz, el reconocimiento lo hace el servicio del propio navegador (Chrome y Edge usan servidores de Google y Microsoft).",
+    "pt-BR": "Respostas dos guias do site, sem IA externa. Para melhorar a ajuda, guardamos de forma anônima as perguntas sem resposta e os votos \"Não útil\" (só o texto da pergunta, sem dados pessoais). Na voz, o reconhecimento é feito pelo serviço do próprio navegador (Chrome e Edge usam servidores do Google e da Microsoft).",
   },
   ouvir: { "pt-PT": "Fale a sua pergunta", en: "Say your question", es: "Di tu pregunta", "pt-BR": "Fale sua pergunta" },
   cancelar: { "pt-PT": "Cancelar", en: "Cancel", es: "Cancelar", "pt-BR": "Cancelar" },
@@ -92,8 +92,17 @@ function eBrave() {
 }
 
 type Sug = { chave: string; p: L4 };
-type Msg = { id: number; q: string; palavras: string[]; estado: "pensa" | "escreve" | "fim"; parou?: boolean; voto?: "up" | "down"; sug: Sug[]; sem?: boolean };
+type Msg = { id: number; q: string; palavras: string[]; estado: "pensa" | "escreve" | "fim"; parou?: boolean; voto?: "up" | "down"; sug: Sug[]; sem?: boolean; tema?: string };
 const LIMITE = 200;
+
+/** Envia o voto ou a pergunta sem resposta, de forma anónima e sem nunca atrapalhar a conversa. */
+function registar(dados: { tipo: "voto" | "sem_resposta"; pergunta?: string; tema?: string; voto?: "up" | "down"; idioma: string }) {
+  try {
+    void fetch("/api/ajuda", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados), keepalive: true }).catch(() => {});
+  } catch {
+    /* ignorado */
+  }
+}
 const PERTO = 30;
 type Aviso = { tipo: "pedir" | "erro"; texto: string } | null;
 
@@ -395,7 +404,8 @@ export function AssistenteAjuda() {
     const resposta = res.item ? res.item.r.map((r) => r[idioma]).join("\n") : SEM_RESPOSTA[idioma];
     const palavras = resposta.split(/( |\n)/).filter((x) => x !== " " && x !== "");
     const sug = res.sugestoes.map((i) => ({ chave: i.p["pt-PT"], p: i.p }));
-    setMsgs((m) => [...m.slice(-5), { id, q, palavras: [], estado: "pensa", sug, sem: !res.item }]);
+    setMsgs((m) => [...m.slice(-5), { id, q, palavras: [], estado: "pensa", sug, sem: !res.item, tema: res.item?.p["pt-PT"] }]);
+    if (!res.item) registar({ tipo: "sem_resposta", pergunta: q, idioma });
     setTexto("");
     setAviso(null);
     setOcupado(true);
@@ -600,7 +610,14 @@ export function AssistenteAjuda() {
                             </div>
                           </div>
                         )}
-                        {!m.sem && <Voto voto={m.voto} onVotar={(v) => atualizar(m.id, { voto: m.voto === v ? undefined : v })} />}
+                        {!m.sem && <Voto
+                            voto={m.voto}
+                            onVotar={(v) => {
+                              const novo = m.voto === v ? undefined : v;
+                              atualizar(m.id, { voto: novo });
+                              if (novo) registar({ tipo: "voto", voto: novo, tema: m.tema, pergunta: novo === "down" ? m.q : undefined, idioma });
+                            }}
+                          />}
                         {m.sem && (
                           <a className="rel-gh" href={`${GITHUB_URL}/issues/new/choose`} target="_blank" rel="noreferrer">
                             {T.abrir[idioma]} ↗
