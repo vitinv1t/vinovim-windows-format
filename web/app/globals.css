@@ -871,3 +871,5 @@ footer { position: relative; z-index: 2; margin-top: -26px; }
 .ed-ajuda-base h3 { font-size: clamp(38px, 5.6vw, 80px); }
 .ed-ajuda-base p { max-width: 38ch; }
 .ed-ajuda-c .vv-pilula { margin-bottom: 8px; }
+.ed-ajuda-base h3, .ed-ajuda-base p { text-shadow: 0 2px 20px rgba(10, 16, 150, 0.85); }
+.ed-ajuda-cta { min-height: clamp(460px, 54vw, 620px); }
