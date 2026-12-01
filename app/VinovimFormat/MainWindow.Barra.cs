@@ -39,6 +39,11 @@ public partial class MainWindow
         }
 
         ItemRecolher.Premido += _ => AlternarBarra();
+
+        // Mudar o tamanho da interface (LayoutTransform) altera o tamanho do conteúdo sem mudar a janela:
+        // o recorte arredondado e os destaques têm de acompanhar o tamanho real do conteúdo.
+        CorpoConteudo.SizeChanged += (_, _) => ArredondarConteudo();
+        BarraLateral.SizeChanged += (_, _) => { PosicionarDestaques(true); Quadros.Adicionar(PassoBarra); };
         ItemDefinicoes.Premido += _ => MostrarDefinicoes(RolagemDefinicoes.Visibility != Visibility.Visible);
         ItemDesinstalar.Premido += _ => BtnDesinstalar_Click(this, new RoutedEventArgs());
         ItemAtualizar.Premido += _ => BtnAtualizar_Click(this, new RoutedEventArgs());
@@ -246,7 +251,7 @@ public partial class MainWindow
     /// <summary>O conteúdo corta-se com os cantos arredondados do cartão.</summary>
     private void ArredondarConteudo()
     {
-        if (CorpoConteudo.ActualWidth < 1) return;
+        if (CorpoConteudo.ActualWidth < 1 || CorpoConteudo.ActualHeight < 1) return;
         CorpoConteudo.Clip = new RectangleGeometry(new Rect(0, 0, CorpoConteudo.ActualWidth, CorpoConteudo.ActualHeight), 21, 21);
     }
 

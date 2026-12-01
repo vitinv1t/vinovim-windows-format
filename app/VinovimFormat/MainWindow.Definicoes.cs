@@ -43,6 +43,13 @@ public partial class MainWindow
     private void AplicarEscala(double escala)
     {
         Raiz.LayoutTransform = Math.Abs(escala - 1.0) < 0.001 ? Transform.Identity : new ScaleTransform(escala, escala);
+        // Depois do novo layout, volta a recortar o conteúdo e a posicionar os destaques da barra.
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            UpdateLayout();
+            ArredondarConteudo();
+            if (_barraIniciada) { PosicionarDestaques(true); Quadros.Adicionar(PassoBarra); }
+        }), System.Windows.Threading.DispatcherPriority.Loaded);
     }
 
     private void AlternarEcra()
