@@ -12,6 +12,19 @@ public sealed class Definicoes
     public double Escala { get; set; } = 1.0;
     public string? PastaIsos { get; set; }
 
+    /// <summary>Código do idioma: pt-PT, en, es ou pt-BR.</summary>
+    public string CodigoIdioma { get; set; } = "pt-PT";
+
+    /// <summary>A barra lateral fica recolhida (só ícones).</summary>
+    public bool BarraRecolhida { get; set; }
+
+    // Notificações: interruptor geral e quatro tipos de aviso.
+    public bool NotificacoesAtivas { get; set; } = true;
+    public bool NotifVersao { get; set; } = true;
+    public bool NotifDiagnostico { get; set; } = true;
+    public bool NotifIso { get; set; } = true;
+    public bool NotifConcluido { get; set; } = true;
+
     private static string Ficheiro => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Vinovim Windows Format", "definicoes.json");
 

@@ -1,0 +1,31 @@
+<UserControl x:Class="VinovimFormat.Controls.MedidorArmazenamento"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="False">
+  <Border Style="{StaticResource Painel}" Padding="24,20">
+    <StackPanel>
+      <DockPanel Margin="0,0,0,14">
+        <Button x:Name="BtnLibertar" DockPanel.Dock="Right" Height="32" FontSize="12.5" Padding="14,0" VerticalAlignment="Center" Click="BtnLibertar_Click">
+          <StackPanel Orientation="Horizontal">
+            <Path Style="{StaticResource Icone}" Data="{StaticResource IcWrench}" Width="13" Height="13" Margin="0,0,8,0"
+                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+            <TextBlock Text="Libertar espaço"/>
+          </StackPanel>
+        </Button>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Path Style="{StaticResource Icone}" Data="{StaticResource IcHardDrive}" Width="18" Height="18" Margin="0,0,10,0" Stroke="{StaticResource DestaqueTexto}"/>
+          <TextBlock x:Name="TxtTitulo" FontWeight="SemiBold" FontSize="14.5"/>
+        </StackPanel>
+      </DockPanel>
+
+      <TextBlock x:Name="TxtGrande" FontSize="26" FontWeight="SemiBold" FontFamily="{StaticResource FonteTitulo}" Margin="0,0,0,12"/>
+
+      <UniformGrid x:Name="Segmentos" Rows="1" Height="26" Margin="0,0,0,14"/>
+
+      <WrapPanel x:Name="Legenda" Margin="0,0,0,2"/>
+      <TextBlock x:Name="TxtNota" Foreground="{StaticResource TextoFraco}" FontSize="12.5" TextWrapping="Wrap" Margin="0,8,0,0"/>
+
+      <StackPanel x:Name="Outros" Margin="0,14,0,0"/>
+    </StackPanel>
+  </Border>
+</UserControl>

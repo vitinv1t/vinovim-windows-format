@@ -55,5 +55,5 @@ public sealed class SystemInfo
 
     public string Resumo =>
         $"{NomeSistema} {VersaoExibicao}  ·  build {Build}  ·  {Arquitetura}  ·  {Idioma}  ·  " +
-        $"{(Uefi ? "UEFI" : "BIOS Legacy")}  ·  {EspacoLivreGb:0.0} GB livres em {UnidadeSistema}";
+        $"{(Uefi ? "UEFI" : "BIOS Legacy")}  ·  " + Services.Loc.F("{0} GB livres em {1}", $"{EspacoLivreGb:0.0}", UnidadeSistema);
 }

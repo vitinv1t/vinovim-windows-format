@@ -43,13 +43,17 @@ public static partial class PartitionBootService
         var letraSistema = unidadeSistema.TrimEnd(':', '\\');
         log($"A reduzir {unidadeSistema} em {bytes / 1024d / 1024 / 1024:0.0} GB e a criar a partição {Rotulo}...");
 
+        // A mensagem de erro do PowerShell leva o tamanho mínimo calculado no meio do texto.
+        var partesErro = Loc.F("Não é possível reduzir {0}: o suficiente. O Windows só permite reduzir até {1} GB. Liberte espaço, desative a hibernação (powercfg /h off) e tente outra vez.", letraSistema, "\u0001").Split('\u0001');
+        var erroAntes = partesErro[0].Replace("\"", "'");
+        var erroDepois = partesErro.Length > 1 ? partesErro[1].Replace("\"", "'") : "";
         var script = $@"$ErrorActionPreference='Stop'
 $bytes = [int64]{bytes}
 $c = Get-Partition -DriveLetter {letraSistema}
 $sup = Get-PartitionSupportedSize -DriveLetter {letraSistema}
 $novo = [int64]([math]::Floor(($c.Size - $bytes) / 1MB) * 1MB)
 if ($novo -lt $sup.SizeMin) {{
-  throw (""Não é possível reduzir {letraSistema}: o suficiente. O Windows só permite reduzir até "" + [math]::Round($sup.SizeMin/1GB,1) + "" GB. Liberte espaço, desative a hibernação (powercfg /h off) e tente outra vez."")
+  throw (""{erroAntes}"" + [math]::Round($sup.SizeMin/1GB,1) + ""{erroDepois}"")
 }}
 Resize-Partition -DriveLetter {letraSistema} -Size $novo
 $c = Get-Partition -DriveLetter {letraSistema}
@@ -62,7 +66,7 @@ Write-Output $p.DriveLetter";
         var r = await PowerShellAsync(script).ConfigureAwait(false);
         var letra = r.Saida.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).LastOrDefault();
         if (!r.Sucesso || string.IsNullOrEmpty(letra) || !char.IsLetter(letra[0]))
-            throw new InvalidOperationException("Falha ao criar a partição temporária. " + LimparErroPs(r.Erro));
+            throw new InvalidOperationException(Loc.T("Falha ao criar a partição temporária.") + " " + LimparErroPs(r.Erro));
 
         log($"Partição {Rotulo} criada em {letra[0]}:.");
         return $"{letra[0]}:";
@@ -99,10 +103,10 @@ Write-Output $p.DriveLetter";
 
         // robocopy: códigos de 0 a 7 = sucesso
         if (r.CodigoSaida >= 8)
-            throw new InvalidOperationException($"A cópia falhou (robocopy {r.CodigoSaida}). {r.Saida.Trim()}");
+            throw new InvalidOperationException(Loc.F("A cópia falhou (robocopy {0}). {1}", r.CodigoSaida, r.Saida.Trim()));
 
         if (!File.Exists(Path.Combine(destino + "\\", "sources", "boot.wim")) || !File.Exists(Path.Combine(destino + "\\", "boot", "boot.sdi")))
-            throw new InvalidOperationException("A cópia terminou, mas faltam sources\\boot.wim ou boot\\boot.sdi na partição.");
+            throw new InvalidOperationException(Loc.T("A cópia terminou, mas faltam sources\\boot.wim ou boot\\boot.sdi na partição."));
 
         progresso.Report(100);
         log("Cópia concluída.");
@@ -133,7 +137,7 @@ Write-Output $p.DriveLetter";
             var r = await ExecutarAsync(bcd, args).ConfigureAwait(false);
             log($"bcdedit {args}");
             if (obrigatorio && !r.Sucesso)
-                throw new InvalidOperationException($"bcdedit falhou: {(r.Saida + r.Erro).Trim()}");
+                throw new InvalidOperationException(Loc.F("bcdedit falhou: {0}", (r.Saida + r.Erro).Trim()));
             return r;
         }
 
@@ -145,7 +149,7 @@ Write-Output $p.DriveLetter";
         var criar = await Bcd($"/create /d \"{DescricaoBcd}\" /application osloader");
         var guid = RegexGuid().Match(criar.Saida).Value;
         if (string.IsNullOrEmpty(guid))
-            throw new InvalidOperationException("Não foi possível ler o identificador da nova entrada de arranque.");
+            throw new InvalidOperationException(Loc.T("Não foi possível ler o identificador da nova entrada de arranque."));
 
         var ramdisk = $"ramdisk=[{letraParticao}]\\sources\\boot.wim,{{ramdiskoptions}}";
         await Bcd($"/set {guid} device {ramdisk}");

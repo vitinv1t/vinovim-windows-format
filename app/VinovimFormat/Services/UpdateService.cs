@@ -64,7 +64,7 @@ public static class UpdateService
     /// <summary>Descarrega o instalador para a pasta temporária e devolve o caminho.</summary>
     public static async Task<string> BaixarInstaladorAsync(Atualizacao nova, IProgress<double> progresso, CancellationToken ct = default)
     {
-        if (nova.InstaladorUrl is null) throw new InvalidOperationException("Esta versão não tem instalador.");
+        if (nova.InstaladorUrl is null) throw new InvalidOperationException(Loc.T("Esta versão não tem instalador."));
         var destino = Path.Combine(Path.GetTempPath(), $"VinovimWindowsFormat-Setup-{nova.Etiqueta.TrimStart('v', 'V')}.exe");
         using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd($"VinovimWindowsFormat/{VersaoAtual}");

@@ -26,12 +26,13 @@ public partial class DownloadIsoWindow : Window
         _arm = arm;
         _pasta = pasta;
         InitializeComponent();
+        Loc.Aplicar(this);
         TxtTitulo.Text = produto == ProdutoWindows.Windows10
-            ? "Windows 10 · página oficial da Microsoft"
-            : arm ? "Windows 11 para ARM64 · página oficial da Microsoft" : "Windows 11 · página oficial da Microsoft";
+            ? Loc.T("Windows 10 · página oficial da Microsoft")
+            : arm ? Loc.T("Windows 11 para ARM64 · página oficial da Microsoft") : Loc.T("Windows 11 · página oficial da Microsoft");
         TxtInstrucoes.Text = arm
-            ? "Desça até \"Transferir imagem de disco (ISO)\", escolha o idioma e carregue em Download. A app guarda a ISO e trata do resto."
-            : "Desça até \"Transferir imagem de disco (ISO)\", escolha a edição e o idioma e carregue em \"64-bit Download\". A app guarda a ISO e trata do resto.";
+            ? Loc.T("Desça até \"Transferir imagem de disco (ISO)\", escolha o idioma e carregue em Download. A app guarda a ISO e trata do resto.")
+            : Loc.T("Desça até \"Transferir imagem de disco (ISO)\", escolha a edição e o idioma e carregue em \"64-bit Download\". A app guarda a ISO e trata do resto.");
     }
 
     [DllImport("dwmapi.dll")]
@@ -69,11 +70,11 @@ public partial class DownloadIsoWindow : Window
         }
         catch (WebView2RuntimeNotFoundException)
         {
-            MostrarErro("O componente WebView2 do Microsoft Edge não está instalado. Use a página oficial no seu browser.");
+            MostrarErro(Loc.T("O componente WebView2 do Microsoft Edge não está instalado. Use a página oficial no seu browser."));
         }
         catch (Exception ex)
         {
-            MostrarErro("Não foi possível abrir a página da Microsoft: " + ex.Message);
+            MostrarErro(Loc.T("Não foi possível abrir a página da Microsoft:") + " " + ex.Message);
         }
     }
 
@@ -89,7 +90,7 @@ public partial class DownloadIsoWindow : Window
         if (!nome.EndsWith(".iso", StringComparison.OrdinalIgnoreCase))
         {
             e.Cancel = true;
-            MessageBox.Show(this, "Esse ficheiro não é uma imagem ISO do Windows. Escolha a opção \"Transferir imagem de disco (ISO)\".",
+            MessageBox.Show(this, Loc.T("Esse ficheiro não é uma imagem ISO do Windows. Escolha a opção \"Transferir imagem de disco (ISO)\"."),
                 "Vinovim Windows Format", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }

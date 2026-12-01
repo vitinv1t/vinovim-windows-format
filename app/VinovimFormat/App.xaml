@@ -11,6 +11,12 @@
       <SolidColorBrush x:Key="Superficie2" Color="#18181C"/>
       <SolidColorBrush x:Key="Linha" Color="#12FFFFFF"/>
       <SolidColorBrush x:Key="LinhaForte" Color="#2EFFFFFF"/>
+      <Style x:Key="Painel" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource Superficie}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Linha}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="16"/>
+      </Style>
       <SolidColorBrush x:Key="Texto" Color="#F5F5F7"/>
       <SolidColorBrush x:Key="TextoFraco" Color="#A1A1AA"/>
       <SolidColorBrush x:Key="TextoMudo" Color="#71717A"/>
@@ -42,6 +48,15 @@
       <Geometry x:Key="IcDownload">M12 15V3 M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M7 10l5 5 5-5</Geometry>
       <Geometry x:Key="IcSpinner">M12 2a10 10 0 1 1-10 10</Geometry>
       <Geometry x:Key="IcWrench">M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z</Geometry>
+
+      <Geometry x:Key="IcBell">M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9 M10.3 21a1.94 1.94 0 0 0 3.4 0</Geometry>
+      <Geometry x:Key="IcPainel">M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z M9 3v18</Geometry>
+      <Geometry x:Key="IcUpload">M12 15V3 M17 8l-5-5-5 5 M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4</Geometry>
+      <Geometry x:Key="IcFicheiro">M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2Z M14 2v6h6</Geometry>
+      <Geometry x:Key="IcGlobo">M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20Z M2 12h20 M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z</Geometry>
+      <Geometry x:Key="IcPesquisa">M11 3a8 8 0 1 0 0 16a8 8 0 1 0 0-16Z M21 21l-4.3-4.3</Geometry>
+      <Geometry x:Key="IcRelogio">M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20Z M12 6v6l4 2</Geometry>
+      <Geometry x:Key="IcFaiscas">M9.94 14.06 8 20l-1.94-5.94L0.12 12l5.94-1.94L8 4.12l1.94 5.94L15.88 12Z M18 3v4 M20 5h-4 M19 17v4 M21 19h-4</Geometry>
 
       <Style x:Key="Icone" TargetType="Path">
         <Setter Property="Width" Value="18"/>
@@ -85,6 +100,7 @@
         <Setter Property="FontSize" Value="13.5"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
         <Setter Property="Template">
           <Setter.Value>
             <ControlTemplate TargetType="Button">
@@ -108,9 +124,6 @@
                   <Setter TargetName="B" Property="RenderTransform">
                     <Setter.Value><ScaleTransform ScaleX="0.97" ScaleY="0.97"/></Setter.Value>
                   </Setter>
-                </Trigger>
-                <Trigger Property="IsKeyboardFocused" Value="True">
-                  <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource DestaqueTexto}"/>
                 </Trigger>
                 <Trigger Property="IsEnabled" Value="False">
                   <Setter TargetName="B" Property="Opacity" Value="0.4"/>
@@ -174,15 +187,32 @@
       </Style>
 
       <!-- Botão simples: só texto, aparece ao passar o rato -->
-      <Style x:Key="Fantasma" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-        <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="BorderBrush" Value="Transparent"/>
+      <Style x:Key="Fantasma" TargetType="Button">
         <Setter Property="Foreground" Value="{StaticResource TextoFraco}"/>
-        <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="FontSize" Value="13.5"/>
         <Setter Property="Height" Value="38"/>
         <Setter Property="Padding" Value="14,0"/>
+        <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="B" Background="Transparent" CornerRadius="10" SnapsToDevicePixels="True">
+                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="B" Property="Background" Value="#0FFFFFFF"/>
+                  <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="B" Property="Background" Value="#1AFFFFFF"/>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
       </Style>
 
       <!-- Botões de ícone da barra superior -->
@@ -234,9 +264,6 @@
                   <Trigger.ExitActions>
                     <BeginStoryboard><Storyboard><ThicknessAnimation Storyboard.TargetName="Bola" Storyboard.TargetProperty="Margin" To="3,0,0,0" Duration="0:0:0.15"/></Storyboard></BeginStoryboard>
                   </Trigger.ExitActions>
-                </Trigger>
-                <Trigger Property="IsKeyboardFocused" Value="True">
-                  <Setter TargetName="Pista" Property="BorderBrush" Value="{StaticResource DestaqueTexto}"/>
                 </Trigger>
               </ControlTemplate.Triggers>
             </ControlTemplate>
@@ -305,6 +332,46 @@
                   <Setter TargetName="Caixa" Property="Background" Value="{StaticResource Destaque}"/>
                   <Setter TargetName="Caixa" Property="BorderBrush" Value="{StaticResource Destaque}"/>
                   <Setter TargetName="Marca" Property="Visibility" Value="Visible"/>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <!-- Caixa redonda (lista de notificações) -->
+      <Style x:Key="CirculoCheck" TargetType="CheckBox">
+        <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="CheckBox">
+              <Border x:Name="Linha" Background="Transparent" CornerRadius="12" Padding="12,10">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition/>
+                  </Grid.ColumnDefinitions>
+                  <Border x:Name="Aro" Width="20" Height="20" CornerRadius="10" BorderThickness="1.5"
+                          BorderBrush="{StaticResource LinhaForte}" Background="Transparent" VerticalAlignment="Center" Margin="0,0,12,0">
+                    <Path x:Name="Marca" Data="{StaticResource IcCheck}" Style="{StaticResource Icone}" Width="11" Height="11"
+                          Stroke="White" StrokeThickness="2.4" Opacity="0"/>
+                  </Border>
+                  <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
+                </Grid>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="Linha" Property="Background" Value="#0AFFFFFF"/>
+                </Trigger>
+                <Trigger Property="IsChecked" Value="True">
+                  <Setter TargetName="Aro" Property="Background" Value="{StaticResource Destaque}"/>
+                  <Setter TargetName="Aro" Property="BorderBrush" Value="{StaticResource Destaque}"/>
+                  <Setter TargetName="Marca" Property="Opacity" Value="1"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter TargetName="Linha" Property="Opacity" Value="0.45"/>
                 </Trigger>
               </ControlTemplate.Triggers>
             </ControlTemplate>
