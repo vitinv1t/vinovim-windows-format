@@ -17,6 +17,9 @@ import { Gigante } from "./Gigante";
 import { Comandos } from "./Comandos";
 import { Titulo } from "./Titulo";
 import { Inclinar } from "./Inclinar";
+import { Cartoes } from "./Cartoes";
+import { Ondas } from "./Ondas";
+import { Linha } from "./Linha";
 import { Telas } from "./Telas";
 import { useIdioma, useT } from "./Idioma";
 import { GITHUB_URL } from "@/lib/config";
@@ -162,6 +165,7 @@ export function Pagina({ release }: { release: Release | null }) {
               <span className="ed-n">II</span>
               <Titulo className="ed-h" texto={t("Como funciona sem pen-drive")} />
             </Reveal>
+            <Cartoes />
             <ComoFunciona />
           </div>
         </section>
@@ -201,6 +205,7 @@ export function Pagina({ release }: { release: Release | null }) {
 
         {/* IV · Segurança, em escuro */}
         <section id="seguranca" className="ed-s ed-esc ed-rasga" style={{ clipPath: RASGO.d }}>
+          <Ondas className="canto" />
           <Gigante>{t("Segurança")}</Gigante>
           <div className="wrap">
             <Reveal className="ed-cab">
@@ -232,6 +237,7 @@ export function Pagina({ release }: { release: Release | null }) {
               <Titulo className="ed-h" texto={t("Tudo o que a app faz")} />
             </Reveal>
             <Inclinar className="ed-janela-g">
+              <Ondas />
               <AppPreview />
             </Inclinar>
             <div className="ed-app">
@@ -278,6 +284,7 @@ export function Pagina({ release }: { release: Release | null }) {
             <Reveal className="ed-cab">
               <span className="ed-n">VII</span>
             </Reveal>
+            <Linha />
             <Reveal className="dl">
               <DownloadPainel release={release} />
             </Reveal>

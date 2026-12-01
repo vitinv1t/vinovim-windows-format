@@ -1,12 +1,16 @@
 "use client";
 
+import { useRef } from "react";
+import { useScrollVar } from "@/lib/useScrollVar";
 import { useT } from "./Idioma";
 
 /** Imagens reais do sistema de ajuda (capturas do assistente no site). */
 export function Telas() {
   const t = useT();
+  const ref = useRef<HTMLDivElement>(null);
+  useScrollVar(ref);
   return (
-    <div className="ed-telas">
+    <div ref={ref} className="ed-telas">
       <figure>
         <div className="ed-tela">
           {/* eslint-disable-next-line @next/next/no-img-element */}
