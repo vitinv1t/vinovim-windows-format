@@ -60,12 +60,6 @@ export function EdHero({ release: inicial }: { release: Release | null }) {
         <AppPreview />
       </div>
 
-      <div className="ed-doca" aria-hidden="true">
-        <div className="ed-doca-i">
-          <AppPreview />
-        </div>
-      </div>
-
       <div className="ed-caixa">
         <h1>
           Vinovim
@@ -111,6 +105,11 @@ export function EdHero({ release: inicial }: { release: Release | null }) {
         </div>
       </div>
     </div>
+      <div className="ed-doca" aria-hidden="true">
+        <div className="ed-doca-i">
+          <AppPreview />
+        </div>
+      </div>
     </div>
   );
 }
