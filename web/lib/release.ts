@@ -8,6 +8,8 @@ export type Release = {
   url: string;
   x64?: Artefacto;
   arm64?: Artefacto;
+  setupX64?: Artefacto;
+  setupArm64?: Artefacto;
   sha256sums?: Artefacto;
 };
 
@@ -26,8 +28,10 @@ export function converterRelease(dados: ReleaseGitHub): Release {
     versao: dados.tag_name,
     data: dados.published_at,
     url: dados.html_url,
-    x64: achar((n) => n.endsWith(".exe") && n.includes("x64")),
-    arm64: achar((n) => n.endsWith(".exe") && n.includes("arm64")),
+    x64: achar((n) => n.endsWith(".exe") && n.includes("x64") && !n.includes("setup")),
+    arm64: achar((n) => n.endsWith(".exe") && n.includes("arm64") && !n.includes("setup")),
+    setupX64: achar((n) => n.endsWith(".exe") && n.includes("x64") && n.includes("setup")),
+    setupArm64: achar((n) => n.endsWith(".exe") && n.includes("arm64") && n.includes("setup")),
     sha256sums: achar((n) => n === "sha256sums.txt"),
   };
 }

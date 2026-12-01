@@ -3,10 +3,10 @@ import { Logo } from "./Icon";
 export function Nav() {
   return (
     <header className="nav">
-      <div className="wrap">
+      <div className="caixa">
         <a className="marca" href="/" aria-label="Vinovim Windows Format, início">
           <Logo />
-          Vinovim <span>Windows Format</span>
+          Vinovim <span>Windows</span>
         </a>
         <nav className="links" aria-label="Secções">
           <a href="#como-funciona">Como funciona</a>

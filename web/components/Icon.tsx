@@ -42,6 +42,7 @@ const ICONES = {
   fileCheck: ["M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z", "M14 2v4a2 2 0 0 0 2 2h4", "m9 15 2 2 4-4"],
   logOut: ["m16 17 5-5-5-5", "M21 12H9", "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"],
   plus: ["M5 12h14", "M12 5v14"],
+  alert: ["M12 2 2 21h20z", "M12 9v5", "M12 17h.01"],
   minus: ["M5 12h14"],
 } as const;
 
@@ -71,8 +72,8 @@ export function Icon({ nome, tamanho = 18, className }: { nome: NomeIcone; taman
 export function Logo({ tamanho = 26 }: { tamanho?: number }) {
   return (
     <svg width={tamanho} height={tamanho} viewBox="0 0 96 96" aria-hidden="true">
-      <rect width="96" height="96" rx="26" fill="#0078D4" />
-      <path d="M19 27 H38 L48 51 L58 27 H77 L56 73 H40 Z" fill="#fff" stroke="#fff" strokeWidth="5" strokeLinejoin="round" />
+      <rect width="96" height="96" rx="26" fill="#D2FF3A" />
+      <path d="M19 27 H38 L48 51 L58 27 H77 L56 73 H40 Z" fill="#0A0A0A" stroke="#0A0A0A" strokeWidth="5" strokeLinejoin="round" />
     </svg>
   );
 }

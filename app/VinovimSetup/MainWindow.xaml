@@ -1,0 +1,212 @@
+<Window x:Class="VinovimSetup.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Vinovim Windows Format"
+        Width="960" Height="620"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
+        FontFamily="{StaticResource Fonte}" FontSize="14" Foreground="{StaticResource Texto}"
+        TextOptions.TextFormattingMode="Display">
+
+  <Border Margin="16" CornerRadius="32" Background="{StaticResource Fundo}" BorderBrush="{StaticResource LinhaForte}" BorderThickness="1">
+    <Border.Effect>
+      <DropShadowEffect BlurRadius="30" ShadowDepth="0" Opacity="0.6" Color="Black"/>
+    </Border.Effect>
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="340"/>
+        <ColumnDefinition/>
+      </Grid.ColumnDefinitions>
+
+      <!-- Painel lima: o disco a ser dividido -->
+      <Border Background="{StaticResource Destaque}" CornerRadius="31,0,0,31" MouseLeftButtonDown="Arrastar">
+        <Grid Margin="34">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
+
+          <StackPanel Orientation="Horizontal">
+            <Border Width="34" Height="34" CornerRadius="11" Background="{StaticResource SobreDestaque}">
+              <Path Data="M19 27 H38 L48 51 L58 27 H77 L56 73 H40 Z" Fill="{StaticResource Destaque}" Stretch="Uniform" Width="17" Height="17"/>
+            </Border>
+            <TextBlock Text="Vinovim" Foreground="{StaticResource SobreDestaque}" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" Margin="12,0,0,0"/>
+          </StackPanel>
+
+          <!-- Disco: C: encolhe e aparece a partição temporária -->
+          <Grid Grid.Row="1" VerticalAlignment="Center" Height="64">
+            <Border x:Name="PilulaWindows" Height="64" CornerRadius="32" Background="{StaticResource SobreDestaque}" Margin="0,0,0,0">
+              <TextBlock Text="C: Windows" Foreground="{StaticResource Destaque}" FontWeight="Bold" FontSize="15" VerticalAlignment="Center" Margin="26,0,0,0"/>
+              <Border.Triggers>
+                <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+                  <BeginStoryboard>
+                    <Storyboard RepeatBehavior="Forever">
+                      <ThicknessAnimationUsingKeyFrames Storyboard.TargetProperty="Margin" Duration="0:0:7">
+                        <LinearThicknessKeyFrame KeyTime="0:0:0.8" Value="0,0,0,0"/>
+                        <LinearThicknessKeyFrame KeyTime="0:0:2.2" Value="0,0,112,0"/>
+                        <LinearThicknessKeyFrame KeyTime="0:0:5" Value="0,0,112,0"/>
+                        <LinearThicknessKeyFrame KeyTime="0:0:6.4" Value="0,0,0,0"/>
+                      </ThicknessAnimationUsingKeyFrames>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </EventTrigger>
+              </Border.Triggers>
+            </Border>
+            <Border x:Name="PilulaBoot" Height="64" Width="100" HorizontalAlignment="Right" CornerRadius="32" BorderBrush="{StaticResource SobreDestaque}" BorderThickness="2" Opacity="0">
+              <TextBlock Text="BOOT" Foreground="{StaticResource SobreDestaque}" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              <Border.Triggers>
+                <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+                  <BeginStoryboard>
+                    <Storyboard RepeatBehavior="Forever">
+                      <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Opacity" Duration="0:0:7">
+                        <EasingDoubleKeyFrame KeyTime="0:0:0.8" Value="0"/>
+                        <EasingDoubleKeyFrame KeyTime="0:0:2.2" Value="1"/>
+                        <EasingDoubleKeyFrame KeyTime="0:0:5" Value="1"/>
+                        <EasingDoubleKeyFrame KeyTime="0:0:6.4" Value="0"/>
+                      </DoubleAnimationUsingKeyFrames>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </EventTrigger>
+              </Border.Triggers>
+            </Border>
+          </Grid>
+
+          <StackPanel Grid.Row="2">
+            <TextBlock Text="Formate o Windows." Foreground="{StaticResource SobreDestaque}" FontFamily="{StaticResource FonteTitulo}" FontSize="34" FontWeight="ExtraBold" LineHeight="36" TextWrapping="Wrap"/>
+            <TextBlock Text="Sem pen-drive." Foreground="#8C0A0A0A" FontFamily="{StaticResource FonteTitulo}" FontSize="34" FontWeight="ExtraBold" LineHeight="36"/>
+            <TextBlock x:Name="TxtVersao" Foreground="#990A0A0A" FontSize="12.5" FontWeight="SemiBold" Margin="0,22,0,0"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Conteúdo -->
+      <Grid Grid.Column="1" Margin="44,0,36,34">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="64"/>
+          <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <Grid Background="Transparent" MouseLeftButtonDown="Arrastar">
+          <Button Content="Fechar" Style="{StaticResource {x:Type Button}}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                  Height="36" Padding="16,0" FontSize="13" FontWeight="Normal" Click="Fechar_Click" x:Name="BtnFecharTopo"/>
+        </Grid>
+
+        <Grid Grid.Row="1">
+          <!-- 0. Boas-vindas -->
+          <Grid x:Name="PaginaBoasVindas">
+            <Grid.RowDefinitions>
+              <RowDefinition/>
+              <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock x:Name="TxtTituloBoasVindas" Style="{StaticResource Titulo}" Text="Instalar o Vinovim Windows Format"/>
+              <TextBlock x:Name="TxtTextoBoasVindas" Style="{StaticResource Paragrafo}" Margin="0,0,0,26"
+                         Text="Formata e reinstala o Windows 10 e 11 sem pen-drive, ou repara o Repor este PC avariado."/>
+              <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                  <Path Style="{StaticResource Icone}" Data="{StaticResource IcCheck}" Stroke="{StaticResource Destaque}" Margin="0,0,12,0"/>
+                  <TextBlock Text="Instala só para si, sem pedir administrador" Foreground="{StaticResource TextoFraco}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                  <Path Style="{StaticResource Icone}" Data="{StaticResource IcCheck}" Stroke="{StaticResource Destaque}" Margin="0,0,12,0"/>
+                  <TextBlock Text="Cria atalhos e aparece em Aplicações instaladas" Foreground="{StaticResource TextoFraco}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <Path Style="{StaticResource Icone}" Data="{StaticResource IcCheck}" Stroke="{StaticResource Destaque}" Margin="0,0,12,0"/>
+                  <TextBlock Text="Remove-se por completo, quando quiser" Foreground="{StaticResource TextoFraco}"/>
+                </StackPanel>
+              </StackPanel>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Orientation="Horizontal">
+              <Button x:Name="BtnInstalar" Content="Instalar" Style="{StaticResource Primario}" Width="160" Click="Instalar_Click"/>
+              <Button x:Name="BtnPersonalizar" Content="Personalizar" Margin="10,0,0,0" Click="Personalizar_Click"/>
+            </StackPanel>
+          </Grid>
+
+          <!-- 1. Opções -->
+          <Grid x:Name="PaginaOpcoes" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+              <RowDefinition/>
+              <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Style="{StaticResource Titulo}" Text="Onde instalar"/>
+              <TextBlock Style="{StaticResource Paragrafo}" Margin="0,0,0,18" Text="A pasta por omissão não precisa de permissões especiais."/>
+              <Grid Margin="0,0,0,26">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="TxtPasta" Height="48" VerticalContentAlignment="Center" FontSize="13"/>
+                <Button Grid.Column="1" Margin="8,0,0,0" Padding="18,0" Click="Procurar_Click">
+                  <StackPanel Orientation="Horizontal">
+                    <Path Style="{StaticResource Icone}" Data="{StaticResource IcFolder}" Margin="0,0,8,0"/>
+                    <TextBlock Text="Procurar"/>
+                  </StackPanel>
+                </Button>
+              </Grid>
+              <CheckBox x:Name="ChkAmbiente" IsChecked="True" Margin="0,0,0,14">
+                <TextBlock Text="Atalho no ambiente de trabalho" FontSize="14"/>
+              </CheckBox>
+              <CheckBox x:Name="ChkIniciar" IsChecked="True">
+                <TextBlock Text="Atalho no menu Iniciar" FontSize="14"/>
+              </CheckBox>
+              <TextBlock x:Name="TxtErroPasta" Foreground="{StaticResource Erro}" FontSize="13" TextWrapping="Wrap" Margin="0,16,0,0" Visibility="Collapsed"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Orientation="Horizontal">
+              <Button Content="Instalar" Style="{StaticResource Primario}" Width="160" Click="InstalarOpcoes_Click"/>
+              <Button Content="Voltar" Margin="10,0,0,0" Click="Voltar_Click"/>
+            </StackPanel>
+          </Grid>
+
+          <!-- 2. A instalar -->
+          <Grid x:Name="PaginaProgresso" Visibility="Collapsed">
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock x:Name="TxtTituloProgresso" Style="{StaticResource Titulo}" Text="A instalar…"/>
+              <TextBlock x:Name="TxtPassoProgresso" Style="{StaticResource Paragrafo}" Margin="0,0,0,26" Text="A preparar a pasta…"/>
+              <ProgressBar x:Name="Barra" Maximum="100"/>
+              <TextBlock x:Name="TxtPercentagem" Foreground="{StaticResource TextoMudo}" FontFamily="{StaticResource FonteMono}" FontSize="12.5" Margin="0,12,0,0" Text="0%"/>
+            </StackPanel>
+          </Grid>
+
+          <!-- 3. Concluído -->
+          <Grid x:Name="PaginaConcluido" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+              <RowDefinition/>
+              <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel VerticalAlignment="Center">
+              <Border x:Name="SeloConcluido" Width="64" Height="64" CornerRadius="32" Background="{StaticResource Destaque}" HorizontalAlignment="Left" Margin="0,0,0,26">
+                <Path x:Name="IcConcluido" Data="{StaticResource IcCheck}" Style="{StaticResource Icone}" Stroke="{StaticResource SobreDestaque}" StrokeThickness="2.6" Width="28" Height="28"/>
+              </Border>
+              <TextBlock x:Name="TxtTituloConcluido" Style="{StaticResource Titulo}" Text="Pronto."/>
+              <TextBlock x:Name="TxtTextoConcluido" Style="{StaticResource Paragrafo}"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Orientation="Horizontal">
+              <Button x:Name="BtnAbrir" Content="Abrir a aplicação" Style="{StaticResource Primario}" Click="Abrir_Click"/>
+              <Button Content="Fechar" Margin="10,0,0,0" Click="Fechar_Click"/>
+            </StackPanel>
+          </Grid>
+
+          <!-- 4. Remover -->
+          <Grid x:Name="PaginaRemover" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+              <RowDefinition/>
+              <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Style="{StaticResource Titulo}" Text="Remover o Vinovim Windows Format"/>
+              <TextBlock Style="{StaticResource Paragrafo}"
+                         Text="A aplicação, os atalhos e a entrada em Aplicações instaladas vão ser removidos. Não altera o Windows nem os seus ficheiros."/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Orientation="Horizontal">
+              <Button Content="Remover" Style="{StaticResource Primario}" Width="160" Click="Remover_Click"/>
+              <Button Content="Cancelar" Margin="10,0,0,0" Click="Fechar_Click"/>
+            </StackPanel>
+          </Grid>
+        </Grid>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

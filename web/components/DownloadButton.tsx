@@ -24,7 +24,7 @@ function contar(arquitetura: "x64" | "arm64") {
 }
 
 /** Botão principal: mostra a versão e o tamanho da release mais recente e escolhe x64 ou ARM64. */
-export function DownloadButton({ release: inicial, alternativa = false }: { release: Release | null; alternativa?: boolean }) {
+export function DownloadButton({ release: inicial, alternativa = false, escuro = false }: { release: Release | null; alternativa?: boolean; escuro?: boolean }) {
   const release = useRelease(inicial);
   const [arm, setArm] = useState(false);
 
@@ -38,30 +38,32 @@ export function DownloadButton({ release: inicial, alternativa = false }: { rele
 
   if (!release?.x64) {
     return (
-      <a className="btn p" aria-disabled="true">
+      <a className={`btn ${escuro ? "k" : "p"}`} aria-disabled="true">
         <Icon nome="download" />
         Primeira versão a sair
       </a>
     );
   }
 
-  const principal = arm && release.arm64 ? release.arm64 : release.x64;
-  const outra = principal === release.x64 ? release.arm64 : release.x64;
-  const nomeArq = (a: typeof principal) => (a === release.arm64 ? "ARM64" : "x64");
+  // Instalador (se existir) é o principal; o .exe portátil fica como alternativa.
+  const portatil = arm && release.arm64 ? release.arm64 : release.x64;
+  const instalador = arm && release.setupArm64 ? release.setupArm64 : release.setupX64;
+  const principal = instalador ?? portatil;
+  const ehArm = principal === release.arm64 || principal === release.setupArm64;
 
   return (
     <>
-      <a className="btn p" href={principal.url} onClick={() => contar(principal === release.arm64 ? "arm64" : "x64")}>
+      <a className={`btn ${escuro ? "k" : "p"}`} href={principal.url} onClick={() => contar(ehArm ? "arm64" : "x64")}>
         <Icon nome="download" />
         Descarregar {release.versao}
         <small>
-          {nomeArq(principal)} · {tamanhoMb(principal.tamanho)}
+          {instalador ? "Instalador" : ehArm ? "ARM64" : "x64"} · {tamanhoMb(principal.tamanho)}
         </small>
       </a>
-      {alternativa && outra && (
-        <a className="btn" href={outra.url} onClick={() => contar(outra === release.arm64 ? "arm64" : "x64")}>
-          Versão {nomeArq(outra)}
-          <small>{tamanhoMb(outra.tamanho)}</small>
+      {alternativa && instalador && (
+        <a className="btn" href={portatil.url} onClick={() => contar(ehArm ? "arm64" : "x64")}>
+          Versão portátil
+          <small>{tamanhoMb(portatil.tamanho)}</small>
         </a>
       )}
     </>

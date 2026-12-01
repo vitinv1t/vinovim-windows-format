@@ -12,7 +12,7 @@
     <Border DockPanel.Dock="Top" Background="{StaticResource Superficie}" BorderBrush="{StaticResource Linha}" BorderThickness="0,0,0,1" Padding="20,14">
       <DockPanel>
         <Button DockPanel.Dock="Right" Content="Fechar" Click="BtnFechar_Click" VerticalAlignment="Center"/>
-        <Path DockPanel.Dock="Left" Style="{StaticResource Icone}" Data="{StaticResource IcDownload}" Stroke="#4CA3EB" Width="18" Height="18" Margin="0,0,14,0" VerticalAlignment="Top"/>
+        <Path DockPanel.Dock="Left" Style="{StaticResource Icone}" Data="{StaticResource IcDownload}" Stroke="{StaticResource Destaque}" Width="18" Height="18" Margin="0,0,14,0" VerticalAlignment="Top"/>
         <StackPanel Margin="0,0,16,0">
           <TextBlock x:Name="TxtTitulo" FontWeight="SemiBold" Text="Página oficial da Microsoft"/>
           <TextBlock x:Name="TxtInstrucoes" Foreground="{StaticResource TextoFraco}" FontSize="13" TextWrapping="Wrap" Margin="0,3,0,0"
