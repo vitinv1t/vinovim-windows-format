@@ -34,7 +34,65 @@ public partial class ZonaIso : UserControl
         MouseLeftButtonUp += (_, _) => { if (_estado != EstadoZona.Processando) Clique?.Invoke(); };
         MouseEnter += (_, _) => Pintar();
         MouseLeave += (_, _) => Pintar();
+        IsVisibleChanged += (_, _) => IniciarPasta();
+        Loaded += (_, _) => IniciarPasta();
         Definir(EstadoZona.Vazio, "Largue aqui a ISO do Windows", "ou clique para escolher o ficheiro .iso");
+    }
+
+    // animação da pasta (estado vazio): o ficheiro paira, cai dentro e a pasta abre-se com um clarão
+    private const double Periodo = 4.0;
+    private double _tempo;
+    private double _aberta, _luz, _cartaoY = -30, _cartaoRot = -8, _cartaoOp;
+
+    private void IniciarPasta()
+    {
+        if (_estado == EstadoZona.Vazio && IsVisible) Quadros.Adicionar(PassoPasta);
+    }
+
+    private static double Lim(double x) => Math.Clamp(x, 0, 1);
+    private static double Lerp(double a, double b, double k) => a + (b - a) * k;
+
+    private bool PassoPasta(double dt)
+    {
+        if (_estado != EstadoZona.Vazio || !IsVisible) return false;
+        double aberta, luz, cy, cr, co;
+        if (_arrastar)
+        {
+            aberta = 0.85; luz = 0.9; cy = -6; cr = -3; co = 1;
+        }
+        else
+        {
+            _tempo = (_tempo + dt) % Periodo;
+            var t = _tempo;
+            co = t < 2.9 ? Lim(t / 0.4) : 1 - Lim((t - 2.9) / 0.3);
+            cy = -30 + 3 * Math.Sin(t * 5);
+            cr = -8 + 2 * Math.Sin(t * 4);
+            if (t >= 0.8)
+            {
+                var x = Lim((t - 0.8) / 0.7);
+                var e = x * x * x;
+                cy = Lerp(-30, 28, e);
+                cr = Lerp(-8, 0, e);
+            }
+            var abrir = Lim((t - 1.35) / 0.3);
+            var fechar = Lim((t - 2.6) / 0.6);
+            aberta = (1 - Math.Pow(1 - abrir, 3)) * (1 - fechar);
+            var subir = Lim((t - 1.4) / 0.2);
+            luz = t < 1.6 ? subir : 1 - Math.Pow(Lim((t - 1.6) / 1.4), 0.7);
+        }
+        var k = 1 - Math.Exp(-16 * dt);
+        _aberta = Lerp(_aberta, aberta, k);
+        _luz = Lerp(_luz, luz, k);
+        _cartaoY = Lerp(_cartaoY, cy, k);
+        _cartaoRot = Lerp(_cartaoRot, cr, k);
+        _cartaoOp = Lerp(_cartaoOp, co, k);
+        CartaoY.Y = _cartaoY;
+        CartaoRot.Angle = _cartaoRot;
+        Cartao.Opacity = _cartaoOp;
+        FrenteEscala.ScaleY = 1 - 0.24 * _aberta;
+        Brilho.Opacity = _luz;
+        Aresta.Opacity = _luz;
+        return true;
     }
 
     public event Action<string>? Largado;
@@ -147,6 +205,9 @@ public partial class ZonaIso : UserControl
                 break;
         }
         Cursor = _estado == EstadoZona.Processando ? Cursors.Arrow : Cursors.Hand;
+        Pasta.Visibility = _estado == EstadoZona.Vazio ? Visibility.Visible : Visibility.Collapsed;
+        GrelhaIcone.Visibility = _estado == EstadoZona.Vazio ? Visibility.Collapsed : Visibility.Visible;
+        if (_estado == EstadoZona.Vazio) IniciarPasta();
         Desenhar();
     }
 }

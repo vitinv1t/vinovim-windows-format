@@ -1,5 +1,8 @@
 # Alterações
 
+## 4.2.1
+- A zona "Largue aqui a ISO do Windows" tem agora uma pasta animada: um ficheiro paira, cai lá dentro e a pasta abre-se com um clarão de luz. Ao arrastar uma ISO por cima, a pasta abre-se à espera.
+
 ## 4.2.0
 - No fim de cada operação, a app mostra um resumo: quantos passos foram concluídos (e quantos tiveram erro) e quanto tempo demorou.
 - Site: o assistente de ajuda guarda, de forma anónima, os votos e as perguntas sem resposta para melhorar as respostas. Contador de transferências (uma por browser e por versão).

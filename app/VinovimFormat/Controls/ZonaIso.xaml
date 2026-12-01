@@ -7,7 +7,63 @@
     <Rectangle x:Name="Contorno" RadiusX="18" RadiusY="18" Stroke="{StaticResource LinhaForte}" StrokeThickness="1.5"
                StrokeDashArray="5 4" IsHitTestVisible="False"/>
     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24,26" IsHitTestVisible="False">
-      <Grid Width="72" Height="72" HorizontalAlignment="Center" Margin="0,0,0,16" RenderTransformOrigin="0.5,0.5">
+      <Grid x:Name="Pasta" Width="150" Height="104" HorizontalAlignment="Center" Margin="0,16,0,12">
+        <Ellipse x:Name="Brilho" Width="150" Height="70" VerticalAlignment="Bottom" Margin="0,0,0,0" Opacity="0">
+          <Ellipse.Fill>
+            <RadialGradientBrush>
+              <GradientStop Color="#FFFFFFFF" Offset="0"/>
+              <GradientStop Color="#66CFE3FF" Offset="0.38"/>
+              <GradientStop Color="#00000000" Offset="1"/>
+            </RadialGradientBrush>
+          </Ellipse.Fill>
+        </Ellipse>
+        <Grid Width="116" Height="78" VerticalAlignment="Bottom" Margin="0,0,0,8">
+          <Border Width="50" Height="16" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,-12,0,0"
+                  CornerRadius="9,9,0,0" Background="#222226"/>
+          <Border CornerRadius="3,12,12,12" BorderThickness="1" BorderBrush="#18FFFFFF">
+            <Border.Background>
+              <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#2C2C31" Offset="0"/>
+                <GradientStop Color="#18181B" Offset="1"/>
+              </LinearGradientBrush>
+            </Border.Background>
+          </Border>
+          <Border x:Name="Cartao" Width="56" Height="40" VerticalAlignment="Top" HorizontalAlignment="Center" Opacity="0"
+                  CornerRadius="7" BorderThickness="1" BorderBrush="#40FFFFFF" RenderTransformOrigin="0.5,0.5">
+            <Border.Background>
+              <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#4A4A52" Offset="0"/>
+                <GradientStop Color="#2E2E34" Offset="1"/>
+              </LinearGradientBrush>
+            </Border.Background>
+            <Border.RenderTransform>
+              <TransformGroup>
+                <RotateTransform x:Name="CartaoRot" Angle="-8"/>
+                <TranslateTransform x:Name="CartaoY" Y="-30"/>
+              </TransformGroup>
+            </Border.RenderTransform>
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left" Margin="9,0,0,0">
+              <Rectangle Width="26" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="#99FFFFFF" HorizontalAlignment="Left"/>
+              <Rectangle Width="36" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="#44FFFFFF" HorizontalAlignment="Left" Margin="0,5,0,0"/>
+              <Rectangle Width="30" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="#44FFFFFF" HorizontalAlignment="Left" Margin="0,5,0,0"/>
+            </StackPanel>
+          </Border>
+          <Grid x:Name="Frente" Height="58" VerticalAlignment="Bottom" RenderTransformOrigin="0.5,1">
+            <Grid.RenderTransform><ScaleTransform x:Name="FrenteEscala" ScaleY="1"/></Grid.RenderTransform>
+            <Border CornerRadius="12" BorderThickness="1" BorderBrush="#20FFFFFF">
+              <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                  <GradientStop Color="#3A3A40" Offset="0"/>
+                  <GradientStop Color="#1B1B1F" Offset="1"/>
+                </LinearGradientBrush>
+              </Border.Background>
+            </Border>
+            <Rectangle x:Name="Aresta" Height="2" RadiusX="1" RadiusY="1" Fill="#FFFFFFFF" VerticalAlignment="Top"
+                       Margin="10,0" Opacity="0"/>
+          </Grid>
+        </Grid>
+      </Grid>
+      <Grid x:Name="GrelhaIcone" Width="72" Height="72" HorizontalAlignment="Center" Margin="0,0,0,16" RenderTransformOrigin="0.5,0.5" Visibility="Collapsed">
         <Grid.RenderTransform><ScaleTransform x:Name="EscalaIcone" ScaleX="1" ScaleY="1"/></Grid.RenderTransform>
         <Ellipse x:Name="Pista" Stroke="{StaticResource Linha}" StrokeThickness="3"/>
         <Ellipse x:Name="Anel" Stroke="{StaticResource Destaque}" StrokeThickness="3" StrokeDashCap="Round"
