@@ -1,5 +1,8 @@
 # Alterações
 
+## 4.2.4
+- Arrastar a ISO do Explorador para a app passa a usar o método antigo do Windows (WM_DROPFILES), que funciona com a app a correr como administrador. O Ctrl+V e o clique continuam a funcionar.
+
 ## 4.2.3
 - Passo 3: pode copiar a ISO no Explorador e carregar em **Ctrl+V** na app. O Windows não deixa arrastar ficheiros de um Explorador normal para uma app de administrador, mas a área de transferência funciona sempre. Arrastar continua disponível quando o Windows o permite.
 
