@@ -16,6 +16,7 @@ import { Titulo } from "./Titulo";
 import { Inclinar } from "./Inclinar";
 import { Cartoes } from "./Cartoes";
 import { Linha } from "./Linha";
+import { AjudaDemo, AJUDA_PONTOS } from "./AjudaDemo";
 import { useIdioma, useT } from "./Idioma";
 import type { Release } from "@/lib/release";
 
@@ -276,15 +277,26 @@ export function Pagina({ release }: { release: Release | null }) {
                 {t("Escreva ou fale. Responde com base nos guias da app, sem IA externa, e diz-lhe o que fazer em cada problema.")}
               </p>
             </Reveal>
-            <Reveal className="ed-ajuda-cta">
-              <div className="ed-ajuda-fundo" aria-hidden="true" />
-              <div className="ed-ajuda-c">
-                <LogoPilula />
-                <div className="ed-ajuda-base">
-                  <h3>{t("Tudo num só sítio.")}</h3>
-                  <p>{t("Assistente por texto e voz, e guias passo a passo.")}</p>
-                  <BotaoLuz onClick={() => { window.location.href = "/ajuda"; }}>{t("Abrir a Ajuda")}</BotaoLuz>
-                </div>
+            <Reveal className="ajd">
+              <div className="ajd-l">
+                <span className="ajd-k">{t("Assistente da app")}</span>
+                <h3>{t("Tudo num só sítio.")}</h3>
+                <p>{t("Assistente por texto e voz, e guias passo a passo.")}</p>
+                <ul>
+                  {AJUDA_PONTOS.map((p) => (
+                    <li key={p.titulo}>
+                      <span><Icon nome={p.icone} tamanho={18} /></span>
+                      <div>
+                        <b>{t(p.titulo)}</b>
+                        <small>{t(p.texto)}</small>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <BotaoLuz onClick={() => { window.location.href = "/ajuda"; }}>{t("Abrir a Ajuda")}</BotaoLuz>
+              </div>
+              <div className="ajd-r">
+                <AjudaDemo />
               </div>
             </Reveal>
           </div>
