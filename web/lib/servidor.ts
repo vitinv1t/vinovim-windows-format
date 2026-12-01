@@ -149,3 +149,39 @@ export async function contarDownload(arquitetura: "x64" | "arm64") {
     /* nunca bloqueia o download */
   }
 }
+
+export type RegistoAjuda = { tipo: "voto" | "sem_resposta"; pergunta?: string; tema?: string; voto?: "up" | "down"; idioma?: string };
+
+/** Guarda um voto ou uma pergunta sem resposta do assistente (anónimo; nunca bloqueia nada). */
+export async function registarAjuda(r: RegistoAjuda) {
+  try {
+    await fetch(`${SUPABASE_URL}/rest/v1/rpc/winformat_ajuda_registar`, {
+      method: "POST",
+      headers: cabecalhos(),
+      body: JSON.stringify({ p_tipo: r.tipo, p_pergunta: r.pergunta ?? null, p_tema: r.tema ?? null, p_voto: r.voto ?? null, p_idioma: r.idioma ?? null }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(TEMPO_LIMITE),
+    });
+  } catch {
+    /* ignorado */
+  }
+}
+
+export type LinhaAjuda = { tipo: "voto" | "sem_resposta"; texto: string; voto: "up" | "down" | null; total: number; ultimo: string };
+
+export async function lerAjuda(at: string): Promise<LinhaAjuda[]> {
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/winformat_ajuda_resumo`, {
+      method: "POST",
+      headers: cabecalhos(at),
+      body: "{}",
+      cache: "no-store",
+      signal: AbortSignal.timeout(TEMPO_LIMITE),
+    });
+    if (!r.ok) return [];
+    const linhas = (await r.json()) as LinhaAjuda[];
+    return linhas.map((l) => ({ ...l, total: Number(l.total) }));
+  } catch {
+    return [];
+  }
+}

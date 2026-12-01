@@ -434,3 +434,5 @@ footer .peq { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 8px; }
 .assist-pilha span.deitada { color: var(--mudo); }
 @keyframes pulso-rec { 50% { opacity: 0.35; } }
 @media (max-width: 560px) { .assist-grelha { grid-template-columns: 1fr; } .assist-card { height: 600px; } }
+.barra-admin .lig-admin { color: var(--texto); text-decoration: none; }
+.barra-admin .lig-admin:hover { text-decoration: underline; }
