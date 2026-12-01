@@ -185,10 +185,4 @@ public partial class MainWindow
         AplicarEcra(_def.EcraInteiro);
         PreencherDefinicoes();
     }
-
-    private static void Abrir(string alvo)
-    {
-        try { Process.Start(new ProcessStartInfo(alvo) { UseShellExecute = true }); }
-        catch { /* sem programa associado */ }
-    }
 }
