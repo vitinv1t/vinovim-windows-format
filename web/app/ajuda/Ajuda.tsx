@@ -4,6 +4,7 @@ import { useIdioma, SeletorIdioma } from "@/components/Idioma";
 import { Footer } from "@/components/Footer";
 import { Logo } from "@/components/Icon";
 import { GITHUB_URL } from "@/lib/config";
+import { BotaoLuz } from "@/components/BotaoLuz";
 import { AssistenteAjuda } from "@/components/AssistenteAjuda";
 import { ITENS, type L4 } from "@/lib/ajudaBase";
 
@@ -19,6 +20,7 @@ const INTRO: L4 = {
   es: "Soluciones a lo que aparece con más frecuencia. Si nada de esto ayuda, copia el informe desde la app y abre una incidencia en GitHub.",
   "pt-BR": "Soluções para o que mais costuma aparecer. Se nada disso resolver, copie o relatório no app e abra um pedido no GitHub.",
 };
+const PERGUNTAR: L4 = { "pt-PT": "Perguntar ao assistente", en: "Ask the assistant", es: "Preguntar al asistente", "pt-BR": "Perguntar ao assistente" };
 const VOLTAR: L4 = { "pt-PT": "Voltar ao início", en: "Back to home", es: "Volver al inicio", "pt-BR": "Voltar ao início" };
 const REPORTAR: L4 = {
   "pt-PT": "Reportar um problema no GitHub",
@@ -47,6 +49,17 @@ export function Ajuda() {
       <main className="ajuda">
         <h1>{TITULO[idioma]}</h1>
         <p className="intro">{INTRO[idioma]}</p>
+        <div className="ajuda-pergunta">
+          <BotaoLuz
+            onClick={() => {
+              const campo = document.querySelector<HTMLTextAreaElement>(".assist textarea");
+              campo?.scrollIntoView({ behavior: "smooth", block: "center" });
+              campo?.focus({ preventScroll: true });
+            }}
+          >
+            {PERGUNTAR[idioma]}
+          </BotaoLuz>
+        </div>
         <AssistenteAjuda />
         <div className="lista">
           {ITENS.map((it, i) => (
