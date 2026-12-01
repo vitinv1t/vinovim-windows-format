@@ -1,5 +1,9 @@
 # Alterações
 
+## 4.2.5
+- A última verificação já não pede para escrever FORMATAR: carrega em **Deseja formatar?**, o botão gira e passa a **Formatar**; um segundo toque confirma. Ao lado, **Deseja cancelar?** volta ao passo da ISO sem alterar nada. Disponível em português, português do Brasil, inglês e espanhol.
+- Novo ícone da app (hexágono com um V).
+
 ## 4.2.4
 - Arrastar a ISO do Explorador para a app passa a usar o método antigo do Windows (WM_DROPFILES), que funciona com a app a correr como administrador. O Ctrl+V e o clique continuam a funcionar.
 
