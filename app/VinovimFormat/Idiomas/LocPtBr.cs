@@ -291,6 +291,8 @@ internal static class LocPtBr
         ["A avaliar os resultados"] = "Avaliando os resultados",
         ["A operação parou antes de alterar o arranque."] = "A operação parou antes de alterar a inicialização.",
         ["Copiar relatório"] = "Copiar relatório",
+        ["Resumo: {0} passos concluídos, {1} com erro, em {2}."] = "Resumo: {0} etapas concluídas, {1} com erro, em {2}.",
+        ["Resumo: {0} passos concluídos em {1}."] = "Resumo: {0} etapas concluídas em {1}.",
         ["Relatório copiado"] = "Relatório copiado",
         ["Cole-o numa mensagem ou numa issue do GitHub. Não inclui a chave do Windows."] = "Cole-o em uma mensagem ou em uma issue do GitHub. Não inclui a chave do Windows.",
         ["Não foi possível copiar o relatório. Abra o ficheiro de registo e copie de lá."] = "Não foi possível copiar o relatório. Abra o arquivo de log e copie de lá.",

@@ -1,5 +1,10 @@
 # Alterações
 
+## 4.2.0
+- No fim de cada operação, a app mostra um resumo: quantos passos foram concluídos (e quantos tiveram erro) e quanto tempo demorou.
+- Site: o assistente de ajuda guarda, de forma anónima, os votos e as perguntas sem resposta para melhorar as respostas. Contador de transferências (uma por browser e por versão).
+- GitHub: Dependabot, análise CodeQL e opção de pré-lançamento ao publicar uma versão.
+
 ## 4.1.0
 - Novo botão **Copiar relatório**: junta diagnóstico, ISO e registo num só texto para colar num pedido de ajuda (sem a chave do Windows).
 - Antes de formatar, a app mostra quantos GB de Documentos, Imagens e Ambiente de trabalho existem só no disco do Windows e avisa se a pasta da cópia de segurança está nesse disco.

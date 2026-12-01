@@ -16,6 +16,7 @@ public partial class MainWindow
     private (string Pt, object?[] Args) _tituloExec = ("A preparar…", Array.Empty<object?>());
     private (string Pt, object?[] Args) _statusExec = ("", Array.Empty<object?>());
     private (bool Sucesso, string TituloPt, string TextoPt, object?[] Args)? _conclusao;
+    private readonly Stopwatch _cronometroExec = new();
 
     // ───────────────────────── 4. Confirmação ─────────────────────────
 
@@ -247,13 +248,27 @@ public partial class MainWindow
             "{0}", sucesso ? "IcCheck" : "IcX", sucesso ? "#4ADE80" : "#F87171", Loc.T(tituloPt));
     }
 
+    /// <summary>Linha final com o que foi feito e quanto tempo demorou.</summary>
+    private string ResumoExecucao()
+    {
+        if (_fases is null || _fases.Count == 0) return "";
+        var feitas = _fases.Count(f => f.Estado == EstadoFase.Feito);
+        var erros = _fases.Count(f => f.Estado == EstadoFase.Erro);
+        var t = _cronometroExec.Elapsed;
+        var duracao = t.TotalHours >= 1 ? $"{(int)t.TotalHours} h {t.Minutes:00} min" : t.TotalMinutes >= 1 ? $"{t.Minutes} min {t.Seconds:00} s" : $"{t.Seconds} s";
+        var linha = erros > 0
+            ? Loc.F("Resumo: {0} passos concluídos, {1} com erro, em {2}.", feitas, erros, duracao)
+            : Loc.F("Resumo: {0} passos concluídos em {1}.", feitas, duracao);
+        return "\n\n" + linha;
+    }
+
     private void RenderConclusao()
     {
         if (_conclusao is not { } c) return;
         var (sucesso, tituloPt, textoPt, args) = c;
         TxtRotuloExec.Text = Loc.T(sucesso ? "CONCLUÍDO" : "INTERROMPIDO");
         TxtConcluidoTitulo.Text = Loc.T(tituloPt);
-        TxtConcluidoTexto.Text = Loc.F(textoPt, args);
+        TxtConcluidoTexto.Text = Loc.F(textoPt, args) + ResumoExecucao();
         var conv = new BrushConverter();
         PainelConcluido.Background = (Brush)conv.ConvertFrom(sucesso ? "#144ADE80" : "#14F87171")!;
         PainelConcluido.BorderBrush = (Brush)conv.ConvertFrom(sucesso ? "#404ADE80" : "#40F87171")!;
@@ -275,6 +290,7 @@ public partial class MainWindow
 
         _execucaoIniciada = true;
         _conclusao = null;
+        _cronometroExec.Restart();
         _fases = CriarFases();
         AgenteExec.Fases = _fases;
         VistaConfirmar.Visibility = Visibility.Collapsed;

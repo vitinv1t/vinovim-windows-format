@@ -441,6 +441,8 @@ internal static class LocEn
         ["A operação parou antes de alterar o arranque."] = "The operation stopped before changing the boot setup.",
         ["{0}{1}"] = "{0}{1}",
         ["Copiar relatório"] = "Copy report",
+        ["Resumo: {0} passos concluídos, {1} com erro, em {2}."] = "Summary: {0} steps completed, {1} with errors, in {2}.",
+        ["Resumo: {0} passos concluídos em {1}."] = "Summary: {0} steps completed in {1}.",
         ["Relatório copiado"] = "Report copied",
         ["Cole-o numa mensagem ou numa issue do GitHub. Não inclui a chave do Windows."] = "Paste it into a message or a GitHub issue. It does not include the Windows key.",
         ["Não foi possível copiar o relatório. Abra o ficheiro de registo e copie de lá."] = "Could not copy the report. Open the log file and copy from there.",
