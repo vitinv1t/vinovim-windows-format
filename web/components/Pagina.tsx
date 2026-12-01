@@ -3,11 +3,16 @@
 import { ComoFunciona } from "./ComoFunciona";
 import { DownloadPainel } from "./DownloadPainel";
 import { Footer } from "./Footer";
-import { Hero } from "./Hero";
+import { EdHero } from "./EdHero";
+import { EdTopo } from "./EdTopo";
+import { Indice } from "./Indice";
+import { AppPreview } from "./AppPreview";
+import { AssistenteAjuda } from "./AssistenteAjuda";
+import { ITENS } from "@/lib/ajudaBase";
+import { rasgado } from "@/lib/rasgado";
 import { Icon, type NomeIcone } from "./Icon";
-import { Nav } from "./Nav";
 import { Reveal } from "./Reveal";
-import { useT } from "./Idioma";
+import { useIdioma, useT } from "./Idioma";
 import { GITHUB_URL } from "@/lib/config";
 import type { Release } from "@/lib/release";
 
@@ -47,6 +52,27 @@ const VERIFICA: { icone: NomeIcone; titulo: string; texto: string }[] = [
   { icone: "lock", titulo: "BitLocker", texto: "Deteta a criptografia, guarda a chave de recuperação e suspende-a durante os reinícios." },
 ];
 
+const APP: [string, string][] = [
+  ["4 passos guiados", "Diagnóstico, modo, imagem ISO e confirmação. Cada passo explica o que vai acontecer."],
+  ["ISO dentro da app", "Descarrega a ISO oficial na própria app, ou arraste, escolha ou cole (Ctrl+V) uma que já tenha."],
+  ["Copiar relatório", "Junta diagnóstico, ISO e registo num só texto para pedir ajuda, sem a chave do Windows."],
+  ["Cópia de segurança", "Guarda drivers, Wi-Fi e a chave do BitLocker, e avisa quantos GB pessoais só existem no disco do Windows."],
+  ["Notificações", "Centro de notificações e avisos; cada tipo pode ser ligado ou desligado."],
+  ["4 idiomas", "Português, inglês, espanhol e português do Brasil, a mudar sem reiniciar."],
+  ["Resumo no fim", "No fim mostra os passos concluídos e quanto tempo demorou."],
+  ["Atualizações e atalhos", "Avisa quando há versão nova e tem atalhos de teclado para tudo."],
+];
+
+const RASGO = {
+  a: rasgado(7),
+  b: rasgado(19),
+  c: rasgado(31),
+  d: rasgado(43),
+  e: rasgado(57),
+  f: rasgado(71),
+  g: rasgado(83),
+};
+
 const PERGUNTAS = [
   [
     "Preciso mesmo de não ter pen-drive?",
@@ -76,76 +102,86 @@ const PERGUNTAS = [
 
 export function Pagina({ release }: { release: Release | null }) {
   const t = useT();
+  const { idioma } = useIdioma();
 
   return (
     <>
-      <Nav />
-      <main>
-        <Hero release={release} />
+      <EdTopo />
+      <Indice />
+      <main className="ed">
+        <EdHero release={release} />
 
-        <div className="wrap">
-          <Reveal className="numeros">
-            <div>
-              <b>0</b>
-              <span>{t("pen-drives necessários")}</span>
-            </div>
-            <div>
-              <b>3</b>
-              <span>{t("modos: formatar, reinstalar, reparar")}</span>
-            </div>
-            <div>
-              <b>
-                15<i>+</i>
-              </b>
-              <span>{t("verificações antes de tocar no disco")}</span>
-            </div>
-            <div>
-              <b>
-                8<i>GB</i>
-              </b>
-              <span>{t("de partição temporária, removida no fim")}</span>
-            </div>
-          </Reveal>
-        </div>
-
-        <section id="como-funciona">
+        {/* Intro, em papel */}
+        <section className="ed-s ed-pap ed-rasga" style={{ clipPath: RASGO.a }}>
           <div className="wrap">
-            <Reveal className="cab">
-              <div>
-                <div className="rot">
-                  <i /> {t("Como funciona sem pen-drive")}
-                </div>
-                <h2>
-                  {t("O pen-drive passa a ser")} <em>{t("uma partição.")}</em>
-                </h2>
-              </div>
-              <p>
+            <Reveal>
+              <p className="ed-frase">
+                <span className="cap">{t("O pen-drive passa a ser")}</span> <em>{t("uma partição.")}</em>
+              </p>
+              <p className="ed-sub">
                 {t("Em vez de copiar o instalador para um pen-drive, a app guarda-o numa pequena partição do próprio disco e diz ao Windows para arrancar por ela uma única vez.")}
               </p>
+            </Reveal>
+            <Reveal className="ed-nums">
+              <div>
+                <b>0</b>
+                <span>{t("pen-drives necessários")}</span>
+              </div>
+              <div>
+                <b>3</b>
+                <span>{t("modos: formatar, reinstalar, reparar")}</span>
+              </div>
+              <div>
+                <b>
+                  15<i>+</i>
+                </b>
+                <span>{t("verificações antes de tocar no disco")}</span>
+              </div>
+              <div>
+                <b>
+                  8<i>GB</i>
+                </b>
+                <span>{t("de partição temporária, removida no fim")}</span>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* II · Como funciona, em escuro */}
+        <section id="como-funciona" className="ed-s ed-esc ed-rasga" style={{ clipPath: RASGO.b }}>
+          <div className="ed-gigante" aria-hidden="true">
+            {t("Partição")}
+          </div>
+          <div className="wrap">
+            <Reveal className="ed-cab">
+              <span className="ed-n">II</span>
+              <h2 className="ed-h">
+                {t("Como funciona sem pen-drive")}
+              </h2>
             </Reveal>
             <ComoFunciona />
           </div>
         </section>
 
-        <section id="modos">
+        {/* III · Modos, em papel */}
+        <section id="modos" className="ed-s ed-pap ed-rasga" style={{ clipPath: RASGO.c }}>
           <div className="wrap">
-            <Reveal className="cab">
-              <div>
-                <div className="rot">
-                  <i /> {t("Três modos")}
-                </div>
-                <h2>
-                  {t("Escolha o que")} <em>{t("o PC precisa.")}</em>
-                </h2>
-              </div>
-              <p>{t("Formatar do zero, reinstalar sem sair do Windows, ou só reparar. A app recomenda e explica cada um.")}</p>
+            <Reveal className="ed-cab">
+              <span className="ed-n">III</span>
+              <h2 className="ed-h">
+                {t("Escolha o que")} <em>{t("o PC precisa.")}</em>
+              </h2>
+              <p className="ed-sub">{t("Formatar do zero, reinstalar sem sair do Windows, ou só reparar. A app recomenda e explica cada um.")}</p>
             </Reveal>
-            <Reveal className="modos">
+            <div className="ed-modos">
               {MODOS.map((m, i) => (
-                <article key={m.nome} className={`modo ${i === 0 ? "dest" : ""}`}>
-                  {i === 0 && <span className="sel">{t("Recomendado")}</span>}
-                  <div className="num">0{i + 1}</div>
-                  <h3>{t(m.nome)}</h3>
+                <Reveal key={m.nome} className="ed-modo">
+                  <span className="ed-rom">{["I", "II", "III"][i]}</span>
+                  <div className="ed-modo-t">
+                    {i === 0 && <span className="ed-sel">{t("Recomendado")}</span>}
+                    <h3>{t(m.nome)}</h3>
+                    <small>{t(m.tag)}</small>
+                  </div>
                   <p>{t(m.oQue)}</p>
                   <dl>
                     <dt>{t("Apaga")}</dt>
@@ -155,24 +191,24 @@ export function Pagina({ release }: { release: Release | null }) {
                     <dt>{t("Precisa de ISO")}</dt>
                     <dd>{t(m.iso)}</dd>
                   </dl>
-                </article>
+                </Reveal>
               ))}
-            </Reveal>
+            </div>
           </div>
         </section>
 
-        <section id="seguranca">
+        {/* IV · Segurança, em escuro */}
+        <section id="seguranca" className="ed-s ed-esc ed-rasga" style={{ clipPath: RASGO.d }}>
+          <div className="ed-gigante" aria-hidden="true">
+            {t("Segurança")}
+          </div>
           <div className="wrap">
-            <Reveal className="cab">
-              <div>
-                <div className="rot">
-                  <i /> {t("Antes de mexer em nada")}
-                </div>
-                <h2>
-                  {t("Diagnóstico primeiro,")} <em>{t("confirmação depois.")}</em>
-                </h2>
-              </div>
-              <p>
+            <Reveal className="ed-cab">
+              <span className="ed-n">IV</span>
+              <h2 className="ed-h">
+                {t("Diagnóstico primeiro,")} <em>{t("confirmação depois.")}</em>
+              </h2>
+              <p className="ed-sub">
                 {t("Cria um ponto de restauro, mostra um registo em tempo real e só altera o disco depois de escrever FORMATAR. Há também um modo de teste que não altera nada.")}
               </p>
             </Reveal>
@@ -190,8 +226,63 @@ export function Pagina({ release }: { release: Release | null }) {
           </div>
         </section>
 
-        <section id="download">
+        {/* V · A aplicação, em escuro pintado */}
+        <section id="aplicacao" className="ed-s ed-pint ed-rasga" style={{ clipPath: RASGO.e }}>
           <div className="wrap">
+            <Reveal className="ed-cab">
+              <span className="ed-n">V</span>
+              <h2 className="ed-h">{t("Tudo o que a app faz")}</h2>
+            </Reveal>
+            <Reveal className="ed-janela-g">
+              <AppPreview />
+            </Reveal>
+            <div className="ed-app">
+              {APP.map(([titulo, texto], i) => (
+                <Reveal key={titulo} className="ed-app-i">
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{t(titulo)}</h3>
+                  <p>{t(texto)}</p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* VI · Ajuda, em papel, com o assistente completo */}
+        <section id="ajuda" className="ed-s ed-pap ed-rasga" style={{ clipPath: RASGO.f }}>
+          <div className="wrap">
+            <Reveal className="ed-cab">
+              <span className="ed-n">VI</span>
+              <h2 className="ed-h">
+                {t("Dúvidas?")} <em>{t("Pergunte ao assistente.")}</em>
+              </h2>
+              <p className="ed-sub">
+                {t("Escreva ou fale. Responde com base nos guias da app, sem IA externa, e diz-lhe o que fazer em cada problema.")}
+              </p>
+            </Reveal>
+            <AssistenteAjuda />
+            <div className="ed-chips">
+              {ITENS.map((it, i) => (
+                <a key={i} href="/ajuda">
+                  {it.p[idioma]}
+                </a>
+              ))}
+              <a className="tudo" href="/ajuda">
+                {t("Abrir a página de ajuda completa")} →
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* VII · Descarregar, em escuro */}
+        <section id="download" className="ed-s ed-esc ed-rasga" style={{ clipPath: RASGO.g }}>
+          <div className="ed-gigante" aria-hidden="true">
+            Windows
+          </div>
+          <div className="wrap">
+            <Reveal className="ed-cab">
+              <span className="ed-n">VII</span>
+            </Reveal>
             <Reveal className="dl">
               <DownloadPainel release={release} />
             </Reveal>
@@ -205,22 +296,19 @@ export function Pagina({ release }: { release: Release | null }) {
           </div>
         </section>
 
-        <section id="perguntas">
+        {/* VIII · Perguntas, em papel */}
+        <section id="perguntas" className="ed-s ed-pap ed-rasga" style={{ clipPath: rasgado(97) }}>
           <div className="wrap">
-            <Reveal className="cab">
-              <div>
-                <div className="rot">
-                  <i /> {t("Perguntas")}
-                </div>
-                <h2>
-                  {t("Antes de")} <em>{t("formatar.")}</em>
-                </h2>
-              </div>
-              <p>
+            <Reveal className="ed-cab">
+              <span className="ed-n">VIII</span>
+              <h2 className="ed-h">
+                {t("Antes de")} <em>{t("formatar.")}</em>
+              </h2>
+              <p className="ed-sub">
                 {t("Não encontrou a resposta? Abra uma questão no")} <a href={`${GITHUB_URL}/issues`}>GitHub</a>.
               </p>
             </Reveal>
-            <div className="faq">
+            <div className="ed-faq">
               {PERGUNTAS.map(([p, r]) => (
                 <details key={p}>
                   <summary>

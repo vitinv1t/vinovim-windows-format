@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { IdiomaProvider } from "@/components/Idioma";
@@ -7,6 +7,7 @@ import { AdminBar } from "@/components/AdminBar";
 import "./globals.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
@@ -35,7 +36,7 @@ export const viewport: Viewport = { themeColor: "#050506", colorScheme: "dark" }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-PT" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang="pt-PT" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable} ${serif.variable}`}>
       <body>
         <IdiomaProvider>
           <SmoothScroll />
