@@ -50,9 +50,9 @@ function densidade(cam: number, u: number, v: number, asp: number, t: number) {
     const farr = sm(0.55, 0.9, fbm(x * 1.4 - t * 0.03 + 20, v * 3.2 + 4)) * sm(0.5, 0.2, v) * 0.9;
     return Math.max(col * 1.5 + (n - 0.5) * 1.1, farr * 0.8 + (n - 0.5) * 0.5);
   }
-  const base = sm(0.7, 1.0, v) * 1.7 + sm(0.83, 0.97, v) * 0.4;
-  const n = fbm(x * 3.2 - t * 0.07, v * 4.2 + 40);
-  return base + (n - 0.5) * 1.15 - 0.15;
+  const base = sm(0.62, 1.05, v) * 1.45;
+  const n = fbm(x * 2.4 - t * 0.07, v * 5.5 + 40);
+  return base + (n - 0.5) * 1.9 - 0.12;
 }
 
 /** Pinta uma camada de nuvens com sombra e luz suaves num canvas pequeno. */
@@ -75,7 +75,7 @@ function pintarNuvens(dst: HTMLCanvasElement, cam: number, t: number) {
         continue;
       }
       const d1 = densidade(cam, u - 0.018 / asp, v - 0.03, asp, t);
-      const luz = Math.min(1, Math.max(0, 0.62 - (d1 - d0) * 2.6 + (0.5 - v) * 0.25));
+      const luz = Math.min(1, Math.max(0, 0.62 - (d1 - d0) * 4.2 + (0.5 - v) * 0.25));
       d[k] = mix(118, 255, luz);
       d[k + 1] = mix(142, 250, luz);
       d[k + 2] = mix(214, 238, luz);
