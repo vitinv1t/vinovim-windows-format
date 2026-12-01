@@ -728,3 +728,12 @@ footer { position: relative; z-index: 2; margin-top: -26px; }
 .ed-app-i, .ed-modo { transition: background 0.3s; }
 .ed-app-i:hover { background: rgba(255, 255, 255, 0.04); }
 .ed-modo:hover { background: rgba(0, 0, 0, 0.035); }
+
+/* v4: sem estrelas, comandos num bloco próprio, capturas reais */
+.ed-estrelas, .ed-blob .ed-estrelas { display: none !important; }
+.ed-cmds { position: relative; inset: auto; height: 360px; margin: 0 0 40px; overflow: hidden; z-index: 1; pointer-events: auto; }
+.ed-cmds span { translate: 0 calc((0.5 - var(--sp)) * var(--v) * 70px); font-size: clamp(13px, 1.5vw, 24px) !important; color: rgba(0, 0, 0, 0.5); }
+.ed-tela { aspect-ratio: auto; animation: none; background: #050507; border: 1px solid rgba(0, 0, 0, 0.15); padding: 22px; display: flex; flex-direction: column; gap: 18px; align-items: center; justify-content: center; min-height: 300px; }
+.ed-tela img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); }
+.ed-tela img.peq { width: 52%; box-shadow: none; }
+.ed-tela:hover .ed-cartao { transform: none; }
