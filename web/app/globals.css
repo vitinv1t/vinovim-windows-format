@@ -838,3 +838,7 @@ footer { position: relative; z-index: 2; margin-top: -26px; }
 .aj .aj-cartao[open] summary { color: #0a6cc0; }
 .aj .aj-cartao ol { color: #4a4a44; font-size: 15px; margin: 0; padding: 0 0 22px 20px; }
 .aj .aj-cartao li::marker { color: #0a6cc0; }
+/* o assistente é um cartão escuro: dentro do papel claro o texto tem de continuar claro */
+.ed-pap .assist, .aj .assist { color: #f2f2f4; }
+.ed-pap .assist a, .aj .assist a { color: #4ca3eb; }
+.ed-pap .assist .assist-nota, .aj .assist .assist-nota, .ed-pap .assist-nota, .aj .assist-nota { color: #5d5c56; }
