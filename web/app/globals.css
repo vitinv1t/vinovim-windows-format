@@ -850,3 +850,14 @@ footer { position: relative; z-index: 2; margin-top: -26px; }
 .ed-ajuda-fundo::before { content: ""; position: absolute; inset: -30%; background: conic-gradient(from 200deg at 60% 45%, transparent 0 8%, rgba(120, 200, 255, 0.22) 14%, transparent 22% 45%, rgba(90, 160, 255, 0.18) 52%, transparent 60% 85%, rgba(150, 220, 255, 0.16) 92%, transparent); filter: blur(30px); animation: ed-gira 50s linear infinite; }
 .ed-ajuda-c { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 24px; }
 .ed-ajuda-c p { font-family: var(--serif); font-weight: 300; font-size: clamp(26px, 3.4vw, 46px); line-height: 1.05; max-width: 22ch; }
+
+/* v9: painel da ajuda com fundo em mosaico de pixéis (cobalto, esfera de luz, blocos pálidos) */
+.ed-ajuda-cta { min-height: clamp(360px, 46vw, 520px); display: block; padding: 0; text-align: left; border-radius: 6px; background: #1a22c8; }
+.ed-ajuda-fundo { display: none; }
+.ed-mosaico { position: absolute; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.ed-ajuda-c { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: clamp(36px, 5vw, 64px); gap: 24px; }
+.ed-ajuda-base { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 520px; }
+.ed-ajuda-base h3 { font-family: var(--font-geist-sans), sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 84px); line-height: 0.95; letter-spacing: -0.045em; color: #fff; }
+.ed-ajuda-base p { font-family: var(--font-geist-sans), sans-serif; font-size: 16px; line-height: 1.45; max-width: 34ch; color: rgba(255, 255, 255, 0.9); }
+.ed-ajuda-c .vv-pilula { padding: 10px 22px 10px 16px; }
+.ed-ajuda-c .vv-pilula svg { width: 34px; height: 34px; }
