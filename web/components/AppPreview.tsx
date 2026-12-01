@@ -64,6 +64,10 @@ export function AppPreview() {
         <Logo tamanho={16} />
         Vinovim Windows Format
         <div className="ctl" aria-hidden="true">
+          <span className="sino">
+            <Icon nome="bell" tamanho={14} />
+            {passo === 0 && tick > 5 && <i>1</i>}
+          </span>
           <span>
             <svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor" /></svg>
           </span>
@@ -78,6 +82,11 @@ export function AppPreview() {
 
       <div className="corpo">
         <div className="lat" role="tablist" aria-label={t("Passos da aplicação")}>
+          <div className="topo-lat" aria-hidden="true">
+            <Icon nome="panel" tamanho={16} />
+            {t("Recolher")}
+          </div>
+          <div className="sec" aria-hidden="true">{t("ASSISTENTE")}</div>
           {PASSOS.map((p, i) => (
             <button
               key={p.nome}
@@ -86,10 +95,16 @@ export function AppPreview() {
               className={`passo ${i === passo ? "on" : ""} ${i < passo ? "feito" : ""}`}
               onClick={() => escolher(i)}
             >
+              {i === passo && <motion.span layoutId="destaque-passo" className="destaque" transition={{ type: "spring", stiffness: 420, damping: 32 }} />}
               <Icon nome={i < passo ? "check" : p.icone} tamanho={16} />
-              {t(p.nome)}
+              <span className="n">{t(p.nome)}</span>
             </button>
           ))}
+          <div className="base-lat" aria-hidden="true">
+            <small>{t("Versão {0}", "4.1.0")}</small>
+            <span><Icon nome="sliders" tamanho={15} />{t("Definições")}</span>
+            <span className="perigo"><Icon nome="trash" tamanho={15} />{t("Desinstalar")}</span>
+          </div>
         </div>
 
         <div className="cont">
@@ -121,6 +136,17 @@ export function AppPreview() {
                       </motion.div>
                     ))}
                   </div>
+                  <div className="medidor" aria-hidden="true">
+                    <div className="mt">
+                      <b>{t("{0} livres de {1}", "86,4 GB", "236,8 GB")}</b>
+                      <span>{t("Libertar espaço")}</span>
+                    </div>
+                    <div className="segs">
+                      {Array.from({ length: 40 }).map((_, i) => (
+                        <i key={i} className={i < 25 ? "u" : i < 29 ? "n" : ""} style={{ opacity: tick * 4 > i ? 1 : 0.2 }} />
+                      ))}
+                    </div>
+                  </div>
                 </>
               )}
 
@@ -150,9 +176,22 @@ export function AppPreview() {
                   <div className="p">{t("PASSO 3 DE 4")}</div>
                   <h4>{t("Imagem oficial do Windows")}</h4>
                   <p className="d">{t("A ISO faz o papel do pen-drive.")}</p>
-                  <div className="campo">
-                    <span>Win11_24H2_Portuguese_x64.iso</span>
-                    <span>6,4 GB</span>
+                  <div className="zona" aria-hidden="true">
+                    <span className="anel-p">
+                      {tick > 6 ? (
+                        <Icon nome="check" tamanho={18} />
+                      ) : (
+                        <svg width="34" height="34" viewBox="0 0 34 34">
+                          <circle cx="17" cy="17" r="14" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="3" />
+                          <circle cx="17" cy="17" r="14" fill="none" stroke="#0078d4" strokeWidth="3" strokeLinecap="round" strokeDasharray={`${Math.min(88, tick * 14)} 88`} transform="rotate(-90 17 17)" />
+                        </svg>
+                      )}
+                    </span>
+                    <span>
+                      <b>Win11_24H2_Portuguese_x64.iso</b>
+                      <small>{tick > 6 ? t("ISO pronta") : t("A preparar a ISO…")}</small>
+                    </span>
+                    <span className="seg-apagar">{t("Segurar para apagar")}</span>
                   </div>
                   <div className="campo mono">
                     <span>SHA-256</span>
@@ -184,6 +223,15 @@ export function AppPreview() {
                       </div>
                     ))}
                   </div>
+                  {tick > 9 && (
+                    <motion.div className="toast" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} aria-hidden="true">
+                      <Icon nome="bell" tamanho={14} />
+                      <span>
+                        <b>{t("Pronto para reiniciar")}</b>
+                        <small>{t("Tudo preparado. Ao reiniciar, abre o instalador oficial do Windows.")}</small>
+                      </span>
+                    </motion.div>
+                  )}
                 </>
               )}
             </motion.div>
@@ -192,6 +240,7 @@ export function AppPreview() {
       </div>
 
       <div className="rod" aria-hidden="true">
+        <span className="b sair">{t("Sair")}</span>
         <span className="b">{t("Voltar")}</span>
         <span className="b p">{passo === 3 ? t("Reiniciar agora") : t("Continuar")}</span>
       </div>

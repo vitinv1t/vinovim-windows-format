@@ -19,6 +19,9 @@ export function Footer() {
           <Ancora className="lig p" alvo="download">
             Windows Format
           </Ancora>
+          <a className="lig" href="/ajuda">
+            {t("Ajuda")}
+          </a>
           <a className="lig" href={GITHUB_URL}>
             {t("Código no GitHub")}
             <Icon nome="arrowUpRight" tamanho={15} />

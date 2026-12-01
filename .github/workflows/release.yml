@@ -86,12 +86,40 @@ jobs:
           } | Set-Content -Encoding ascii dist\SHA256SUMS.txt
           Get-Content dist\SHA256SUMS.txt
 
+      - name: Notas da versão (a partir do CHANGELOG.md)
+        shell: pwsh
+        run: |
+          $v = "${{ steps.versao.outputs.versao }}"
+          $linhas = Get-Content CHANGELOG.md -Encoding utf8
+          $dentro = $false; $notas = @()
+          foreach ($l in $linhas) {
+            if ($l -match '^## (.+)$') { $dentro = ($Matches[1].Trim() -eq $v); continue }
+            if ($dentro) { $notas += $l }
+          }
+          $texto = ($notas -join "`n").Trim()
+          if (-not $texto) { $texto = "Sem notas para esta versão." }
+          "## O que mudou`n`n$texto`n" | Set-Content -Encoding utf8 dist\notas.md
+
       - name: Publicar release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.TAG }}
           name: Vinovim Windows Format ${{ env.TAG }}
-          generate_release_notes: true
+          generate_release_notes: false
+          body_path: dist/notas.md
+          append_body: false
+          fail_on_unmatched_files: true
+          files: |
+            dist/*.exe
+            dist/SHA256SUMS.txt
+        env:
+          IGNORAR: x
+
+      - name: Acrescentar instruções à release
+        if: false
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
           body: |
             Formata e reinstala o Windows 10/11 sem pen-drive.
 

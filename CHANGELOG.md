@@ -1,0 +1,18 @@
+# Alterações
+
+## 4.1.0
+- Novo botão **Copiar relatório**: junta diagnóstico, ISO e registo num só texto para colar num pedido de ajuda (sem a chave do Windows).
+- Antes de formatar, a app mostra quantos GB de Documentos, Imagens e Ambiente de trabalho existem só no disco do Windows e avisa se a pasta da cópia de segurança está nesse disco.
+- Traduções completas em português (Portugal), inglês, espanhol e português (Brasil).
+- Site: pré-visualização atualizada para a versão 4, página de ajuda com problemas comuns, imagem de partilha, sitemap e robots.
+
+## 4.0.2
+- Barra de navegação inferior com fundo translúcido em vez de preto.
+
+## 4.0.1
+- Corrigido o ecrã preto e os botões cortados ao mudar a escala da interface ou recolher a barra lateral.
+- Corrigido o texto cortado na caixa de confirmação "FORMATAR".
+
+## 4.0.0
+- Nova barra lateral recolhível, notificações, novos controlos e animações.
+- Definições de escala e idioma (pt-PT, en, es, pt-BR) na app, no site e no instalador.
