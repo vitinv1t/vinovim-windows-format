@@ -1,3 +1,4 @@
+import Ancora from "./Ancora";
 import { Logo } from "./Icon";
 
 export function Nav() {
@@ -9,14 +10,14 @@ export function Nav() {
           Vinovim <span>Windows</span>
         </a>
         <nav className="links" aria-label="Secções">
-          <a href="#como-funciona">Como funciona</a>
-          <a href="#modos">Modos</a>
-          <a href="#seguranca">Segurança</a>
-          <a href="#perguntas">Perguntas</a>
+          <Ancora alvo="como-funciona">Como funciona</Ancora>
+          <Ancora alvo="modos">Modos</Ancora>
+          <Ancora alvo="seguranca">Segurança</Ancora>
+          <Ancora alvo="perguntas">Perguntas</Ancora>
         </nav>
-        <a className="btn s p" href="#download">
+        <Ancora className="btn s p" alvo="download">
           Descarregar
-        </a>
+        </Ancora>
       </div>
     </header>
   );

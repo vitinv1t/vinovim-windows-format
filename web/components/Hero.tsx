@@ -1,5 +1,6 @@
 "use client";
 
+import Ancora from "./Ancora";
 import { motion } from "framer-motion";
 import { AppPreview } from "./AppPreview";
 import { DownloadButton } from "./DownloadButton";
@@ -69,10 +70,10 @@ export function Hero({ release: inicial }: { release: Release | null }) {
           </div>
           <div className="acoes">
             <DownloadButton release={release} />
-            <a className="btn" href="#como-funciona">
+            <Ancora className="btn" alvo="como-funciona">
               Como funciona
               <Icon nome="arrowRight" tamanho={16} />
-            </a>
+            </Ancora>
           </div>
         </motion.div>
 
