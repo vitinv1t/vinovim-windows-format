@@ -1,41 +1,16 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { VozBrilho } from "./VozBrilho";
-import { useIdioma, useT } from "./Idioma";
-import { ITENS } from "@/lib/ajudaBase";
+import { useT } from "./Idioma";
 
-/** Duas telas "pintadas" com um cartão claro por cima, como no vídeo: a pergunta escrita e a pergunta por voz. */
+/** Imagens reais do sistema de ajuda (capturas do assistente no site). */
 export function Telas() {
   const t = useT();
-  const { idioma } = useIdioma();
-  const nivel = useRef(0);
-
-  // volume falso para mostrar o brilho da voz a reagir
-  useEffect(() => {
-    let raf = 0;
-    const t0 = performance.now();
-    const tick = () => {
-      const s = (performance.now() - t0) / 1000;
-      const v = 0.45 + 0.35 * Math.sin(s * 2.1) * Math.sin(s * 0.7 + 1) + 0.15 * Math.sin(s * 7);
-      nivel.current = Math.max(0, Math.min(1, v));
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
   return (
     <div className="ed-telas">
       <figure>
-        <div className="ed-tela t1">
-          <div className="ed-cartao">
-            <b>{t("Perguntar por texto")}</b>
-            <div className="ed-entrada">
-              <span>{ITENS[2].p[idioma]}</span>
-              <i>↑</i>
-            </div>
-          </div>
+        <div className="ed-tela">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/ajuda/assistente.png" alt={t("Assistente Vinovim: perguntas sugeridas")} width={726} height={350} loading="lazy" />
         </div>
         <figcaption>
           <b>{t("Perguntas escritas")}</b>
@@ -43,16 +18,11 @@ export function Telas() {
         </figcaption>
       </figure>
       <figure>
-        <div className="ed-tela t2">
-          <div className="ed-cartao">
-            <b>{t("Perguntar por voz")}</b>
-            <VozBrilho nivel={nivel} ativo={true} processando={false}>
-              <div className="ed-entrada voz">
-                <span>{t("Fale a sua pergunta")}</span>
-                <i>●</i>
-              </div>
-            </VozBrilho>
-          </div>
+        <div className="ed-tela">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/ajuda/campo-voz.png" alt={t("Campo de pergunta com microfone")} width={706} height={85} loading="lazy" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/ajuda/botao.png" alt={t("Botão Perguntar ao assistente")} width={286} height={82} loading="lazy" className="peq" />
         </div>
         <figcaption>
           <b>{t("Perguntas por voz")}</b>

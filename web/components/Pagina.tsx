@@ -168,13 +168,13 @@ export function Pagina({ release }: { release: Release | null }) {
 
         {/* III · Modos, em papel */}
         <section id="modos" className="ed-s ed-pap ed-rasga" style={{ clipPath: RASGO.c }}>
-          <Comandos />
           <div className="wrap">
             <Reveal className="ed-cab">
               <span className="ed-n">III</span>
               <Titulo className="ed-h" texto={t("Escolha o que")} em={t("o PC precisa.")} />
               <p className="ed-sub">{t("Formatar do zero, reinstalar sem sair do Windows, ou só reparar. A app recomenda e explica cada um.")}</p>
             </Reveal>
+            <Comandos />
             <div className="ed-modos">
               {MODOS.map((m, i) => (
                 <Reveal key={m.nome} className="ed-modo" atraso={i * 0.1}>
