@@ -12,6 +12,11 @@ import { ITENS } from "@/lib/ajudaBase";
 import { rasgado } from "@/lib/rasgado";
 import { Icon, type NomeIcone } from "./Icon";
 import { Reveal } from "./Reveal";
+import { Intro } from "./Intro";
+import { Gigante } from "./Gigante";
+import { Estrelas } from "./Estrelas";
+import { Comandos } from "./Comandos";
+import { Telas } from "./Telas";
 import { useIdioma, useT } from "./Idioma";
 import { GITHUB_URL } from "@/lib/config";
 import type { Release } from "@/lib/release";
@@ -106,6 +111,7 @@ export function Pagina({ release }: { release: Release | null }) {
 
   return (
     <>
+      <Intro />
       <EdTopo />
       <Indice />
       <main className="ed">
@@ -149,9 +155,8 @@ export function Pagina({ release }: { release: Release | null }) {
 
         {/* II · Como funciona, em escuro */}
         <section id="como-funciona" className="ed-s ed-esc ed-rasga" style={{ clipPath: RASGO.b }}>
-          <div className="ed-gigante" aria-hidden="true">
-            {t("Partição")}
-          </div>
+          <Estrelas />
+          <Gigante>{t("Partição")}</Gigante>
           <div className="wrap">
             <Reveal className="ed-cab">
               <span className="ed-n">II</span>
@@ -165,6 +170,7 @@ export function Pagina({ release }: { release: Release | null }) {
 
         {/* III · Modos, em papel */}
         <section id="modos" className="ed-s ed-pap ed-rasga" style={{ clipPath: RASGO.c }}>
+          <Comandos />
           <div className="wrap">
             <Reveal className="ed-cab">
               <span className="ed-n">III</span>
@@ -199,9 +205,8 @@ export function Pagina({ release }: { release: Release | null }) {
 
         {/* IV · Segurança, em escuro */}
         <section id="seguranca" className="ed-s ed-esc ed-rasga" style={{ clipPath: RASGO.d }}>
-          <div className="ed-gigante" aria-hidden="true">
-            {t("Segurança")}
-          </div>
+          <Estrelas />
+          <Gigante>{t("Segurança")}</Gigante>
           <div className="wrap">
             <Reveal className="ed-cab">
               <span className="ed-n">IV</span>
@@ -260,6 +265,7 @@ export function Pagina({ release }: { release: Release | null }) {
                 {t("Escreva ou fale. Responde com base nos guias da app, sem IA externa, e diz-lhe o que fazer em cada problema.")}
               </p>
             </Reveal>
+            <Telas />
             <AssistenteAjuda />
             <div className="ed-chips">
               {ITENS.map((it, i) => (
@@ -276,9 +282,8 @@ export function Pagina({ release }: { release: Release | null }) {
 
         {/* VII · Descarregar, em escuro */}
         <section id="download" className="ed-s ed-esc ed-rasga" style={{ clipPath: RASGO.g }}>
-          <div className="ed-gigante" aria-hidden="true">
-            Windows
-          </div>
+          <Estrelas />
+          <Gigante>Windows</Gigante>
           <div className="wrap">
             <Reveal className="ed-cab">
               <span className="ed-n">VII</span>
