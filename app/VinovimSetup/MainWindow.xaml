@@ -186,7 +186,6 @@
             </StackPanel>
             <StackPanel Grid.Row="1" Orientation="Horizontal">
               <Button x:Name="BtnAbrir" Content="Abrir a aplicação" Style="{StaticResource Primario}" Click="Abrir_Click"/>
-              <Button Content="Fechar" Margin="10,0,0,0" Click="Fechar_Click"/>
             </StackPanel>
           </Grid>
 
@@ -203,7 +202,6 @@
             </StackPanel>
             <StackPanel Grid.Row="1" Orientation="Horizontal">
               <Button Content="Remover" Style="{StaticResource Primario}" Width="160" Click="Remover_Click"/>
-              <Button Content="Cancelar" Margin="10,0,0,0" Click="Fechar_Click"/>
             </StackPanel>
           </Grid>
         </Grid>
