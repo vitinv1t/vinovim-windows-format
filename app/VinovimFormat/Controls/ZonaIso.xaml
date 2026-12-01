@@ -1,0 +1,27 @@
+<UserControl x:Class="VinovimFormat.Controls.ZonaIso"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             AllowDrop="True" Cursor="Hand" Focusable="False" Background="Transparent">
+  <Grid MinHeight="190">
+    <Border x:Name="Fundo" CornerRadius="18" Background="#08FFFFFF"/>
+    <Rectangle x:Name="Contorno" RadiusX="18" RadiusY="18" Stroke="{StaticResource LinhaForte}" StrokeThickness="1.5"
+               StrokeDashArray="5 4" IsHitTestVisible="False"/>
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24,26" IsHitTestVisible="False">
+      <Grid Width="72" Height="72" HorizontalAlignment="Center" Margin="0,0,0,16" RenderTransformOrigin="0.5,0.5">
+        <Grid.RenderTransform><ScaleTransform x:Name="EscalaIcone" ScaleX="1" ScaleY="1"/></Grid.RenderTransform>
+        <Ellipse x:Name="Pista" Stroke="{StaticResource Linha}" StrokeThickness="3"/>
+        <Ellipse x:Name="Anel" Stroke="{StaticResource Destaque}" StrokeThickness="3" StrokeDashCap="Round"
+                 RenderTransformOrigin="0.5,0.5" Opacity="0">
+          <Ellipse.RenderTransform><RotateTransform Angle="-90"/></Ellipse.RenderTransform>
+        </Ellipse>
+        <Path x:Name="Ic" Style="{StaticResource Icone}" Data="{StaticResource IcUpload}" Width="28" Height="28"
+              Stroke="{StaticResource DestaqueTexto}" StrokeThickness="1.6"/>
+        <TextBlock x:Name="Percentagem" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" FontWeight="SemiBold"
+                   FontFamily="{StaticResource FonteMono}" Visibility="Collapsed"/>
+      </Grid>
+      <TextBlock x:Name="Titulo" HorizontalAlignment="Center" FontSize="16" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"/>
+      <TextBlock x:Name="Subtitulo" HorizontalAlignment="Center" Foreground="{StaticResource TextoFraco}" FontSize="13"
+                 TextAlignment="Center" TextWrapping="Wrap" MaxWidth="460" Margin="0,5,0,0"/>
+    </StackPanel>
+  </Grid>
+</UserControl>

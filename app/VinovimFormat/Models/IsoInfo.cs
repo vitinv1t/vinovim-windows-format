@@ -23,7 +23,7 @@ public sealed class IsoInfo
         5 => "arm",
         9 => "x64",
         12 => "arm64",
-        _ => "desconhecida",
+        _ => Services.Loc.T("desconhecida"),
     };
 
     public int Build

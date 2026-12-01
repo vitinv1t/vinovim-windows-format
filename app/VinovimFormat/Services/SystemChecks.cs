@@ -31,16 +31,32 @@ public static class SystemChecks
     [DllImport("kernel32.dll")]
     private static extern bool GetSystemPowerStatus(out SYSTEM_POWER_STATUS status);
 
-    public static Task<(SystemInfo Info, List<CheckResult> Verificacoes)> ExecutarAsync() =>
+    /// <summary>Passos mostrados na lista "estilo agente" durante a análise (texto original em português de Portugal).</summary>
+    public static readonly string[] Etapas =
+    {
+        "A ler a versão do Windows",
+        "A verificar o firmware, o Secure Boot e o TPM",
+        "A medir o espaço em disco",
+        "A verificar a energia",
+        "A verificar o BitLocker",
+        "A ler a licença do Windows",
+        "A ver a saúde do disco",
+        "A procurar partições antigas",
+        "A avaliar os resultados",
+    };
+
+    public static Task<(SystemInfo Info, List<CheckResult> Verificacoes)> ExecutarAsync(IProgress<int>? etapa = null) =>
         Task.Run(() =>
         {
-            var info = Coletar();
+            var info = Coletar(etapa);
+            etapa?.Report(8);
             return (info, Avaliar(info));
         });
 
-    public static SystemInfo Coletar()
+    public static SystemInfo Coletar(IProgress<int>? etapa = null)
     {
         var info = new SystemInfo();
+        etapa?.Report(0);
 
         using var hklm = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64);
         using (var cv = hklm.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion"))
@@ -52,10 +68,11 @@ public static class SystemChecks
             int.TryParse(cv?.GetValue("CurrentBuild") as string, out var build);
             info.Build = build;
         }
-        // No Windows 11 o registro ainda diz "Windows 10" em ProductName.
+        // No Windows 11 o registo ainda diz "Windows 10" em ProductName.
         if (info.IsWindows11)
             info.NomeProduto = info.NomeProduto.Replace("Windows 10", "Windows 11");
 
+        etapa?.Report(1);
         info.Arquitetura = RuntimeInformation.OSArchitecture switch
         {
             Architecture.X64 => "x64",
@@ -75,10 +92,12 @@ public static class SystemChecks
 
         info.Tpm = LerTpm();
 
+        etapa?.Report(2);
         var raiz = Path.GetPathRoot(Environment.SystemDirectory) ?? @"C:\";
         info.UnidadeSistema = raiz.TrimEnd('\\');
         info.EspacoLivre = new DriveInfo(raiz).AvailableFreeSpace;
 
+        etapa?.Report(3);
         if (GetSystemPowerStatus(out var energia))
         {
             info.TemBateria = energia.BatteryFlag != 255 && (energia.BatteryFlag & 128) == 0;
@@ -86,9 +105,13 @@ public static class SystemChecks
             info.BateriaPercent = energia.BatteryLifePercent == 255 ? null : energia.BatteryLifePercent;
         }
 
+        etapa?.Report(4);
         info.BitLocker = LerBitLocker(info.UnidadeSistema);
+        etapa?.Report(5);
         LerLicenca(info);
+        etapa?.Report(6);
         LerSaudeDisco(info);
+        etapa?.Report(7);
         info.ParticaoTemporariaExiste = DriveInfo.GetDrives().Any(d =>
         {
             try { return d.IsReady && d.VolumeLabel == PartitionBootService.Rotulo; } catch { return false; }
@@ -101,63 +124,67 @@ public static class SystemChecks
         var r = new List<CheckResult>();
 
         r.Add(s.Admin
-            ? new("Permissão de administrador", CheckStatus.Ok, "A aplicação está a correr como administrador.")
-            : new("Permissão de administrador", CheckStatus.Erro, "Feche e abra a aplicação com \"Executar como administrador\"."));
+            ? new(Loc.T("Permissão de administrador"), CheckStatus.Ok, Loc.T("A aplicação está a correr como administrador."))
+            : new(Loc.T("Permissão de administrador"), CheckStatus.Erro, Loc.T("Feche e abra a aplicação com \"Executar como administrador\".")));
 
         if (s.Build < 10240)
-            r.Add(new("Versão do Windows", CheckStatus.Erro, $"{s.NomeProduto} não é suportado. A aplicação funciona com Windows 10 e 11."));
+            r.Add(new(Loc.T("Versão do Windows"), CheckStatus.Erro, Loc.F("{0} não é suportado. A aplicação funciona com Windows 10 e 11.", s.NomeProduto)));
         else
-            r.Add(new("Versão do Windows", CheckStatus.Ok, $"{s.NomeSistema} {s.VersaoExibicao}, build {s.Build}, {s.Arquitetura}, idioma {s.Idioma}."));
+            r.Add(new(Loc.T("Versão do Windows"), CheckStatus.Ok, Loc.F("{0} {1}, build {2}, {3}, idioma {4}.", s.NomeSistema, s.VersaoExibicao, s.Build, s.Arquitetura, s.Idioma)));
 
-        var gb = s.EspacoLivre / 1024d / 1024 / 1024;
+        var gb = $"{s.EspacoLivre / 1024d / 1024 / 1024:0.0}";
         r.Add(s.EspacoLivre >= EspacoMinimoBytes
-            ? new("Espaço em disco", CheckStatus.Ok, $"{gb:0.0} GB livres em {s.UnidadeSistema}.")
-            : new("Espaço em disco", CheckStatus.Erro, $"Só {gb:0.0} GB livres em {s.UnidadeSistema}. São necessários pelo menos 15 GB (partição temporária + instalação). Apague ficheiros grandes ou esvazie a Reciclagem e clique em \"Repetir diagnóstico\"."));
+            ? new(Loc.T("Espaço em disco"), CheckStatus.Ok, Loc.F("{0} GB livres em {1}.", gb, s.UnidadeSistema))
+            : new(Loc.T("Espaço em disco"), CheckStatus.Erro, Loc.F("Só {0} GB livres em {1}. São necessários pelo menos 15 GB (partição temporária + instalação). Apague ficheiros grandes ou esvazie a Reciclagem e clique em \"Analisar outra vez\".", gb, s.UnidadeSistema)));
 
         if (!s.TemBateria)
-            r.Add(new("Energia", CheckStatus.Ok, "Computador de secretária. Se houver falhas de luz frequentes, use uma UPS."));
+            r.Add(new(Loc.T("Energia"), CheckStatus.Ok, Loc.T("Computador de secretária. Se houver falhas de luz frequentes, use uma UPS.")));
         else if (s.NaTomada)
-            r.Add(new("Energia", CheckStatus.Ok, $"Portátil ligado ao carregador{(s.BateriaPercent is int p ? $" (bateria {p}%)" : "")}."));
+            r.Add(new(Loc.T("Energia"), CheckStatus.Ok, s.BateriaPercent is int p
+                ? Loc.F("Portátil ligado ao carregador (bateria {0}%).", p)
+                : Loc.T("Portátil ligado ao carregador.")));
         else
-            r.Add(new("Energia", CheckStatus.Erro, "Ligue o carregador. Se a bateria acabar no meio da instalação, o Windows pode ficar inutilizável."));
+            r.Add(new(Loc.T("Energia"), CheckStatus.Erro, Loc.T("Ligue o carregador. Se a bateria acabar no meio da instalação, o Windows pode ficar inutilizável.")));
 
         var chave = s.ChaveFirmware is not null
-            ? $" Chave OEM gravada na placa-mãe: {s.ChaveFirmware}."
-            : s.ChaveParcial is not null ? $" Chave instalada termina em {s.ChaveParcial}." : "";
+            ? " " + Loc.F("Chave OEM gravada na placa-mãe: {0}.", s.ChaveFirmware)
+            : s.ChaveParcial is not null ? " " + Loc.F("Chave instalada termina em {0}.", s.ChaveParcial) : "";
         r.Add(s.Ativado switch
         {
-            true => new("Ativação do Windows", CheckStatus.Ok, "Windows ativado. A licença digital fica associada a este PC e volta sozinha depois de formatar (basta ligar à internet)." + chave),
-            false => new("Ativação do Windows", CheckStatus.Aviso, "O Windows não está ativado. Depois de formatar pode ser preciso introduzir uma chave de produto." + chave),
-            null => new("Ativação do Windows", CheckStatus.Aviso, "Não foi possível verificar a ativação." + chave),
+            true => new(Loc.T("Ativação do Windows"), CheckStatus.Ok, Loc.T("Windows ativado. A licença digital fica associada a este PC e volta sozinha depois de formatar (basta ligar à internet).") + chave),
+            false => new(Loc.T("Ativação do Windows"), CheckStatus.Aviso, Loc.T("O Windows não está ativado. Depois de formatar pode ser preciso introduzir uma chave de produto.") + chave),
+            null => new(Loc.T("Ativação do Windows"), CheckStatus.Aviso, Loc.T("Não foi possível verificar a ativação.") + chave),
         });
 
+        var disco = s.ModeloDisco ?? Loc.T("Disco do sistema");
         r.Add(s.SaudeDisco switch
         {
-            "Saudável" => new("Saúde do disco", CheckStatus.Ok, $"{s.ModeloDisco ?? "Disco do sistema"}: sem falhas reportadas."),
-            "Aviso" => new("Saúde do disco", CheckStatus.Aviso, $"{s.ModeloDisco ?? "Disco do sistema"} reporta avisos. Faça cópia de segurança antes de continuar; o disco pode estar a falhar."),
-            "Com falhas" => new("Saúde do disco", CheckStatus.Erro, $"{s.ModeloDisco ?? "Disco do sistema"} reporta falhas. Formatar não resolve um disco avariado: substitua-o primeiro."),
-            _ => new("Saúde do disco", CheckStatus.Info, "Não foi possível ler o estado do disco."),
+            "Saudável" => new(Loc.T("Saúde do disco"), CheckStatus.Ok, Loc.F("{0}: sem falhas reportadas.", disco)),
+            "Aviso" => new(Loc.T("Saúde do disco"), CheckStatus.Aviso, Loc.F("{0} reporta avisos. Faça cópia de segurança antes de continuar; o disco pode estar a falhar.", disco)),
+            "Com falhas" => new(Loc.T("Saúde do disco"), CheckStatus.Erro, Loc.F("{0} reporta falhas. Formatar não resolve um disco avariado: substitua-o primeiro.", disco)),
+            _ => new(Loc.T("Saúde do disco"), CheckStatus.Info, Loc.T("Não foi possível ler o estado do disco.")),
         });
 
         if (s.ParticaoTemporariaExiste)
-            r.Add(new("Partição temporária", CheckStatus.Aviso, $"Já existe uma partição {PartitionBootService.Rotulo} de uma utilização anterior. Pode removê-la no passo 2."));
+            r.Add(new(Loc.T("Partição temporária"), CheckStatus.Aviso, Loc.F("Já existe uma partição {0} de uma utilização anterior. Pode removê-la no passo 2.", PartitionBootService.Rotulo)));
 
         r.Add(s.BitLocker switch
         {
-            BitLockerEstado.Ligado => new("BitLocker / encriptação", CheckStatus.Aviso, $"O disco {s.UnidadeSistema} está encriptado. No passo 4, guarde a chave de recuperação FORA deste PC antes de continuar."),
-            BitLockerEstado.Desligado => new("BitLocker / encriptação", CheckStatus.Ok, "Disco sem encriptação ativa."),
-            _ => new("BitLocker / encriptação", CheckStatus.Info, "Não foi possível verificar o BitLocker. Se usa criptografia, guarde a chave de recuperação antes de continuar."),
+            BitLockerEstado.Ligado => new(Loc.T("BitLocker / encriptação"), CheckStatus.Aviso, Loc.F("O disco {0} está encriptado. No passo 4, guarde a chave de recuperação FORA deste PC antes de continuar.", s.UnidadeSistema)),
+            BitLockerEstado.Desligado => new(Loc.T("BitLocker / encriptação"), CheckStatus.Ok, Loc.T("Disco sem encriptação ativa.")),
+            _ => new(Loc.T("BitLocker / encriptação"), CheckStatus.Info, Loc.T("Não foi possível verificar o BitLocker. Se usa encriptação, guarde a chave de recuperação antes de continuar.")),
         });
 
         if (s.IsWindows11 && s.Tpm is not null && !s.Tpm.StartsWith("2"))
-            r.Add(new("Requisitos do Windows 11", CheckStatus.Aviso, $"TPM encontrado: {s.Tpm}. O Windows 11 exige TPM 2.0; o instalador pode bloquear a reinstalação neste PC."));
+            r.Add(new(Loc.T("Requisitos do Windows 11"), CheckStatus.Aviso, Loc.F("TPM encontrado: {0}. O Windows 11 exige TPM 2.0; o instalador pode bloquear a reinstalação neste PC.", s.Tpm)));
         else if (s.IsWindows11)
-            r.Add(new("Requisitos do Windows 11", CheckStatus.Ok, $"TPM {s.Tpm ?? "?"}, Secure Boot {(s.SecureBoot == true ? "ativado" : s.SecureBoot == false ? "desativado" : "desconhecido")}."));
+            r.Add(new(Loc.T("Requisitos do Windows 11"), CheckStatus.Ok, Loc.F("TPM {0}, Secure Boot {1}.", s.Tpm ?? "?",
+                s.SecureBoot == true ? Loc.T("ativado") : s.SecureBoot == false ? Loc.T("desativado") : Loc.T("desconhecido"))));
 
-        r.Add(new("Firmware", CheckStatus.Info, s.Uefi ? "Modo UEFI." : "Modo BIOS Legacy."));
+        r.Add(new(Loc.T("Firmware"), CheckStatus.Info, s.Uefi ? Loc.T("Modo UEFI.") : Loc.T("Modo BIOS Legacy.")));
 
         if (s.Arquitetura == "arm64")
-            r.Add(new("Processador ARM", CheckStatus.Info, "Este PC é ARM64: use uma ISO do Windows para ARM64."));
+            r.Add(new(Loc.T("Processador ARM"), CheckStatus.Info, Loc.T("Este PC é ARM64: use uma ISO do Windows para ARM64.")));
 
         return r;
     }
