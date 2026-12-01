@@ -12,9 +12,11 @@ export type Release = {
   setupX64?: Artefacto;
   setupArm64?: Artefacto;
   sha256sums?: Artefacto;
+  /** Total de transferências dos instaladores em todas as versões (da API do GitHub). */
+  transferencias?: number;
 };
 
-type AssetGitHub = { name: string; browser_download_url: string; size: number };
+type AssetGitHub = { name: string; browser_download_url: string; size: number; download_count?: number };
 export type ReleaseGitHub = { tag_name: string; published_at: string; html_url: string; assets: AssetGitHub[] };
 
 export const URL_API_RELEASE = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
@@ -37,22 +39,37 @@ export function converterRelease(dados: ReleaseGitHub): Release {
   };
 }
 
+function cabecalhosGitHub() {
+  const headers: Record<string, string> = {
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    "User-Agent": "vinovim-windows-format-web",
+  };
+  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  return headers;
+}
+
+/** Soma as transferências dos .exe de todas as versões (cache de 1 hora). */
+async function contarTransferencias(): Promise<number | undefined> {
+  try {
+    const r = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases?per_page=100`, { headers: cabecalhosGitHub(), next: { revalidate: 3600 } });
+    if (!r.ok) return undefined;
+    const lista = (await r.json()) as { assets: AssetGitHub[] }[];
+    return lista.reduce((t, rel) => t + rel.assets.filter((a) => a.name.toLowerCase().endsWith(".exe")).reduce((x, a) => x + (a.download_count ?? 0), 0), 0);
+  } catch {
+    return undefined;
+  }
+}
+
 /** Lê a release mais recente na API do GitHub (cache de 5 minutos). */
 export async function obterRelease(): Promise<Release | null> {
   try {
-    const headers: Record<string, string> = {
-      Accept: "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-      "User-Agent": "vinovim-windows-format-web",
-    };
-    if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-
-    const r = await fetch(URL_API_RELEASE, {
-      headers,
-      next: { revalidate: 60 },
-    });
+    const [r, transferencias] = await Promise.all([
+      fetch(URL_API_RELEASE, { headers: cabecalhosGitHub(), next: { revalidate: 60 } }),
+      contarTransferencias(),
+    ]);
     if (!r.ok) return null;
-    return converterRelease((await r.json()) as ReleaseGitHub);
+    return { ...converterRelease((await r.json()) as ReleaseGitHub), transferencias };
   } catch {
     return null;
   }
