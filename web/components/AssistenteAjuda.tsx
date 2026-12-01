@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useIdioma } from "./Idioma";
-import { EXTRA, ITENS, SEM_RESPOSTA, procurar, type L4 } from "@/lib/ajudaBase";
+import { EXTRA, ITENS, SEM_RESPOSTA, procurar, type Item, type L4 } from "@/lib/ajudaBase";
+import { Logo } from "./Icon";
 import { GITHUB_URL } from "@/lib/config";
 
 const T: Record<string, L4> = {
@@ -16,7 +17,13 @@ const T: Record<string, L4> = {
   pena: { "pt-PT": "Pena. Pode abrir um pedido no GitHub.", en: "Sorry about that. You can open an issue on GitHub.", es: "Lo sentimos. Puedes abrir una incidencia en GitHub.", "pt-BR": "Que pena. Você pode abrir um pedido no GitHub." },
   abrir: { "pt-PT": "Abrir pedido", en: "Open issue", es: "Abrir incidencia", "pt-BR": "Abrir pedido" },
   titulo: { "pt-PT": "Como posso ajudar?", en: "How can I help?", es: "¿En qué puedo ayudar?", "pt-BR": "Como posso ajudar?" },
-  sub: { "pt-PT": "Escreva ou use a voz. Escolha uma pergunta frequente:", en: "Type or use your voice. Pick a common question:", es: "Escribe o usa la voz. Elige una pregunta frecuente:", "pt-BR": "Escreva ou use a voz. Escolha uma pergunta frequente:" },
+  sub: { "pt-PT": "Pergunte qualquer coisa sobre a app, por escrito ou por voz. Ou comece por aqui:", en: "Ask anything about the app, by typing or by voice. Or start here:", es: "Pregunta lo que quieras sobre la app, escribiendo o por voz. O empieza por aquí:", "pt-BR": "Pergunte qualquer coisa sobre o app, por escrito ou por voz. Ou comece por aqui:" },
+  nome: { "pt-PT": "Assistente Vinovim", en: "Vinovim Assistant", es: "Asistente Vinovim", "pt-BR": "Assistente Vinovim" },
+  estado: { "pt-PT": "Sabe tudo sobre a app", en: "Knows the whole app", es: "Conoce toda la app", "pt-BR": "Sabe tudo sobre o app" },
+  nova: { "pt-PT": "Nova conversa", en: "New chat", es: "Nueva conversación", "pt-BR": "Nova conversa" },
+  relacionado: { "pt-PT": "Talvez queira saber", en: "You may also want to know", es: "Quizá quieras saber", "pt-BR": "Talvez queira saber" },
+  tentar: { "pt-PT": "Quis dizer:", en: "Did you mean:", es: "¿Quisiste decir:", "pt-BR": "Quis dizer:" },
+  limite: { "pt-PT": "Limite de letras", en: "Letter limit", es: "Límite de letras", "pt-BR": "Limite de letras" },
   nota: {
     "pt-PT": "Respostas dos guias do site, sem IA externa. O texto escrito não sai do seu browser. Na voz, o reconhecimento é feito pelo serviço do próprio browser (Chrome e Edge usam servidores da Google e da Microsoft).",
     en: "Answers come from the site's guides, with no external AI. Typed text stays in your browser. For voice, recognition is done by your browser's own service (Chrome and Edge use Google and Microsoft servers).",
@@ -84,10 +91,14 @@ function eBrave() {
   return typeof navigator !== "undefined" && !!(navigator as unknown as { brave?: unknown }).brave;
 }
 
-type Msg = { id: number; q: string; palavras: string[]; estado: "pensa" | "escreve" | "fim"; parou?: boolean; voto?: "up" | "down" };
+type Sug = { chave: string; p: L4 };
+type Msg = { id: number; q: string; palavras: string[]; estado: "pensa" | "escreve" | "fim"; parou?: boolean; voto?: "up" | "down"; sug: Sug[]; sem?: boolean };
+const LIMITE = 200;
+const PERTO = 30;
 type Aviso = { tipo: "pedir" | "erro"; texto: string } | null;
 
-const SUGESTOES = [ITENS[0], ITENS[1], ITENS[2], EXTRA[1]];
+const NA = (n: string) => EXTRA.find((e) => e.p["pt-PT"].startsWith(n)) as Item;
+const SUGESTOES = [NA("Como uso a app"), NA("Como obtenho"), NA("Qual é a diferença"), ITENS[0], NA("Perco os meus"), NA("O \"Repor")];
 
 function Seta({ cima }: { cima: boolean }) {
   return (
@@ -194,15 +205,25 @@ function PontosGoo() {
   );
 }
 
+type Letra = { el: HTMLSpanElement; x: number; y: number; vx: number; vy: number; r: number; vr: number; rest: number; hits: number };
+
 export function AssistenteAjuda() {
   const { idioma } = useIdioma();
   const [texto, setTexto] = useState("");
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [ocupado, setOcupado] = useState(false);
+  const [abanao, setAbanao] = useState(0);
   const campo = useRef<HTMLTextAreaElement>(null);
+  const espelho = useRef<HTMLDivElement>(null);
+  const raiz = useRef<HTMLElement>(null);
+  const cartao = useRef<HTMLDivElement>(null);
+  const pilha = useRef<HTMLDivElement>(null);
   const rolo = useRef<HTMLDivElement>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const idRef = useRef(0);
+  const ultimo = useRef<Item | null>(null);
+  const letras = useRef<Letra[]>([]);
+  const rafLetras = useRef(0);
   const [voz, setVoz] = useState(false);
   const [vozOk, setVozOk] = useState(false);
   const [ouvido, setOuvido] = useState("");
@@ -237,7 +258,14 @@ export function AssistenteAjuda() {
     ctx.current = null;
     setVoz(false);
   };
-  useEffect(() => fecharVoz, []);
+  useEffect(
+    () => () => {
+      fecharVoz();
+      cancelAnimationFrame(rafLetras.current);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
 
   useEffect(() => {
     if (!voz) return;
@@ -259,22 +287,115 @@ export function AssistenteAjuda() {
     el.style.height = Math.min(el.scrollHeight, 88) + "px";
   }, [texto]);
 
-  // Segue o fim da conversa só dentro da caixa, sem mexer na página.
   useEffect(() => {
     const el = rolo.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [msgs]);
 
+  // As letras que não cabem caem da caixa e ficam no chão, por baixo do cartão.
+  const animarLetras = () => {
+    if (rafLetras.current) return;
+    let ult = performance.now();
+    const passo = (agora: number) => {
+      const dt = Math.min((agora - ult) / 1000, 1 / 30);
+      ult = agora;
+      const r = raiz.current;
+      const c = cartao.current;
+      if (!r || !c) return;
+      const chao = c.getBoundingClientRect().bottom - r.getBoundingClientRect().top + 30;
+      const larg = r.clientWidth;
+      letras.current = letras.current.filter((l) => {
+        if (l.rest > 0) {
+          l.rest += dt;
+          l.el.style.opacity = String(Math.max(0, 1 - Math.max(0, l.rest - 2.2) / 0.6));
+          if (l.rest > 2.8) {
+            l.el.remove();
+            return false;
+          }
+        } else {
+          l.vy += 1900 * dt;
+          l.x += l.vx * dt;
+          l.y += l.vy * dt;
+          l.r += l.vr * dt;
+          if (l.x < 10) { l.x = 10; l.vx = Math.abs(l.vx) * 0.5; }
+          else if (l.x > larg - 10) { l.x = larg - 10; l.vx = -Math.abs(l.vx) * 0.5; }
+          if (l.y >= chao && l.vy > 0) {
+            l.y = chao;
+            if (l.hits++ < 1 && l.vy > 260) {
+              l.vy *= -0.3;
+              l.vx *= 0.6;
+              l.vr *= 0.5;
+            } else {
+              l.rest = 0.001;
+              l.r = Math.round(l.r / 90) * 90 + (Math.random() - 0.5) * 34;
+              l.el.classList.add("deitada");
+            }
+          }
+        }
+        l.el.style.transform = `translate(${l.x.toFixed(1)}px,${l.y.toFixed(1)}px) rotate(${l.r.toFixed(1)}deg)`;
+        return true;
+      });
+      if (letras.current.length) rafLetras.current = requestAnimationFrame(passo);
+      else rafLetras.current = 0;
+    };
+    rafLetras.current = requestAnimationFrame(passo);
+  };
+
+  const largar = (extra: string, ate: string) => {
+    const r = raiz.current;
+    const esp = espelho.current;
+    const pil = pilha.current;
+    if (!r || !esp || !pil) return;
+    setAbanao((x) => x + 1);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    esp.textContent = ate;
+    const marca = document.createElement("span");
+    marca.textContent = "​";
+    esp.appendChild(marca);
+    const rr = r.getBoundingClientRect();
+    const m = marca.getBoundingClientRect();
+    const x0 = m.left - rr.left;
+    const y0 = m.top - rr.top + 10;
+    [...extra].slice(0, 24).forEach((ch, i) => {
+      if (!ch.trim()) return;
+      const el = document.createElement("span");
+      el.textContent = ch;
+      pil.appendChild(el);
+      letras.current.push({
+        el,
+        x: x0 + 4 + i * 9,
+        y: y0,
+        vx: -40 + Math.random() * 150,
+        vy: -150 - Math.random() * 110,
+        r: 0,
+        vr: (Math.random() - 0.5) * 720,
+        rest: 0,
+        hits: 0,
+      });
+    });
+    animarLetras();
+  };
+
+  const mudou = (v: string) => {
+    if (v.length > LIMITE) {
+      const dentro = v.slice(0, LIMITE);
+      setTexto(dentro);
+      largar(v.slice(LIMITE), dentro);
+    } else setTexto(v);
+  };
+
   const atualizar = (id: number, p: Partial<Msg>) => setMsgs((m) => m.map((x) => (x.id === id ? { ...x, ...p } : x)));
 
   const enviar = (pergunta: string) => {
-    const q = pergunta.trim();
+    const q = pergunta.trim().slice(0, LIMITE);
     if (!q || ocupado) return;
     const id = ++idRef.current;
-    const achado = procurar(q);
-    const resposta = achado ? achado.r.map((r) => r[idioma]).join(" ") : SEM_RESPOSTA[idioma];
-    const palavras = resposta.split(" ");
-    setMsgs((m) => [...m.slice(-5), { id, q, palavras: [], estado: "pensa" }]);
+    const res = procurar(q, ultimo.current);
+    if (res.item) ultimo.current = res.item;
+    const resposta = res.item ? res.item.r.map((r) => r[idioma]).join("\n") : SEM_RESPOSTA[idioma];
+    const palavras = resposta.split(/( |\n)/).filter((x) => x !== " " && x !== "");
+    const sug = res.sugestoes.map((i) => ({ chave: i.p["pt-PT"], p: i.p }));
+    setMsgs((m) => [...m.slice(-5), { id, q, palavras: [], estado: "pensa", sug, sem: !res.item }]);
     setTexto("");
     setAviso(null);
     setOcupado(true);
@@ -287,10 +408,10 @@ export function AssistenteAjuda() {
               const fim = i === palavras.length - 1;
               atualizar(id, { palavras: palavras.slice(0, i + 1), ...(fim ? { estado: "fim" as const } : {}) });
               if (fim) setOcupado(false);
-            }, i * 38),
+            }, i * 34),
           ),
         );
-      }, 900),
+      }, 850),
     );
   };
 
@@ -298,6 +419,13 @@ export function AssistenteAjuda() {
     limpar();
     setMsgs((m) => m.map((x) => (x.estado !== "fim" ? { ...x, estado: "fim", parou: true } : x)));
     setOcupado(false);
+  };
+
+  const novaConversa = () => {
+    limpar();
+    setMsgs([]);
+    setOcupado(false);
+    ultimo.current = null;
   };
 
   const comecarGravar = async () => {
@@ -348,9 +476,9 @@ export function AssistenteAjuda() {
         const code = e.error;
         if (code === "no-speech" || code === "aborted") return;
         fatal.current = true;
-        const texto = code === "not-allowed" || code === "service-not-allowed" ? (eBrave() ? T.semVoz : T.negado) : code === "audio-capture" ? T.semMic : code === "network" ? (eBrave() ? T.semVoz : T.rede) : T.rede;
+        const t = code === "not-allowed" || code === "service-not-allowed" ? (eBrave() ? T.semVoz : T.negado) : code === "audio-capture" ? T.semMic : eBrave() ? T.semVoz : T.rede;
         fecharVoz();
-        setAviso({ tipo: "erro", texto: texto[idioma] });
+        setAviso({ tipo: "erro", texto: t[idioma] });
       };
       r.onend = () => {
         if (fatal.current || !rec.current) return;
@@ -370,7 +498,6 @@ export function AssistenteAjuda() {
     }
   };
 
-  // Primeiro toque no microfone: explica e pede licença antes de o browser pedir a dele.
   const tocarMic = async () => {
     if (ocupado) return;
     if (!ctorVoz() || eBrave()) {
@@ -396,16 +523,36 @@ export function AssistenteAjuda() {
   };
 
   const pronto = ocupado || !!texto.trim();
+  const restam = LIMITE - texto.length;
+  const perto = restam <= PERTO && restam > 0;
+  const cheio = restam <= 0;
 
   return (
-    <section className="assist" aria-label="Assistente">
-      <div className="assist-card">
+    <section className="assist" aria-label="Assistente" ref={raiz}>
+      <div className="assist-card" ref={cartao}>
+        <header className="assist-topo">
+          <span className="assist-av">
+            <Logo tamanho={20} />
+          </span>
+          <span className="assist-tit">
+            <b>{T.nome[idioma]}</b>
+            <small>
+              <i /> {T.estado[idioma]}
+            </small>
+          </span>
+          {msgs.length > 0 && (
+            <button className="assist-nova" onClick={novaConversa}>
+              {T.nova[idioma]}
+            </button>
+          )}
+        </header>
+
         <div className="assist-msgs" ref={rolo} aria-live="polite">
           {!msgs.length ? (
             <div className="assist-vazio">
               <h2>{T.titulo[idioma]}</h2>
               <p>{T.sub[idioma]}</p>
-              <div className="assist-sug">
+              <div className="assist-grelha">
                 {SUGESTOES.map((s, i) => (
                   <button key={i} onClick={() => enviar(s.p[idioma])}>
                     {s.p[idioma]}
@@ -419,19 +566,49 @@ export function AssistenteAjuda() {
                 <motion.div className="eu" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
                   {m.q}
                 </motion.div>
-                <div className="ia">
-                  {m.estado === "pensa" ? (
-                    <PontosGoo />
-                  ) : (
-                    <p>
-                      {m.palavras.map((w, i) => (
-                        <motion.span key={i} className="wd" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
-                          {w}{" "}
-                        </motion.span>
-                      ))}
-                    </p>
-                  )}
-                  {m.estado === "fim" && !m.parou && <Voto voto={m.voto} onVotar={(v) => atualizar(m.id, { voto: m.voto === v ? undefined : v })} />}
+                <div className="linha-ia">
+                  <span className="mini-av">
+                    <Logo tamanho={14} />
+                  </span>
+                  <div className="ia">
+                    {m.estado === "pensa" ? (
+                      <PontosGoo />
+                    ) : (
+                      <p>
+                        {m.palavras.map((w, i) =>
+                          w === "\n" ? (
+                            <br key={i} />
+                          ) : (
+                            <motion.span key={i} className="wd" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+                              {w}{" "}
+                            </motion.span>
+                          ),
+                        )}
+                      </p>
+                    )}
+                    {m.estado === "fim" && !m.parou && (
+                      <>
+                        {m.sug.length > 0 && (
+                          <div className="rel">
+                            <span>{m.sem ? T.tentar[idioma] : T.relacionado[idioma]}</span>
+                            <div>
+                              {m.sug.map((s) => (
+                                <button key={s.chave} onClick={() => enviar(s.p[idioma])}>
+                                  {s.p[idioma]}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                        {!m.sem && <Voto voto={m.voto} onVotar={(v) => atualizar(m.id, { voto: m.voto === v ? undefined : v })} />}
+                        {m.sem && (
+                          <a className="rel-gh" href={`${GITHUB_URL}/issues/new/choose`} target="_blank" rel="noreferrer">
+                            {T.abrir[idioma]} ↗
+                          </a>
+                        )}
+                      </>
+                    )}
+                  </div>
                 </div>
               </div>
             ))
@@ -490,21 +667,37 @@ export function AssistenteAjuda() {
             </div>
           </div>
         ) : (
-          <div className="pb">
-            <textarea
-              ref={campo}
-              rows={1}
-              value={texto}
-              placeholder={T.ph[idioma]}
-              aria-label={T.ph[idioma]}
-              onChange={(e) => setTexto(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && !e.shiftKey) {
-                  e.preventDefault();
-                  enviar(texto);
-                }
-              }}
-            />
+          <div className={`pb ${perto ? "perto" : ""} ${cheio ? "cheio" : ""}`}>
+            <div className="campo">
+              <div className="espelho" ref={espelho} aria-hidden="true" />
+              <textarea
+                ref={campo}
+                rows={1}
+                value={texto}
+                placeholder={T.ph[idioma]}
+                aria-label={T.ph[idioma]}
+                onChange={(e) => mudou(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();
+                    enviar(texto);
+                  }
+                }}
+              />
+            </div>
+            <motion.span
+              className="medidor"
+              title={T.limite[idioma]}
+              animate={{ opacity: texto ? 1 : 0, x: abanao ? [0, -3, 3, -2, 2, 0] : 0 }}
+              key={`m${abanao}`}
+              transition={{ duration: 0.35 }}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle className="trilho" cx="12" cy="12" r="9" />
+                <circle className="enche" cx="12" cy="12" r="9" pathLength="1" style={{ strokeDasharray: "1 1", strokeDashoffset: 1 - texto.length / LIMITE }} />
+              </svg>
+              {(perto || cheio) && <b>{restam}</b>}
+            </motion.span>
             {vozOk && (
               <button className="mic" aria-label={T.mic[idioma]} title={T.mic[idioma]} onClick={tocarMic} disabled={ocupado}>
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -525,6 +718,7 @@ export function AssistenteAjuda() {
         )}
       </div>
       <p className="assist-nota">{T.nota[idioma]}</p>
+      <div className="assist-pilha" ref={pilha} aria-hidden="true" />
     </section>
   );
 }
