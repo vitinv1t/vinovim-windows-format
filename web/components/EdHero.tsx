@@ -7,7 +7,6 @@ import { DownloadButton } from "./DownloadButton";
 import { Icon } from "./Icon";
 import { useT } from "./Idioma";
 import { SECCOES } from "./Indice";
-import { Estrelas } from "./Estrelas";
 import { useRelease } from "./useRelease";
 import type { Release } from "@/lib/release";
 
@@ -125,7 +124,9 @@ export function EdHero({ release: inicial }: { release: Release | null }) {
       </div>
 
       <div className="ed-blob" aria-hidden="true">
-        <Estrelas />
+        <p>
+          {t("Sem pen-drive, sem BIOS,")} <em>{t("sem complicações.")}</em>
+        </p>
       </div>
       <div className="ed-mini" aria-hidden="true">Vinovim Windows Format</div>
 
