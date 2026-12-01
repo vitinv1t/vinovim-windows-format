@@ -3,11 +3,12 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Vinovim Windows Format"
         Width="1180" Height="780" MinWidth="960" MinHeight="640"
-        WindowState="Maximized" WindowStartupLocation="CenterScreen"
+        WindowStyle="None" ResizeMode="NoResize" WindowState="Maximized" WindowStartupLocation="CenterScreen"
+        Icon="pack://application:,,,/Assets/vinovim.ico"
         FontFamily="{StaticResource Fonte}" FontSize="14"
         Background="{StaticResource Fundo}" Foreground="{StaticResource Texto}"
         TextOptions.TextFormattingMode="Display"
-        SourceInitialized="Window_SourceInitialized" Loaded="Window_Loaded" Closing="Window_Closing">
+        SourceInitialized="Window_SourceInitialized" Loaded="Window_Loaded" Closing="Window_Closing" PreviewKeyDown="Window_PreviewKeyDown">
 
   <Window.Resources>
     <Style x:Key="Titulo" TargetType="TextBlock">
@@ -142,7 +143,38 @@
     </DataTemplate>
   </Window.Resources>
 
-  <DockPanel>
+  <DockPanel x:Name="Raiz">
+    <!-- Barra superior -->
+    <Border DockPanel.Dock="Top" Height="44" Background="{StaticResource Fundo}" BorderBrush="{StaticResource Linha}" BorderThickness="0,0,0,1">
+      <DockPanel Margin="14,0,8,0">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button x:Name="BtnDefinicoes" Style="{StaticResource BotaoBarra}" Width="Auto" Padding="12,0" ToolTip="Definições" Click="BtnDefinicoes_Click">
+            <StackPanel Orientation="Horizontal">
+              <Path Style="{StaticResource Icone}" Data="{StaticResource IcSliders}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="15" Height="15" Margin="0,0,8,0"/>
+              <TextBlock Text="Definições" FontSize="12.5" FontWeight="SemiBold" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Border Width="1" Height="18" Background="{StaticResource Linha}" Margin="6,0"/>
+          <Button Style="{StaticResource BotaoBarra}" ToolTip="Minimizar" Click="BtnMinimizar_Click">
+            <Path Style="{StaticResource Icone}" Data="{StaticResource IcMin}" Width="14" Height="14" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+          </Button>
+          <Button x:Name="BtnEcra" Style="{StaticResource BotaoBarra}" ToolTip="Ecrã inteiro (F11)" Click="BtnEcra_Click">
+            <Path x:Name="IcEcra" Style="{StaticResource Icone}" Data="{StaticResource IcExitFull}" Width="14" Height="14" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+          </Button>
+          <Button Style="{StaticResource BotaoBarra}" ToolTip="Fechar" Click="BtnFecharTopo_Click">
+            <Button.Tag><SolidColorBrush Color="#E11D48"/></Button.Tag>
+            <Path Style="{StaticResource Icone}" Data="{StaticResource IcX}" Width="14" Height="14" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+          </Button>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Background="Transparent" MouseLeftButtonDown="BarraTopo_MouseDown">
+          <Border Width="22" Height="22" CornerRadius="6" Background="{StaticResource Destaque}">
+            <Path Data="M19 27 H38 L48 51 L58 27 H77 L56 73 H40 Z" Fill="White" Stretch="Uniform" Width="11" Height="11"/>
+          </Border>
+          <TextBlock Text="Vinovim Windows Format" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextoFraco}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
     <!-- Barra lateral -->
     <Border DockPanel.Dock="Left" Width="272" Background="{StaticResource Superficie}" BorderBrush="{StaticResource Linha}" BorderThickness="0,0,1,0">
       <DockPanel Margin="24,30,24,22">
@@ -176,7 +208,7 @@
     </Border>
 
     <!-- Navegação -->
-    <Border DockPanel.Dock="Bottom" Background="{StaticResource Fundo}" BorderBrush="{StaticResource Linha}" BorderThickness="0,1,0,0" Padding="40,16">
+    <Border x:Name="BarraNavegacao" DockPanel.Dock="Bottom" Background="{StaticResource Fundo}" BorderBrush="{StaticResource Linha}" BorderThickness="0,1,0,0" Padding="40,16">
       <DockPanel>
         <Button x:Name="BtnSair" Content="Sair" DockPanel.Dock="Left" Click="BtnSair_Click"/>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
@@ -186,7 +218,14 @@
       </DockPanel>
     </Border>
 
+    <Grid>
     <ScrollViewer x:Name="Rolagem" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <ScrollViewer.Background>
+          <RadialGradientBrush Center="0.5,0" GradientOrigin="0.5,0" RadiusX="0.75" RadiusY="0.55">
+            <GradientStop Color="#220078D4" Offset="0"/>
+            <GradientStop Color="#000078D4" Offset="1"/>
+          </RadialGradientBrush>
+      </ScrollViewer.Background>
       <Grid Margin="56,48,56,40" MaxWidth="880" HorizontalAlignment="Center">
 
         <!-- 1. DIAGNÓSTICO -->
@@ -460,5 +499,149 @@
 
       </Grid>
     </ScrollViewer>
+
+    <ScrollViewer x:Name="RolagemDefinicoes" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Background="{StaticResource Fundo}">
+      <Grid>
+        <Grid.Background>
+          <RadialGradientBrush Center="0.5,0" GradientOrigin="0.5,0" RadiusX="0.75" RadiusY="0.55">
+            <GradientStop Color="#220078D4" Offset="0"/>
+            <GradientStop Color="#000078D4" Offset="1"/>
+          </RadialGradientBrush>
+        </Grid.Background>
+        <StackPanel Margin="56,36,56,48" MaxWidth="880" HorizontalAlignment="Stretch">
+          <Button Content="Voltar à app" Style="{StaticResource Ligacao}" Foreground="{StaticResource DestaqueTexto}" Height="32" Margin="0,0,0,18" Click="BtnDefinicoes_Click"/>
+          <TextBlock Style="{StaticResource Passo}" Text="DEFINIÇÕES"/>
+          <TextBlock Style="{StaticResource Titulo}" Text="A app, à sua maneira"/>
+          <TextBlock x:Name="TxtSobreSistema" Style="{StaticResource Paragrafo}" Text="As alterações guardam-se sozinhas."/>
+          <TextBlock Style="{StaticResource Rotulo}" Text="ECRÃ" Margin="0,22,0,10"/>
+          <Border Style="{StaticResource Painel}" Padding="26,2">
+            <StackPanel>
+              <Grid Margin="0,16">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                  <TextBlock Text="Ecrã inteiro" FontWeight="SemiBold" FontSize="14"/>
+                  <TextBlock Text="Cobre a barra de tarefas, como num browser. Prima F11 para alternar a qualquer momento." Foreground="{StaticResource TextoMudo}" FontSize="12.5" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><CheckBox x:Name="ChkEcraInteiro" Style="{StaticResource Interruptor}" Click="Definicao_Mudou"/></StackPanel>
+              </Grid>
+              <Border Height="1" Background="{StaticResource Linha}"/>
+              <Grid Margin="0,16">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                  <TextBlock Text="Tamanho da interface" FontWeight="SemiBold" FontSize="14"/>
+                  <TextBlock Text="Aumente se o texto lhe parecer pequeno num ecrã grande." Foreground="{StaticResource TextoMudo}" FontSize="12.5" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><ComboBox x:Name="CmbEscala" Width="190" SelectionChanged="CmbEscala_SelectionChanged">
+                    <ComboBoxItem Content="Pequeno (90%)" Tag="0.9"/>
+                    <ComboBoxItem Content="Normal (100%)" Tag="1.0"/>
+                    <ComboBoxItem Content="Grande (115%)" Tag="1.15"/>
+                    <ComboBoxItem Content="Muito grande (130%)" Tag="1.3"/>
+                  </ComboBox></StackPanel>
+              </Grid>
+            </StackPanel>
+          </Border>
+          <TextBlock Style="{StaticResource Rotulo}" Text="AUTOMÁTICO" Margin="0,22,0,10"/>
+          <Border Style="{StaticResource Painel}" Padding="26,2">
+            <StackPanel>
+              <Grid Margin="0,16">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                  <TextBlock Text="Procurar atualizações ao abrir" FontWeight="SemiBold" FontSize="14"/>
+                  <TextBlock Text="Avisa na barra lateral quando existir uma versão nova." Foreground="{StaticResource TextoMudo}" FontSize="12.5" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><CheckBox x:Name="ChkAtualizacoes" Style="{StaticResource Interruptor}" Click="Definicao_Mudou"/></StackPanel>
+              </Grid>
+              <Border Height="1" Background="{StaticResource Linha}"/>
+              <Grid Margin="0,16">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                  <TextBlock Text="Procurar ISOs do Windows neste PC" FontWeight="SemiBold" FontSize="14"/>
+                  <TextBlock Text="No passo da imagem, a app sugere uma ISO que já tenha descarregado." Foreground="{StaticResource TextoMudo}" FontSize="12.5" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><CheckBox x:Name="ChkProcurarIso" Style="{StaticResource Interruptor}" Click="Definicao_Mudou"/></StackPanel>
+              </Grid>
+            </StackPanel>
+          </Border>
+          <TextBlock Style="{StaticResource Rotulo}" Text="PASTAS E REGISTOS" Margin="0,22,0,10"/>
+          <Border Style="{StaticResource Painel}" Padding="26,2">
+            <StackPanel>
+              <Grid Margin="0,16">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                  <TextBlock Text="Pasta das ISOs descarregadas" FontWeight="SemiBold" FontSize="14"/>
+                  <TextBlock x:Name="TxtPastaIsos" Text="" Foreground="{StaticResource TextoMudo}" FontSize="12.5" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><Button x:Name="BtnPastaIsos" Margin="8,0,0,0" Height="36" Click="BtnPastaIsos_Click"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icone}" Data="{StaticResource IcFolder}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="14" Height="14" Margin="0,0,8,0"/><TextBlock Text="Escolher…"/></StackPanel></Button><Button x:Name="BtnPastaIsosAbrir" Margin="8,0,0,0" Height="36" Click="BtnPastaIsosAbrir_Click"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icone}" Data="{StaticResource IcExterno}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="14" Height="14" Margin="0,0,8,0"/><TextBlock Text="Abrir"/></StackPanel></Button><Button x:Name="BtnPastaIsosLimpar" Content="Perguntar sempre" Margin="8,0,0,0" Height="36" Click="BtnPastaIsosLimpar_Click"/></StackPanel>
+              </Grid>
+              <Border Height="1" Background="{StaticResource Linha}"/>
+              <Grid Margin="0,16">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                  <TextBlock Text="Registos da app" FontWeight="SemiBold" FontSize="14"/>
+                  <TextBlock Text="Ficheiros de texto com tudo o que a app fez. Úteis se precisar de pedir ajuda." Foreground="{StaticResource TextoMudo}" FontSize="12.5" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><Button x:Name="BtnAbrirPastaLogs" Margin="8,0,0,0" Height="36" Click="BtnAbrirPastaLogs_Click"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icone}" Data="{StaticResource IcExterno}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="14" Height="14" Margin="0,0,8,0"/><TextBlock Text="Abrir pasta"/></StackPanel></Button></StackPanel>
+              </Grid>
+            </StackPanel>
+          </Border>
+          <TextBlock Style="{StaticResource Rotulo}" Text="VERSÃO E INSTALAÇÃO" Margin="0,22,0,10"/>
+          <Border Style="{StaticResource Painel}" Padding="26,2">
+            <StackPanel>
+              <Grid Margin="0,16">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                  <TextBlock Text="Procurar atualizações agora" FontWeight="SemiBold" FontSize="14"/>
+                  <TextBlock x:Name="TxtEstadoAtualizacaoDef" Text="" Foreground="{StaticResource TextoMudo}" FontSize="12.5" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><Button x:Name="BtnProcurarAtualizacoes" Margin="8,0,0,0" Height="36" Click="BtnProcurarAtualizacoes_Click"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icone}" Data="{StaticResource IcRefresh}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="14" Height="14" Margin="0,0,8,0"/><TextBlock Text="Procurar"/></StackPanel></Button></StackPanel>
+              </Grid>
+              <Border Height="1" Background="{StaticResource Linha}"/>
+              <Grid Margin="0,16">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                  <TextBlock Text="Desinstalar" FontWeight="SemiBold" FontSize="14"/>
+                  <TextBlock Text="Remove a app deste PC. Pode voltar a instalá-la quando quiser." Foreground="{StaticResource TextoMudo}" FontSize="12.5" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><Button x:Name="BtnDesinstalarDef" Style="{StaticResource Perigo}" Margin="8,0,0,0" Height="36" Click="BtnDesinstalar_Click"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icone}" Data="{StaticResource IcLixo}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="14" Height="14" Margin="0,0,8,0"/><TextBlock Text="Desinstalar"/></StackPanel></Button></StackPanel>
+              </Grid>
+            </StackPanel>
+          </Border>
+          <TextBlock Style="{StaticResource Rotulo}" Text="SOBRE" Margin="0,22,0,10"/>
+          <Border Style="{StaticResource Painel}" Padding="26,2">
+            <StackPanel>
+              <Grid Margin="0,16">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                  <TextBlock Text="Site oficial" FontWeight="SemiBold" FontSize="14"/>
+                  <TextBlock Text="vinovimwindows.vercel.app" Foreground="{StaticResource TextoMudo}" FontSize="12.5" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><Button x:Name="BtnSite" Margin="8,0,0,0" Height="36" Click="BtnSite_Click"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icone}" Data="{StaticResource IcExterno}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="14" Height="14" Margin="0,0,8,0"/><TextBlock Text="Abrir"/></StackPanel></Button></StackPanel>
+              </Grid>
+              <Border Height="1" Background="{StaticResource Linha}"/>
+              <Grid Margin="0,16">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                  <TextBlock Text="Código no GitHub" FontWeight="SemiBold" FontSize="14"/>
+                  <TextBlock Text="Aberto a todos, para ver o que a app faz." Foreground="{StaticResource TextoMudo}" FontSize="12.5" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><Button x:Name="BtnGithub" Margin="8,0,0,0" Height="36" Click="BtnGithub_Click"><StackPanel Orientation="Horizontal"><Path Style="{StaticResource Icone}" Data="{StaticResource IcExterno}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="14" Height="14" Margin="0,0,8,0"/><TextBlock Text="Abrir"/></StackPanel></Button></StackPanel>
+              </Grid>
+              <Border Height="1" Background="{StaticResource Linha}"/>
+              <Grid Margin="0,16">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                  <TextBlock Text="Repor definições" FontWeight="SemiBold" FontSize="14"/>
+                  <TextBlock Text="Volta às predefinições. Não apaga nada do seu PC." Foreground="{StaticResource TextoMudo}" FontSize="12.5" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><Button x:Name="BtnReporDef" Content="Repor" Margin="8,0,0,0" Height="36" Click="BtnReporDef_Click"/></StackPanel>
+              </Grid>
+            </StackPanel>
+          </Border>
+
+          <TextBlock x:Name="TxtVersaoDef" Foreground="{StaticResource TextoMudo}" FontSize="12" Margin="2,18,0,0"/>
+        </StackPanel>
+      </Grid>
+    </ScrollViewer>
+    </Grid>
   </DockPanel>
 </Window>

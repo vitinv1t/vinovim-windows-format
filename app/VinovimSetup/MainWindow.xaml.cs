@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using System.Runtime.InteropServices;
 using Microsoft.Win32;
 
 namespace VinovimSetup
@@ -211,6 +212,7 @@ namespace VinovimSetup
             CriarAtalho(removerLnk, Path.Combine(pasta, ExeRemocao), pasta, "/uninstall", NomeRemocao);
             if (ambiente) CriarAtalho(trabalho, destino, pasta); else ApagarSeExistir(trabalho);
 
+            AtualizarIcones();
             Progresso(95, "A registar no Windows…");
             using (var k = Registry.CurrentUser.CreateSubKey(ChaveRegisto))
             {
@@ -232,6 +234,24 @@ namespace VinovimSetup
         private static void ApagarSeExistir(string ficheiro)
         {
             try { if (File.Exists(ficheiro)) File.Delete(ficheiro); } catch { }
+        }
+
+        [DllImport("shell32.dll")]
+        private static extern void SHChangeNotify(int evento, uint flags, IntPtr a, IntPtr b);
+
+        // Faz o Windows esquecer ícones antigos (atalhos, barra de tarefas) da versão anterior.
+        private static void AtualizarIcones()
+        {
+            try { SHChangeNotify(0x08000000, 0, IntPtr.Zero, IntPtr.Zero); } catch { }
+            foreach (var arg in new[] { "-ClearIconCache", "-show" })
+            {
+                try
+                {
+                    var p = Process.Start(new ProcessStartInfo("ie4uinit.exe", arg) { CreateNoWindow = true, UseShellExecute = false });
+                    if (p != null) p.WaitForExit(4000);
+                }
+                catch { }
+            }
         }
 
         private static void FecharAppAberta()

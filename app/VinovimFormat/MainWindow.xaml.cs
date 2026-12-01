@@ -48,6 +48,8 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        AplicarEscala(_def.Escala);
+        AplicarEcra(_def.EcraInteiro);
         var versao = UpdateService.VersaoAtual;
         TxtVersao.Text = $"Versão {versao.Major}.{versao.Minor}.{Math.Max(0, versao.Build)}";
         BtnDesinstalar.Visibility = UpdateService.CaminhoDesinstalador() is null ? Visibility.Collapsed : Visibility.Visible;
@@ -91,7 +93,7 @@ public partial class MainWindow : Window
     {
         _log.Info($"Vinovim Windows Format {UpdateService.VersaoAtual} iniciado.");
         IrPara(0);
-        _ = VerificarAtualizacaoAsync();
+        if (_def.VerificarAtualizacoes) _ = VerificarAtualizacaoAsync();
         await DiagnosticarAsync();
     }
 
@@ -465,7 +467,7 @@ public partial class MainWindow : Window
             CmbVersao.SelectedIndex = _sistema is { IsWindows11: false } && !ArmPc ? 1 : 0;
         }
         if (_iso is not null && _sistema is not null) MostrarCompatibilidade();
-        if (_caminhoIso is null && !_procurouIso) _ = ProcurarIsoLocalAsync();
+        if (_caminhoIso is null && !_procurouIso && _def.ProcurarIsoAutomatica) _ = ProcurarIsoLocalAsync();
     }
 
     /// <summary>Procura ISOs do Windows já descarregadas (Transferências, Ambiente de trabalho, Documentos e discos extra).</summary>
@@ -559,11 +561,15 @@ public partial class MainWindow : Window
     {
         if (_download is not null) return;
 
-        var transferencias = IOPath.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
-        var dlg = new OpenFolderDialog { Title = "Onde guardar a ISO do Windows" };
-        if (Directory.Exists(transferencias)) dlg.InitialDirectory = transferencias;
-        if (dlg.ShowDialog(this) != true) return;
-        var pasta = dlg.FolderName;
+        var pasta = PastaIsosValida();
+        if (pasta is null)
+        {
+            var transferencias = IOPath.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
+            var dlg = new OpenFolderDialog { Title = "Onde guardar a ISO do Windows" };
+            if (Directory.Exists(transferencias)) dlg.InitialDirectory = transferencias;
+            if (dlg.ShowDialog(this) != true) return;
+            pasta = dlg.FolderName;
+        }
 
         long livre;
         try { livre = new DriveInfo(IOPath.GetPathRoot(pasta)!).AvailableFreeSpace; }

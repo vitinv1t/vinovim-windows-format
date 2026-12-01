@@ -55,25 +55,62 @@
         <Setter Property="SnapsToDevicePixels" Value="True"/>
       </Style>
 
-      <!-- Botões -->
+      <!-- Botões: vidro com brilho ao passar o rato e leve "afundar" ao clicar -->
+      <SolidColorBrush x:Key="VidroFundo" Color="#0FFFFFFF"/>
+      <SolidColorBrush x:Key="VidroBorda" Color="#1FFFFFFF"/>
+      <LinearGradientBrush x:Key="GradienteAzul" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#2B93E8" Offset="0"/>
+        <GradientStop Color="#0069C2" Offset="1"/>
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="BrilhoBotao" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#2EFFFFFF" Offset="0"/>
+        <GradientStop Color="#05FFFFFF" Offset="1"/>
+      </LinearGradientBrush>
+
+      <Geometry x:Key="IcSliders">M21 4h-7 M10 4H3 M21 12h-9 M8 12H3 M21 20h-5 M12 20H3 M14 2v4 M8 10v4 M16 18v4</Geometry>
+      <Geometry x:Key="IcMin">M5 12h14</Geometry>
+      <Geometry x:Key="IcFull">M8 3H5a2 2 0 0 0-2 2v3 M21 8V5a2 2 0 0 0-2-2h-3 M3 16v3a2 2 0 0 0 2 2h3 M16 21h3a2 2 0 0 0 2-2v-3</Geometry>
+      <Geometry x:Key="IcExitFull">M8 3v3a2 2 0 0 1-2 2H3 M21 8h-3a2 2 0 0 1-2-2V3 M3 16h3a2 2 0 0 1 2 2v3 M16 21v-3a2 2 0 0 1 2-2h3</Geometry>
+      <Geometry x:Key="IcFolder">M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z</Geometry>
+      <Geometry x:Key="IcBack">M19 12H5 M12 19l-7-7 7-7</Geometry>
+      <Geometry x:Key="IcExterno">M15 3h6v6 M10 14 21 3 M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6</Geometry>
+      <Geometry x:Key="IcLixo">M3 6h18 M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6 M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2</Geometry>
+
       <Style TargetType="Button">
         <Setter Property="Foreground" Value="{StaticResource Texto}"/>
-        <Setter Property="Background" Value="{StaticResource Superficie2}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource Linha}"/>
-        <Setter Property="Padding" Value="18,0"/>
-        <Setter Property="Height" Value="38"/>
+        <Setter Property="Background" Value="{StaticResource VidroFundo}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource VidroBorda}"/>
+        <Setter Property="Padding" Value="20,0"/>
+        <Setter Property="Height" Value="40"/>
         <Setter Property="FontSize" Value="13.5"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Template">
           <Setter.Value>
             <ControlTemplate TargetType="Button">
               <Border x:Name="B" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                      BorderThickness="1" CornerRadius="10" Padding="{TemplateBinding Padding}">
-                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                      BorderThickness="1" CornerRadius="12" RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
+                <Border.RenderTransform><ScaleTransform x:Name="Escala" ScaleX="1" ScaleY="1"/></Border.RenderTransform>
+                <Grid>
+                  <Border x:Name="Brilho" CornerRadius="11" Background="{StaticResource BrilhoBotao}" Opacity="0" IsHitTestVisible="False"/>
+                  <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                </Grid>
               </Border>
               <ControlTemplate.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
-                  <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource LinhaForte}"/>
+                  <Trigger.EnterActions>
+                    <BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Brilho" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15"/></Storyboard></BeginStoryboard>
+                  </Trigger.EnterActions>
+                  <Trigger.ExitActions>
+                    <BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Brilho" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2"/></Storyboard></BeginStoryboard>
+                  </Trigger.ExitActions>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="Escala" Property="ScaleX" Value="0.97"/>
+                  <Setter TargetName="Escala" Property="ScaleY" Value="0.97"/>
+                </Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                  <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource DestaqueTexto}"/>
                 </Trigger>
                 <Trigger Property="IsEnabled" Value="False">
                   <Setter TargetName="B" Property="Opacity" Value="0.4"/>
@@ -85,15 +122,88 @@
       </Style>
 
       <Style x:Key="Primario" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-        <Setter Property="Background" Value="{StaticResource Destaque}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource Destaque}"/>
+        <Setter Property="Background" Value="{StaticResource GradienteAzul}"/>
+        <Setter Property="BorderBrush" Value="#59FFFFFF"/>
         <Setter Property="Foreground" Value="{StaticResource SobreDestaque}"/>
         <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Effect">
+          <Setter.Value><DropShadowEffect Color="#0078D4" BlurRadius="22" ShadowDepth="0" Opacity="0.42"/></Setter.Value>
+        </Setter>
         <Style.Triggers>
           <Trigger Property="IsMouseOver" Value="True">
-            <Setter Property="Background" Value="{StaticResource DestaqueHover}"/>
+            <Setter Property="Effect">
+              <Setter.Value><DropShadowEffect Color="#2B8FE0" BlurRadius="30" ShadowDepth="0" Opacity="0.75"/></Setter.Value>
+            </Setter>
+          </Trigger>
+          <Trigger Property="IsEnabled" Value="False">
+            <Setter Property="Effect" Value="{x:Null}"/>
           </Trigger>
         </Style.Triggers>
+      </Style>
+
+      <Style x:Key="Perigo" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="#14F87171"/>
+        <Setter Property="BorderBrush" Value="#40F87171"/>
+        <Setter Property="Foreground" Value="{StaticResource Erro}"/>
+      </Style>
+
+      <!-- Botões de ícone da barra superior -->
+      <Style x:Key="BotaoBarra" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource TextoFraco}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Width" Value="44"/>
+        <Setter Property="Height" Value="32"/>
+        <Setter Property="Tag">
+          <Setter.Value><SolidColorBrush Color="#1FFFFFFF"/></Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="B" Background="Transparent" CornerRadius="8" Margin="2">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="B" Property="Background" Value="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"/>
+                  <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="B" Property="Opacity" Value="0.75"/>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <!-- Interruptor (liga/desliga) -->
+      <Style x:Key="Interruptor" TargetType="CheckBox">
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="CheckBox">
+              <Border x:Name="Pista" Width="46" Height="26" CornerRadius="13" Background="#2EFFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1">
+                <Ellipse x:Name="Bola" Width="18" Height="18" Fill="White" HorizontalAlignment="Left" Margin="3,0,0,0"/>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                  <Setter TargetName="Pista" Property="Background" Value="{StaticResource Destaque}"/>
+                  <Setter TargetName="Pista" Property="BorderBrush" Value="{StaticResource Destaque}"/>
+                  <Trigger.EnterActions>
+                    <BeginStoryboard><Storyboard><ThicknessAnimation Storyboard.TargetName="Bola" Storyboard.TargetProperty="Margin" To="23,0,0,0" Duration="0:0:0.15"/></Storyboard></BeginStoryboard>
+                  </Trigger.EnterActions>
+                  <Trigger.ExitActions>
+                    <BeginStoryboard><Storyboard><ThicknessAnimation Storyboard.TargetName="Bola" Storyboard.TargetProperty="Margin" To="3,0,0,0" Duration="0:0:0.15"/></Storyboard></BeginStoryboard>
+                  </Trigger.ExitActions>
+                </Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                  <Setter TargetName="Pista" Property="BorderBrush" Value="{StaticResource DestaqueTexto}"/>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
       </Style>
 
       <!-- Texto -->
