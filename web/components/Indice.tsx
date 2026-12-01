@@ -11,7 +11,7 @@ export const SECCOES = [
   { id: "seguranca", nome: "Segurança", n: "IV" },
   { id: "aplicacao", nome: "A aplicação", n: "V" },
   { id: "ajuda", nome: "Ajuda", n: "VI" },
-  { id: "download", nome: "Descarregar", n: "VII" },
+  { id: "download", nome: "Em breve", n: "VII" },
   { id: "perguntas", nome: "Perguntas", n: "VIII" },
 ] as const;
 

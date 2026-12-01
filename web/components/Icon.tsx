@@ -77,8 +77,36 @@ export function Icon({ nome, tamanho = 18, className }: { nome: NomeIcone; taman
 export function Logo({ tamanho = 26 }: { tamanho?: number }) {
   return (
     <svg width={tamanho} height={tamanho} viewBox="0 0 96 96" aria-hidden="true">
-      <rect width="96" height="96" rx="26" fill="#0078D4" />
-      <path d="M19 27 H38 L48 51 L58 27 H77 L56 73 H40 Z" fill="#fff" stroke="#fff" strokeWidth="5" strokeLinejoin="round" />
+      <defs>
+        <linearGradient id="vv-lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#3f9bff" />
+          <stop offset="1" stopColor="#0a3fc8" />
+        </linearGradient>
+      </defs>
+      <rect width="96" height="96" rx="26" fill="url(#vv-lg)" />
+      <g fill="#fff"><circle cx="22" cy="24" r="6"/><circle cx="32" cy="40" r="5.5"/><circle cx="42" cy="56" r="5"/><circle cx="74" cy="24" r="6"/><circle cx="64" cy="40" r="5.5"/><circle cx="54" cy="56" r="5"/><path d="M48 60Q48 74 62 74Q48 74 48 88Q48 74 34 74Q48 74 48 60Z"/><path d="M48 16Q48 22 54 22Q48 22 48 28Q48 22 42 22Q48 22 48 16Z"/></g>
     </svg>
+  );
+}
+
+/** Só a marca: um V feito de pontos de luz com uma estrela na ponta (sem fundo). */
+export function Marca({ tamanho = 40 }: { tamanho?: number }) {
+  return (
+    <svg width={tamanho} height={tamanho} viewBox="0 0 96 96" aria-hidden="true" fill="#fff">
+      <circle cx="22" cy="24" r="6"/><circle cx="32" cy="40" r="5.5"/><circle cx="42" cy="56" r="5"/><circle cx="74" cy="24" r="6"/><circle cx="64" cy="40" r="5.5"/><circle cx="54" cy="56" r="5"/><path d="M48 60Q48 74 62 74Q48 74 48 88Q48 74 34 74Q48 74 48 60Z"/><path d="M48 16Q48 22 54 22Q48 22 48 28Q48 22 42 22Q48 22 48 16Z"/>
+    </svg>
+  );
+}
+
+/** Logótipo em pílula de vidro fosco: marca à esquerda, nome largo e "Windows" pequeno, como na referência AI AURA. */
+export function LogoPilula({ className = "" }: { className?: string }) {
+  return (
+    <span className={`vv-pilula ${className}`}>
+      <Marca tamanho={46} />
+      <span className="vv-nome">
+        <small>Windows</small>
+        <b>VINOVIM</b>
+      </span>
+    </span>
   );
 }

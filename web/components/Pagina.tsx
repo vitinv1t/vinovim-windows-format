@@ -1,7 +1,6 @@
 "use client";
 
 import { ComoFunciona } from "./ComoFunciona";
-import { DownloadPainel } from "./DownloadPainel";
 import { Footer } from "./Footer";
 import { EdHero } from "./EdHero";
 import { EdTopo } from "./EdTopo";
@@ -10,7 +9,7 @@ import { AppPreview } from "./AppPreview";
 import { AssistenteAjuda } from "./AssistenteAjuda";
 import { ITENS } from "@/lib/ajudaBase";
 import { rasgado } from "@/lib/rasgado";
-import { Icon, type NomeIcone } from "./Icon";
+import { Icon, LogoPilula, type NomeIcone } from "./Icon";
 import { Reveal } from "./Reveal";
 import { Intro } from "./Intro";
 import { Gigante } from "./Gigante";
@@ -22,7 +21,6 @@ import { Ondas } from "./Ondas";
 import { Linha } from "./Linha";
 import { Telas } from "./Telas";
 import { useIdioma, useT } from "./Idioma";
-import { GITHUB_URL } from "@/lib/config";
 import type { Release } from "@/lib/release";
 
 const MODOS = [
@@ -285,16 +283,11 @@ export function Pagina({ release }: { release: Release | null }) {
               <span className="ed-n">VII</span>
             </Reveal>
             <Linha />
-            <Reveal className="dl">
-              <DownloadPainel release={release} />
+            <Reveal className="ed-embreve">
+              <LogoPilula />
+              <h3>{t("Em breve.")}</h3>
+              <p>{t("Estamos a acabar os últimos detalhes. A primeira versão pública chega muito em breve.")}</p>
             </Reveal>
-            <div className="nota">
-              <Icon nome="alert" tamanho={18} />
-              <p>
-                <b>{t("Ainda sem assinatura digital.")}</b>{" "}
-                {t("O Windows pode mostrar o aviso do SmartScreen. Escolha \"Mais informações\" e \"Executar mesmo assim\", ou confirme o ficheiro com o SHA256SUMS.txt.")}
-              </p>
-            </div>
           </div>
         </section>
 
@@ -305,7 +298,7 @@ export function Pagina({ release }: { release: Release | null }) {
               <span className="ed-n">VIII</span>
               <Titulo className="ed-h" texto={t("Antes de")} em={t("formatar.")} />
               <p className="ed-sub">
-                {t("Não encontrou a resposta? Abra uma questão no")} <a href={`${GITHUB_URL}/issues`}>GitHub</a>.
+                {t("Não encontrou a resposta? Pergunte ao assistente, em Ajuda.")}
               </p>
             </Reveal>
             <div className="ed-faq">

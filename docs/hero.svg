@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720">
+<defs>
+<radialGradient id="bg" cx="0.62" cy="0.5" r="0.8"><stop offset="0" stop-color="#1c6cf0"/><stop offset="0.4" stop-color="#0b3bb8"/><stop offset="0.75" stop-color="#061a63"/><stop offset="1" stop-color="#030a2e"/></radialGradient>
+<linearGradient id="p1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="0.45" stop-color="#2f8cff"/><stop offset="1" stop-color="#0a2a9c"/></linearGradient>
+<linearGradient id="p2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0ff"/><stop offset="0.5" stop-color="#1456d8"/><stop offset="1" stop-color="#06125f"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset="0.4" stop-color="#9fdcff" stop-opacity="0.5"/><stop offset="1" stop-color="#1e6fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f9bff"/><stop offset="1" stop-color="#0a3fc8"/></linearGradient>
+</defs>
+<rect width="1600" height="720" fill="url(#bg)"/>
+<g transform="translate(1060 360) scale(0.62)">
+<path transform="rotate(0)" d="M0 0C95 -40 250 -150 240 -330C232 -440 120 -470 0 -380C-120 -470 -232 -440 -240 -330C-250 -150 -95 -40 0 0Z" fill="url(#p1)" opacity="0.92"/><path transform="rotate(67)" d="M0 0C95 -40 250 -150 240 -330C232 -440 120 -470 0 -380C-120 -470 -232 -440 -240 -330C-250 -150 -95 -40 0 0Z" fill="url(#p2)" opacity="0.8"/><path transform="rotate(90)" d="M0 0C95 -40 250 -150 240 -330C232 -440 120 -470 0 -380C-120 -470 -232 -440 -240 -330C-250 -150 -95 -40 0 0Z" fill="url(#p1)" opacity="0.92"/><path transform="rotate(157)" d="M0 0C95 -40 250 -150 240 -330C232 -440 120 -470 0 -380C-120 -470 -232 -440 -240 -330C-250 -150 -95 -40 0 0Z" fill="url(#p2)" opacity="0.8"/><path transform="rotate(180)" d="M0 0C95 -40 250 -150 240 -330C232 -440 120 -470 0 -380C-120 -470 -232 -440 -240 -330C-250 -150 -95 -40 0 0Z" fill="url(#p1)" opacity="0.92"/><path transform="rotate(247)" d="M0 0C95 -40 250 -150 240 -330C232 -440 120 -470 0 -380C-120 -470 -232 -440 -240 -330C-250 -150 -95 -40 0 0Z" fill="url(#p2)" opacity="0.8"/><path transform="rotate(270)" d="M0 0C95 -40 250 -150 240 -330C232 -440 120 -470 0 -380C-120 -470 -232 -440 -240 -330C-250 -150 -95 -40 0 0Z" fill="url(#p1)" opacity="0.92"/><path transform="rotate(337)" d="M0 0C95 -40 250 -150 240 -330C232 -440 120 -470 0 -380C-120 -470 -232 -440 -240 -330C-250 -150 -95 -40 0 0Z" fill="url(#p2)" opacity="0.8"/>
+<circle r="260" fill="url(#c)"/>
+</g>
+<rect x="110" y="230" width="640" height="150" rx="75" fill="#fff" fill-opacity="0.14" stroke="#fff" stroke-opacity="0.45"/>
+<g transform="translate(150 255) scale(1.0)" fill="#fff"><circle cx="22" cy="24" r="6"/><circle cx="32" cy="40" r="5.5"/><circle cx="42" cy="56" r="5"/><circle cx="74" cy="24" r="6"/><circle cx="64" cy="40" r="5.5"/><circle cx="54" cy="56" r="5"/><path d="M48 60Q48 74 62 74Q48 74 48 88Q48 74 34 74Q48 74 48 60Z"/><path d="M48 16Q48 22 54 22Q48 22 48 28Q48 22 42 22Q48 22 48 16Z"/></g>
+<text x="270" y="290" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="4" fill="#fff" fill-opacity="0.85">WINDOWS</text>
+<text x="268" y="345" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="60" letter-spacing="1" fill="#fff">VINOVIM</text>
+<text x="110" y="500" font-family="Georgia, 'Times New Roman', serif" font-size="92" fill="#fff" fill-opacity="0.96">Em breve.</text>
+<text x="112" y="560" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#fff" fill-opacity="0.75">Formatar o Windows, sem pen-drive.</text>
+</svg>

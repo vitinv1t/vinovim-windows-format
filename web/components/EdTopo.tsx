@@ -1,11 +1,9 @@
 "use client";
 
-import Ancora from "./Ancora";
 import { SeletorIdioma, useT } from "./Idioma";
 import { Logo } from "./Icon";
-import { GITHUB_URL } from "@/lib/config";
 
-/** Barra do topo: marca e edição à esquerda; idioma, ajuda, GitHub e o botão de descarregar à direita. */
+/** Barra do topo: marca e edição à esquerda; idioma, ajuda, e o aviso de lançamento à direita. */
 export function EdTopo() {
   const t = useT();
   return (
@@ -20,12 +18,7 @@ export function EdTopo() {
       <a className="ed-lig" href="/ajuda">
         {t("Ajuda")}
       </a>
-      <a className="ed-lig" href={GITHUB_URL}>
-        GitHub
-      </a>
-      <Ancora className="ed-pilula" alvo="download">
-        {t("Descarregar")}
-      </Ancora>
+      <span className="ed-pilula embreve">{t("Em breve")}</span>
     </header>
   );
 }
