@@ -331,19 +331,19 @@ footer .peq { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 8px; }
 .janela .toast small { color: var(--fraco); font-size: 11px; line-height: 1.4; display: block; }
 
 /* Página de ajuda */
-.ajuda { max-width: 760px; margin: 0 auto; padding: 140px 24px 80px; }
-.ajuda h1 { font-size: clamp(36px, 6vw, 56px); margin-bottom: 14px; }
-.ajuda .intro { color: var(--fraco); margin-bottom: 36px; }
-.ajuda .lista { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
+.ajuda { max-width: 760px; margin: 0 auto; padding: 116px 24px 64px; }
+.ajuda h1 { font-size: clamp(34px, 5vw, 46px); margin-bottom: 10px; }
+.ajuda .intro { color: var(--fraco); font-size: 15px; line-height: 1.55; max-width: 56ch; margin-bottom: 24px; }
+.ajuda .lista { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
 .ajuda details { border: 1px solid var(--linha); border-radius: 18px; background: var(--bg); padding: 4px 20px; }
-.ajuda summary { cursor: pointer; padding: 16px 0; font-weight: 600; list-style: none; }
+.ajuda summary { cursor: pointer; padding: 14px 0; font-size: 14.5px; font-weight: 600; list-style: none; }
 .ajuda summary::-webkit-details-marker { display: none; }
 .ajuda details[open] summary { color: #4ca3eb; }
-.ajuda ol { margin: 0 0 16px; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; color: var(--fraco); line-height: 1.6; }
+.ajuda ol { margin: 0 0 14px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: var(--fraco); font-size: 14px; line-height: 1.55; }
 
 /* Assistente de ajuda */
-.assist { position: relative; margin-bottom: 48px; }
-.assist-card { display: flex; flex-direction: column; height: 560px; border-radius: 30px; background: linear-gradient(180deg, #131316 0%, #0e0e11 100%); border: 1px solid var(--linha); overflow: hidden; }
+.assist { position: relative; padding: 0; margin-bottom: 32px; }
+.assist-card { display: flex; flex-direction: column; height: min(500px, 72vh); min-height: 420px; border-radius: 30px; background: linear-gradient(180deg, #131316 0%, #0e0e11 100%); border: 1px solid var(--linha); overflow: hidden; }
 .assist-topo { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--linha); flex: none; }
 .assist-av { width: 36px; height: 36px; border-radius: 12px; background: rgba(0, 120, 212, 0.14); display: grid; place-items: center; flex: none; }
 .assist-tit { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
@@ -354,10 +354,10 @@ footer .peq { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 8px; }
 .assist-nova:hover { background: rgba(255, 255, 255, 0.11); color: var(--texto); }
 .assist-msgs { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 22px; padding: 20px 18px 8px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.15) transparent; }
 .assist-vazio { margin: auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; max-width: 560px; }
-.assist-vazio h2 { font-size: 26px; letter-spacing: -0.035em; }
-.assist-vazio p { color: var(--fraco); font-size: 14px; margin-bottom: 14px; max-width: 42ch; line-height: 1.5; }
+.assist-vazio h2 { font-size: 22px; letter-spacing: -0.035em; }
+.assist-vazio p { color: var(--fraco); font-size: 13.5px; margin-bottom: 10px; max-width: 42ch; line-height: 1.5; }
 .assist-grelha { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
-.assist-grelha button { border: 1px solid var(--linha); border-radius: 16px; padding: 13px 15px; background: rgba(255, 255, 255, 0.03); color: var(--texto); font: inherit; font-size: 13.5px; line-height: 1.35; text-align: left; cursor: pointer; transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+.assist-grelha button { border: 1px solid var(--linha); border-radius: 16px; padding: 11px 14px; background: rgba(255, 255, 255, 0.03); color: var(--texto); font: inherit; font-size: 13px; line-height: 1.35; text-align: left; cursor: pointer; transition: background 0.2s, border-color 0.2s, transform 0.2s; }
 .assist-grelha button:hover { background: rgba(0, 120, 212, 0.1); border-color: rgba(0, 120, 212, 0.4); transform: translateY(-1px); }
 .assist-par { display: flex; flex-direction: column; gap: 12px; }
 .assist .eu { align-self: flex-end; max-width: 82%; padding: 10px 15px; border-radius: 20px 20px 6px 20px; background: #0078d4; color: #fff; font-weight: 500; font-size: 14.5px; line-height: 22px; }
@@ -428,7 +428,7 @@ footer .peq { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 8px; }
 .assist .vcancel:hover { color: var(--texto); background: rgba(255, 255, 255, 0.07); }
 .assist .vsend { background: #fff; color: #000; font-weight: 500; }
 .assist .vsend:disabled { opacity: 0.35; cursor: default; }
-.assist-nota { font-size: 12px; color: var(--mudo); margin-top: 14px; line-height: 1.5; padding-bottom: 26px; }
+.assist-nota { font-size: 11.5px; color: var(--mudo); margin-top: 12px; line-height: 1.5; padding-bottom: 26px; max-width: 70ch; }
 .assist-pilha { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
 .assist-pilha span { position: absolute; left: 0; top: 0; width: 20px; height: 24px; margin: -12px 0 0 -10px; text-align: center; font: 500 16px/24px inherit; font-family: inherit; color: #ff5a5f; will-change: transform, opacity; transition: color 0.5s; }
 .assist-pilha span.deitada { color: var(--mudo); }
