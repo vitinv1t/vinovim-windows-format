@@ -476,7 +476,7 @@
 
             <StackPanel x:Name="PainelPalavra">
               <TextBlock x:Name="TxtInstrucaoPalavra" Text="Para confirmar, escreva FORMATAR:" Margin="0,0,0,10"/>
-              <TextBox x:Name="TxtConfirmacao" Width="260" Height="44" HorizontalAlignment="Left" FontSize="16" CharacterCasing="Upper" TextChanged="TxtConfirmacao_TextChanged"/>
+              <TextBox x:Name="TxtConfirmacao" Width="260" MinHeight="46" Padding="12,8" HorizontalAlignment="Left" VerticalContentAlignment="Center" FontSize="16" CharacterCasing="Upper" TextChanged="TxtConfirmacao_TextChanged"/>
             </StackPanel>
           </StackPanel>
 
