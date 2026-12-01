@@ -444,7 +444,7 @@
           <StackPanel x:Name="VistaConfirmar">
             <TextBlock Style="{StaticResource Passo}" Text="PASSO 4 DE 4"/>
             <TextBlock Style="{StaticResource Titulo}" Text="Última verificação"/>
-            <TextBlock Style="{StaticResource Paragrafo}" Text="Confirme o resumo. Só depois de escrever FORMATAR é que a app altera alguma coisa."/>
+            <TextBlock Style="{StaticResource Paragrafo}" Text="Confirme o resumo. Só depois de confirmar é que a app altera alguma coisa."/>
             <Border x:Name="AvisoApagar" Background="#14F87171" BorderBrush="#40F87171" BorderThickness="1" CornerRadius="14" Padding="20,16" Margin="0,0,0,16">
               <TextBlock x:Name="TxtAviso" TextWrapping="Wrap" LineHeight="22"/>
             </Border>
@@ -479,8 +479,11 @@
             </StackPanel>
 
             <StackPanel x:Name="PainelPalavra">
-              <TextBlock x:Name="TxtInstrucaoPalavra" Text="Para confirmar, escreva FORMATAR:" Margin="0,0,0,10"/>
-              <TextBox x:Name="TxtConfirmacao" Width="260" MinHeight="46" Padding="12,8" HorizontalAlignment="Left" VerticalContentAlignment="Center" FontSize="16" CharacterCasing="Upper" TextChanged="TxtConfirmacao_TextChanged"/>
+              <TextBlock x:Name="TxtInstrucaoPalavra" Text="Quando estiver pronto, confirme:" Margin="0,0,0,12"/>
+              <StackPanel Orientation="Horizontal">
+                <c:BotaoConfirmar x:Name="BtnConfFormatar" Pergunta="Deseja formatar?" Acao="Formatar" Margin="0,0,14,0"/>
+                <c:BotaoConfirmar x:Name="BtnConfCancelar" Pergunta="Deseja cancelar?" Acao="Cancelar" Perigo="True"/>
+              </StackPanel>
             </StackPanel>
           </StackPanel>
 
