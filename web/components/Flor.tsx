@@ -22,16 +22,23 @@ export function Flor() {
       </defs>
       <g className="ed-petalas">
         {petalas.map((r, i) => (
-          <path
-            key={r}
-            transform={`rotate(${r + (i % 2 ? 22 : 0)})`}
-            d="M0 0C95 -40 250 -150 240 -330C232 -440 120 -470 0 -380C-120 -470 -232 -440 -240 -330C-250 -150 -95 -40 0 0Z"
-            fill={i % 2 ? "url(#ed-p2)" : "url(#ed-p1)"}
-            opacity={i % 2 ? 0.8 : 0.92}
-          />
+          <g key={r} transform={`rotate(${r + (i % 2 ? 22 : 0)})`}>
+            <path
+              className="ed-petala"
+              style={{ animationDelay: `${-i * 1.1}s` }}
+              d="M0 0C95 -40 250 -150 240 -330C232 -440 120 -470 0 -380C-120 -470 -232 -440 -240 -330C-250 -150 -95 -40 0 0Z"
+              fill={i % 2 ? "url(#ed-p2)" : "url(#ed-p1)"}
+              opacity={i % 2 ? 0.8 : 0.92}
+            />
+          </g>
         ))}
       </g>
       <circle r="260" fill="url(#ed-c)" className="ed-brilho" />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <g key={i} className="ed-spin" style={{ animationDelay: `${-i * 0.16}s` }}>
+          <circle cx="0" cy="-130" r={13 - i * 1.4} fill="#fff" opacity={1 - i * 0.12} />
+        </g>
+      ))}
     </svg>
   );
 }
