@@ -36,7 +36,7 @@ public partial class ZonaIso : UserControl
         MouseLeave += (_, _) => Pintar();
         IsVisibleChanged += (_, _) => IniciarPasta();
         Loaded += (_, _) => IniciarPasta();
-        Definir(EstadoZona.Vazio, "Largue aqui a ISO do Windows", "ou clique para escolher o ficheiro .iso");
+        Definir(EstadoZona.Vazio, "Largue aqui a ISO do Windows", "clique para escolher o ficheiro .iso ou copie-o no Explorador e carregue em Ctrl+V");
     }
 
     // animação da pasta (estado vazio): o ficheiro paira, cai dentro e a pasta abre-se com um clarão

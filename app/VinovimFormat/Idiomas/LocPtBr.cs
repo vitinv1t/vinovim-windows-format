@@ -211,7 +211,7 @@ internal static class LocPtBr
         ["Segurar para apagar"] = "Segurar para apagar",
         ["Continuar a segurar…"] = "Continue segurando…",
         ["Apagado"] = "Apagado",
-        ["ou clique para escolher o ficheiro .iso"] = "ou clique para escolher o arquivo .iso",
+        ["clique para escolher o ficheiro .iso ou copie-o no Explorador e carregue em Ctrl+V"] = "clique para escolher o arquivo .iso, ou copie-o no Explorador e aperte Ctrl+V",
         ["Sair do ecrã inteiro (F11)"] = "Sair da tela cheia (F11)",
         ["{0} · veja os avisos abaixo ou escolha outra ISO."] = "{0} · veja os avisos abaixo ou escolha outra ISO.",
         ["A analisar o PC"] = "Analisando o PC",

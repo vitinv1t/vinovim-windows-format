@@ -65,8 +65,30 @@ public partial class MainWindow
         if (e.Key == Key.F11) { AlternarEcra(); e.Handled = true; }
         else if (e.Key == Key.Escape && _centroAberto) { MostrarCentro(false); e.Handled = true; }
         else if (e.Key == Key.Escape && RolagemDefinicoes.Visibility == Visibility.Visible) { MostrarDefinicoes(false); e.Handled = true; }
+        else if (e.Key == Key.V && Keyboard.Modifiers == ModifierKeys.Control && ColarIso()) e.Handled = true;
         else if (TratarAtalhos(e)) e.Handled = true;
     }
+
+    /// <summary>
+    /// Ctrl+V no passo da ISO: usa uma ISO copiada no Explorador. O Windows não deixa arrastar ficheiros de um
+    /// Explorador normal para uma app de administrador, mas a área de transferência funciona sempre.
+    /// </summary>
+    private bool ColarIso()
+    {
+        if (_passo != 2 || _ocupado || _execucaoIniciada || Zona.Estado == EstadoZona.Processando) return false;
+        if (e_TextoFocado()) return false;
+        try
+        {
+            if (!Clipboard.ContainsFileDropList()) return false;
+            var iso = Clipboard.GetFileDropList().Cast<string>().FirstOrDefault(f => f.EndsWith(".iso", StringComparison.OrdinalIgnoreCase));
+            if (iso is null) return false;
+            _ = CarregarIsoAsync(iso);
+            return true;
+        }
+        catch { return false; }
+    }
+
+    private static bool e_TextoFocado() => Keyboard.FocusedElement is System.Windows.Controls.Primitives.TextBoxBase or TextBox;
 
     private void BarraTopo_MouseDown(object sender, MouseButtonEventArgs e)
     {
