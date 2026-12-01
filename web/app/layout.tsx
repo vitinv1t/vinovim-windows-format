@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { IdiomaProvider } from "@/components/Idioma";
 import { AdminBar } from "@/components/AdminBar";
 import "./globals.css";
 
@@ -26,11 +27,13 @@ export const viewport: Viewport = { themeColor: "#050506", colorScheme: "dark" }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt" className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang="pt-PT" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable}`}>
       <body>
-        <SmoothScroll />
-        {children}
-        <AdminBar />
+        <IdiomaProvider>
+          <SmoothScroll />
+          {children}
+          <AdminBar />
+        </IdiomaProvider>
         <Analytics />
       </body>
     </html>

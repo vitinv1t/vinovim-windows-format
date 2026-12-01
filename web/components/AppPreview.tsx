@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Icon, Logo, type NomeIcone } from "./Icon";
+import { useT } from "./Idioma";
 
 const PASSOS: { nome: string; icone: NomeIcone }[] = [
   { nome: "Diagnóstico", icone: "scan" },
@@ -34,6 +35,7 @@ const DURACAO = 4200;
 
 /** Réplica interativa da janela da app, com os 4 passos a correr sozinhos (clique para navegar). */
 export function AppPreview() {
+  const t = useT();
   const [passo, setPasso] = useState(0);
   const [pausado, setPausado] = useState(false);
   const [tick, setTick] = useState(0);
@@ -47,7 +49,7 @@ export function AppPreview() {
 
   useEffect(() => {
     setTick(0);
-    const id = setInterval(() => setTick((t) => t + 1), 380);
+    const id = setInterval(() => setTick((x) => x + 1), 380);
     return () => clearInterval(id);
   }, [passo]);
 
@@ -75,7 +77,7 @@ export function AppPreview() {
       </div>
 
       <div className="corpo">
-        <div className="lat" role="tablist" aria-label="Passos da aplicação">
+        <div className="lat" role="tablist" aria-label={t("Passos da aplicação")}>
           {PASSOS.map((p, i) => (
             <button
               key={p.nome}
@@ -85,7 +87,7 @@ export function AppPreview() {
               onClick={() => escolher(i)}
             >
               <Icon nome={i < passo ? "check" : p.icone} tamanho={16} />
-              {p.nome}
+              {t(p.nome)}
             </button>
           ))}
         </div>
@@ -101,21 +103,21 @@ export function AppPreview() {
             >
               {passo === 0 && (
                 <>
-                  <div className="p">PASSO 1 DE 4</div>
-                  <h4>Diagnóstico do sistema</h4>
-                  <p className="d">Windows 11 Pro 24H2 · x64 · UEFI · pt-PT</p>
+                  <div className="p">{t("PASSO 1 DE 4")}</div>
+                  <h4>{t("Diagnóstico do sistema")}</h4>
+                  <p className="d">Windows 11 Pro 24H2 · x64 · UEFI · {t("pt-PT")}</p>
                   <div className="lista">
-                    {DIAGNOSTICO.map(([t, v], i) => (
+                    {DIAGNOSTICO.map(([nome, v], i) => (
                       <motion.div
-                        key={t}
+                        key={nome}
                         className="item"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: tick > i ? 1 : 0.25 }}
                         transition={{ duration: 0.2 }}
                       >
                         <span className="ok">{tick > i ? <Icon nome="check" tamanho={15} /> : null}</span>
-                        <span>{t}</span>
-                        <span className="v">{v}</span>
+                        <span>{t(nome)}</span>
+                        <span className="v">{t(v)}</span>
                       </motion.div>
                     ))}
                   </div>
@@ -124,19 +126,19 @@ export function AppPreview() {
 
               {passo === 1 && (
                 <>
-                  <div className="p">PASSO 2 DE 4</div>
-                  <h4>Modo de formatação</h4>
-                  <p className="d">Nenhum dos modos precisa de pen-drive.</p>
+                  <div className="p">{t("PASSO 2 DE 4")}</div>
+                  <h4>{t("Modo de formatação")}</h4>
+                  <p className="d">{t("Nenhum dos modos precisa de pen-drive.")}</p>
                   {[
                     ["Modo 1 · Partição temporária", "Arranca diretamente no instalador oficial e instala do zero."],
                     ["Modo 2 · Reinstalação direta", "Corre o setup.exe a partir do próprio Windows."],
                     ["Modo 3 · Reparar o sistema", "DISM, SFC e reagentc. Não apaga nada."],
-                  ].map(([t, d], i) => (
-                    <div key={t} className={`opc ${i === 0 ? "on" : ""}`}>
+                  ].map(([nome, d], i) => (
+                    <div key={nome} className={`opc ${i === 0 ? "on" : ""}`}>
                       <span className="anel" />
                       <div>
-                        <b>{t}</b>
-                        <span>{d}</span>
+                        <b>{t(nome)}</b>
+                        <span>{t(d)}</span>
                       </div>
                     </div>
                   ))}
@@ -145,23 +147,23 @@ export function AppPreview() {
 
               {passo === 2 && (
                 <>
-                  <div className="p">PASSO 3 DE 4</div>
-                  <h4>Imagem oficial do Windows</h4>
-                  <p className="d">A ISO faz o papel do pen-drive.</p>
+                  <div className="p">{t("PASSO 3 DE 4")}</div>
+                  <h4>{t("Imagem oficial do Windows")}</h4>
+                  <p className="d">{t("A ISO faz o papel do pen-drive.")}</p>
                   <div className="campo">
                     <span>Win11_24H2_Portuguese_x64.iso</span>
                     <span>6,4 GB</span>
                   </div>
                   <div className="campo mono">
                     <span>SHA-256</span>
-                    <span>{tick > 6 ? "calculado" : "a calcular…"}</span>
+                    <span>{tick > 6 ? t("calculado") : t("a calcular…")}</span>
                   </div>
                   <div className="trilho">
                     <motion.div animate={{ width: `${Math.min(100, tick * 15)}%` }} transition={{ duration: 0.35 }} />
                   </div>
                   <div className="item" style={{ padding: "4px 0", border: 0 }}>
                     <span className="ok">{tick > 6 ? <Icon nome="check" tamanho={15} /> : null}</span>
-                    <span>{tick > 6 ? "Hash verificado · arquitetura e idioma compatíveis" : "A verificar a ISO…"}</span>
+                    <span>{tick > 6 ? t("Hash verificado · arquitetura e idioma compatíveis") : t("A verificar a ISO…")}</span>
                     <span />
                   </div>
                 </>
@@ -169,8 +171,8 @@ export function AppPreview() {
 
               {passo === 3 && (
                 <>
-                  <div className="p">EXECUÇÃO</div>
-                  <h4>{tick > 9 ? "Pronto para reiniciar" : "A preparar o arranque…"}</h4>
+                  <div className="p">{t("EXECUÇÃO")}</div>
+                  <h4>{tick > 9 ? t("Pronto para reiniciar") : t("A preparar o arranque…")}</h4>
                   <div className="trilho">
                     <motion.div animate={{ width: `${Math.min(100, tick * 11)}%` }} transition={{ duration: 0.35 }} />
                   </div>
@@ -178,7 +180,7 @@ export function AppPreview() {
                     {LOG.slice(0, Math.min(LOG.length, tick + 1)).map((l, i) => (
                       <div key={i}>
                         <span className="t">20:4{Math.min(9, i)}</span>
-                        {l}
+                        {t(l)}
                       </div>
                     ))}
                   </div>
@@ -190,8 +192,8 @@ export function AppPreview() {
       </div>
 
       <div className="rod" aria-hidden="true">
-        <span className="b">Voltar</span>
-        <span className="b p">{passo === 3 ? "Reiniciar agora" : "Continuar"}</span>
+        <span className="b">{t("Voltar")}</span>
+        <span className="b p">{passo === 3 ? t("Reiniciar agora") : t("Continuar")}</span>
       </div>
     </div>
   );

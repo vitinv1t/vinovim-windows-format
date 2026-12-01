@@ -1,8 +1,12 @@
+"use client";
+
 import Ancora from "./Ancora";
 import { GITHUB_URL } from "@/lib/config";
+import { useT } from "./Idioma";
 import { Icon, Logo } from "./Icon";
 
 export function Footer() {
+  const t = useT();
   return (
     <footer>
       <div className="wrap">
@@ -16,7 +20,7 @@ export function Footer() {
             Windows Format
           </Ancora>
           <a className="lig" href={GITHUB_URL}>
-            Código no GitHub
+            {t("Código no GitHub")}
             <Icon nome="arrowUpRight" tamanho={15} />
           </a>
         </div>
@@ -25,7 +29,7 @@ export function Footer() {
         </div>
         <div className="peq">
           <span>© 2026 Vinovim</span>
-          <span>Windows é marca da Microsoft. Projeto independente.</span>
+          <span>{t("Windows é marca da Microsoft. Projeto independente.")}</span>
         </div>
       </div>
     </footer>

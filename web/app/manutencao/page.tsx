@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Logo } from "@/components/Icon";
+import { TextoManutencao } from "./EstadoManutencao";
 import { EstadoManutencao } from "./EstadoManutencao";
 
 export const metadata: Metadata = { title: "Em manutenção · Vinovim Windows Format", robots: { index: false } };
@@ -11,8 +12,7 @@ export default function Manutencao() {
       <div className="cx">
         <Logo tamanho={44} />
         <span className="pulso" aria-hidden="true" />
-        <h1>Voltamos já.</h1>
-        <p>O Vinovim Windows Format está em manutenção por uns minutos. A página abre sozinha quando estiver tudo pronto.</p>
+        <TextoManutencao />
         <EstadoManutencao />
       </div>
     </main>
