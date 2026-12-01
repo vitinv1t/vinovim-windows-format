@@ -111,8 +111,7 @@ export function Mosaico({ className = "" }: { className?: string }) {
       raf = 0,
       visivel = false,
       reveloT = reduzido ? 99 : -1;
-    let fundo!: HTMLCanvasElement, nuvA!: HTMLCanvasElement, nuvB!: HTMLCanvasElement, quadroC!: HTMLCanvasElement, pix!: HTMLCanvasElement;
-    let nuvT = -9;
+    let fundo!: HTMLCanvasElement, quadroC!: HTMLCanvasElement, pix!: HTMLCanvasElement;
 
     const montar = () => {
       const r = cv.getBoundingClientRect();
@@ -133,11 +132,6 @@ export function Mosaico({ className = "" }: { className?: string }) {
       sky.addColorStop(1, "#5aa6f8");
       c.fillStyle = sky;
       c.fillRect(0, 0, W, H);
-      const sw = Math.max(40, Math.round(W / (10 * dpr)));
-      const sh = Math.max(24, Math.round(H / (10 * dpr)));
-      nuvA = criar(sw, sh);
-      nuvB = criar(sw, sh);
-      nuvT = -9;
     };
 
     const rr = (c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) => {
@@ -234,16 +228,7 @@ export function Mosaico({ className = "" }: { className?: string }) {
       const c = quadroC.getContext("2d")!;
       c.clearRect(0, 0, W, H);
       c.drawImage(fundo, 0, 0);
-      if (t - nuvT > 0.12) {
-        pintarNuvens(nuvA, 0, t);
-        pintarNuvens(nuvB, 1, t);
-        nuvT = t;
-      }
-      c.imageSmoothingEnabled = true;
-      c.imageSmoothingQuality = "high";
-      c.drawImage(nuvA, 0, 0, W, H);
       cena(c, t);
-      c.drawImage(nuvB, 0, 0, W, H);
     };
 
     let ultimo = performance.now();
