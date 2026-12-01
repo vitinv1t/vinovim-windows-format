@@ -13,7 +13,6 @@ import { BotaoLuz } from "./BotaoLuz";
 import { Mosaico } from "./Mosaico";
 import { Intro } from "./Intro";
 import { Gigante } from "./Gigante";
-import { Comandos } from "./Comandos";
 import { Titulo } from "./Titulo";
 import { Inclinar } from "./Inclinar";
 import { Cartoes } from "./Cartoes";
@@ -29,6 +28,9 @@ const MODOS = [
     apaga: "Tudo",
     reinicia: "Sim, pelo instalador",
     iso: "Sim",
+    icone: "hardDrive" as NomeIcone,
+    ideal: "O PC está lento, cheio de lixo ou vais vendê-lo.",
+    nivel: [3, 2, 2],
   },
   {
     nome: "Reinstalação direta",
@@ -37,6 +39,9 @@ const MODOS = [
     apaga: "Tudo, ou só programas",
     reinicia: "Sim, sozinho",
     iso: "Sim",
+    icone: "rotate" as NomeIcone,
+    ideal: "Queres renovar o Windows mas manter os teus ficheiros.",
+    nivel: [2, 2, 2],
   },
   {
     nome: "Reparar o sistema",
@@ -45,6 +50,9 @@ const MODOS = [
     apaga: "Nada",
     reinicia: "No fim",
     iso: "Opcional",
+    icone: "wrench" as NomeIcone,
+    ideal: "O \"Repor este PC\" falha ou o Windows dá erros estranhos.",
+    nivel: [1, 1, 1],
   },
 ];
 
@@ -174,28 +182,41 @@ export function Pagina({ release }: { release: Release | null }) {
               <Titulo className="ed-h" texto={t("Escolha o que")} em={t("o PC precisa.")} />
               <p className="ed-sub">{t("Formatar do zero, reinstalar sem sair do Windows, ou só reparar. A app recomenda e explica cada um.")}</p>
             </Reveal>
-            <Comandos />
-            <div className="ed-modos">
+            <div className="mc">
               {MODOS.map((m, i) => (
-                <Reveal key={m.nome} className="ed-modo" atraso={i * 0.1}>
-                  <span className="ed-rom">{["I", "II", "III"][i]}</span>
-                  <div className="ed-modo-t">
-                    {i === 0 && <span className="ed-sel">{t("Recomendado")}</span>}
-                    <h3>{t(m.nome)}</h3>
-                    <small>{t(m.tag)}</small>
+                <Reveal key={m.nome} className={`mc-c${i === 0 ? " rec" : ""}`} atraso={i * 0.1}>
+                  <div className="mc-topo">
+                    <span className="mc-ic">
+                      <Icon nome={m.icone} tamanho={22} />
+                    </span>
+                    {i === 0 ? <span className="mc-tag">{t("Recomendado")}</span> : <span className="mc-num">{["I", "II", "III"][i]}</span>}
                   </div>
+                  <h3>{t(m.nome)}</h3>
+                  <small>{t(m.tag)}</small>
                   <p>{t(m.oQue)}</p>
+                  <div className="mc-ideal">
+                    <b>{t("Ideal quando")}</b>
+                    <span>{t(m.ideal)}</span>
+                  </div>
                   <dl>
-                    <dt>{t("Apaga")}</dt>
-                    <dd>{t(m.apaga)}</dd>
-                    <dt>{t("Reinicia")}</dt>
-                    <dd>{t(m.reinicia)}</dd>
-                    <dt>{t("Precisa de ISO")}</dt>
-                    <dd>{t(m.iso)}</dd>
+                    {[
+                      [t("Apaga"), t(m.apaga), m.nivel[0]],
+                      [t("Reinicia"), t(m.reinicia), m.nivel[1]],
+                      [t("Precisa de ISO"), t(m.iso), m.nivel[2]],
+                    ].map(([k, v, n]) => (
+                      <div key={String(k)} className="mc-l">
+                        <dt>{k}</dt>
+                        <dd>
+                          <i className={`mc-p n${n}`} aria-hidden="true" />
+                          {v}
+                        </dd>
+                      </div>
+                    ))}
                   </dl>
                 </Reveal>
               ))}
             </div>
+            <p className="mc-nota">{t("Não sabes qual escolher? A app faz o diagnóstico e recomenda o modo certo para o teu PC.")}</p>
           </div>
         </section>
 
