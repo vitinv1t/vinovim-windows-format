@@ -1,3 +1,4 @@
+import Ancora from "./Ancora";
 import { GITHUB_URL } from "@/lib/config";
 import { Icon, Logo } from "./Icon";
 
@@ -11,9 +12,9 @@ export function Footer() {
             Vinovim
           </a>
           <span className="e" />
-          <a className="lig p" href="#download">
+          <Ancora className="lig p" alvo="download">
             Windows Format
-          </a>
+          </Ancora>
           <a className="lig" href={GITHUB_URL}>
             Código no GitHub
             <Icon nome="arrowUpRight" tamanho={15} />

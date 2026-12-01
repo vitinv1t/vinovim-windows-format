@@ -12,7 +12,7 @@ public sealed record Atualizacao(Version Versao, string Etiqueta, string Pagina,
 public static class UpdateService
 {
     public const string Repositorio = "vitinv1t/vinovim-windows-format";
-    public const string Site = "https://vinovimwindows.vercel.app/#download";
+    public const string Site = "https://vinovimwindows.vercel.app";
 
     public static Version VersaoAtual =>
         Assembly.GetExecutingAssembly().GetName().Version ?? new Version(0, 0, 0);
