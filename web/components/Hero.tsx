@@ -27,8 +27,9 @@ function CartaoDisco() {
       <div className="peca" aria-hidden="true">
         <div className="linha-disco">
           <div className="pilula">C: Windows</div>
-          <div className="pilula b">VINOVIM_BOOT</div>
+          <div className="pilula b">V:</div>
         </div>
+        <div className="legenda-disco"><i />VINOVIM_BOOT · 8 GB</div>
       </div>
       <div>
         <div className="grande">
