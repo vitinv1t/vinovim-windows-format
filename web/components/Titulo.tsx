@@ -16,7 +16,6 @@ export function Titulo({ texto, em, className }: { texto: string; em?: string; c
           >
             {p.w}
           </motion.span>
-          {i < palavras.length - 1 ? " " : ""}
         </span>
       ))}
     </motion.h2>

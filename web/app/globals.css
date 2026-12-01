@@ -737,3 +737,8 @@ footer { position: relative; z-index: 2; margin-top: -26px; }
 .ed-tela img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); }
 .ed-tela img.peq { width: 52%; box-shadow: none; }
 .ed-tela:hover .ed-cartao { transform: none; }
+
+/* v5: espaço entre palavras dos títulos e sem título duplicado no topo */
+.ed-pal { margin-right: 0.26em; }
+.ed-pal:last-child { margin-right: 0; }
+.ed-mini { display: none; }
