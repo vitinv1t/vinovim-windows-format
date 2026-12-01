@@ -889,3 +889,15 @@ footer { position: relative; z-index: 2; margin-top: -26px; }
 .ed-spin { transform-box: view-box; transform-origin: 0 0; animation: ed-spinner 4.6s cubic-bezier(0.4, 0.1, 0.4, 0.9) infinite; }
 @keyframes ed-spinner { 0% { transform: rotate(0deg); } 70%, 100% { transform: rotate(360deg); } }
 .ed-spin circle { filter: drop-shadow(0 0 14px rgba(190, 230, 255, 0.95)); }
+
+/* v15: flor inteira sempre dentro do ecrã, pétalas vivas em cadeia, sem brilho nem anel; marca V ao centro; sem janela no hero */
+.ed-petala { transform-origin: 50% 50% !important; animation: ed-abre2 8s ease-in-out infinite; }
+@keyframes ed-abre2 { 0%, 100% { transform: scale(0.9) rotate(-3deg); opacity: 0.78; } 50% { transform: scale(1.04) rotate(4deg); opacity: 1; } }
+.ed-vivo { transform-box: view-box; transform-origin: 50% 50%; animation: ed-bate 6s ease-in-out infinite; }
+@keyframes ed-bate { 50% { transform: scale(1.06); } }
+.ed-flor { left: 66%; top: 50%; width: min(140vh, 130vw); height: min(140vh, 130vw); margin: calc(min(140vh, 130vw) / -2) 0 0 calc(min(140vh, 130vw) / -2); animation: none; }
+.ed-palco .ed-flor { translate: 0 0; scale: 1; }
+.ed-palco .ed-flutua { display: none; }
+.ed-blob { background: radial-gradient(80% 70% at 60% 40%, rgba(10, 42, 120, 0.55) 0%, rgba(4, 10, 28, 0.6) 70%); }
+@media (max-width: 1000px) { .ed-flor { left: 50%; } }
+.aj-hero .ed-flor { left: 50%; top: 52%; }
