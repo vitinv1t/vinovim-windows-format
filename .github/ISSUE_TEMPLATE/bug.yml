@@ -1,0 +1,37 @@
+name: Reportar um problema
+description: Algo não funcionou como esperado
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de abrir, veja a página de [problemas comuns](https://vinovimwindows.vercel.app/ajuda).
+  - type: input
+    id: versao
+    attributes:
+      label: Versão da app
+      description: Aparece no fundo da barra lateral (ex. 4.1.0).
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Versão do Windows
+      description: "Ex. Windows 11 23H2, x64 ou ARM64."
+    validations:
+      required: true
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que aconteceu?
+      description: O que fez, o que esperava e o que viu em vez disso.
+    validations:
+      required: true
+  - type: textarea
+    id: relatorio
+    attributes:
+      label: Relatório da app
+      description: Na app, clique em "Copiar relatório" e cole aqui. Não inclui a chave do Windows.
+      render: text
+    validations:
+      required: true

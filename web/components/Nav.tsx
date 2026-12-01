@@ -18,6 +18,7 @@ export function Nav() {
           <Ancora alvo="modos">{t("Modos")}</Ancora>
           <Ancora alvo="seguranca">{t("Segurança")}</Ancora>
           <Ancora alvo="perguntas">{t("Perguntas")}</Ancora>
+          <a href="/ajuda">{t("Ajuda")}</a>
         </nav>
         <SeletorIdioma />
         <Ancora className="btn s p" alvo="download">

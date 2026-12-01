@@ -20,7 +20,15 @@ export const metadata: Metadata = {
     description: "Formate o Windows 10 e 11 sem pen-drive.",
     type: "website",
     locale: "pt_PT",
+    url: "/",
+    siteName: "Vinovim Windows Format",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Vinovim Windows Format",
+    description: "Formate o Windows 10 e 11 sem pen-drive.",
+  },
+  alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = { themeColor: "#050506", colorScheme: "dark" };
