@@ -264,7 +264,7 @@ export function procurar(pergunta: string, anterior?: Item | null): Resultado {
     const p2 = TODOS().map((it) => ({ it, s: pontuar(it, comCtx) })).sort((a, b) => b.s - a.s);
     if (p2[0].s > pts[0].s + 1) { pts = p2; q = comCtx; }
   }
-  const limiar = q.length === 1 ? 2.5 : 3;
+  const limiar = q.length === 1 ? 2.5 : 3.8;
   const sugestoes = pts.filter((x) => x.s > 0.8 && x.it !== pts[0].it).slice(0, 3).map((x) => x.it);
   if (pts[0].s >= limiar) return { item: pts[0].it, sugestoes };
   return { item: null, sugestoes: pts.filter((x) => x.s > 0.8).slice(0, 3).map((x) => x.it) };
