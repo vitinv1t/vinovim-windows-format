@@ -1,6 +1,7 @@
 # Alterações
 
 ## 4.2.1
+- Arrastar a ISO para a zona do passo 3 passa a funcionar também com a app a correr como administrador (o Windows bloqueava o arrastar a partir do Explorador). Se o seu Windows ainda o bloquear, clicar na zona abre o seletor de ficheiros.
 - A zona "Largue aqui a ISO do Windows" tem agora uma pasta animada: um ficheiro paira, cai lá dentro e a pasta abre-se com um clarão de luz. Ao arrastar uma ISO por cima, a pasta abre-se à espera.
 
 ## 4.2.0

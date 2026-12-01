@@ -91,8 +91,28 @@ public partial class MainWindow : Window
     [DllImport("dwmapi.dll")]
     private static extern int DwmSetWindowAttribute(IntPtr hwnd, int atributo, ref int valor, int tamanho);
 
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern bool ChangeWindowMessageFilterEx(IntPtr hwnd, uint mensagem, uint acao, IntPtr info);
+
+    /// <summary>
+    /// A app corre como administrador e o Explorador não: por segurança o Windows bloqueia largar ficheiros em cima
+    /// de uma janela elevada. Estas mensagens são as que o arrastar-e-largar precisa, por isso são permitidas.
+    /// </summary>
+    private void PermitirArrastarFicheiros()
+    {
+        try
+        {
+            var hwnd = new WindowInteropHelper(this).Handle;
+            const uint permitir = 1; // MSGFLT_ALLOW
+            foreach (var m in new uint[] { 0x0233 /* WM_DROPFILES */, 0x004A /* WM_COPYDATA */, 0x0049 /* WM_COPYGLOBALDATA */ })
+                ChangeWindowMessageFilterEx(hwnd, m, permitir, IntPtr.Zero);
+        }
+        catch { /* sem isto só se perde o arrastar: clicar na zona continua a funcionar */ }
+    }
+
     private void Window_SourceInitialized(object? sender, EventArgs e)
     {
+        PermitirArrastarFicheiros();
         try
         {
             var hwnd = new WindowInteropHelper(this).Handle;
