@@ -74,26 +74,36 @@ export function Icon({ nome, tamanho = 18, className }: { nome: NomeIcone; taman
   );
 }
 
+const HEX = "M48 5.5Q51 4 54 5.8L82 22Q86 24.3 86 29V67Q86 71.7 82 74L54 90.2Q51 92 48 92Q45 92 42 90.2L14 74Q10 71.7 10 67V29Q10 24.3 14 22L42 5.8Q45 4 48 5.5Z";
+const VEE = "M29 34L48 66L67 34";
+
+/** Logo: hexágono arredondado azul Windows com um V branco bem claro. */
 export function Logo({ tamanho = 26 }: { tamanho?: number }) {
   return (
     <svg width={tamanho} height={tamanho} viewBox="0 0 96 96" aria-hidden="true">
       <defs>
         <linearGradient id="vv-lg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#3f9bff" />
+          <stop offset="0" stopColor="#4aa8ff" />
           <stop offset="1" stopColor="#0a3fc8" />
         </linearGradient>
       </defs>
-      <rect width="96" height="96" rx="26" fill="url(#vv-lg)" />
-      <g fill="#fff"><circle cx="22" cy="24" r="6"/><circle cx="32" cy="40" r="5.5"/><circle cx="42" cy="56" r="5"/><circle cx="74" cy="24" r="6"/><circle cx="64" cy="40" r="5.5"/><circle cx="54" cy="56" r="5"/><path d="M48 60Q48 74 62 74Q48 74 48 88Q48 74 34 74Q48 74 48 60Z"/><path d="M48 16Q48 22 54 22Q48 22 48 28Q48 22 42 22Q48 22 48 16Z"/></g>
+      <path d={HEX} fill="url(#vv-lg)" />
+      <path d={VEE} fill="none" stroke="#fff" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-/** Só a marca: um V feito de pontos de luz com uma estrela na ponta (sem fundo). */
+/** Só a marca (sem fundo): hexágono branco com o V recortado, como na referência. */
 export function Marca({ tamanho = 40 }: { tamanho?: number }) {
   return (
-    <svg width={tamanho} height={tamanho} viewBox="0 0 96 96" aria-hidden="true" fill="#fff">
-      <circle cx="22" cy="24" r="6"/><circle cx="32" cy="40" r="5.5"/><circle cx="42" cy="56" r="5"/><circle cx="74" cy="24" r="6"/><circle cx="64" cy="40" r="5.5"/><circle cx="54" cy="56" r="5"/><path d="M48 60Q48 74 62 74Q48 74 48 88Q48 74 34 74Q48 74 48 60Z"/><path d="M48 16Q48 22 54 22Q48 22 48 28Q48 22 42 22Q48 22 48 16Z"/>
+    <svg width={tamanho} height={tamanho} viewBox="0 0 96 96" aria-hidden="true">
+      <defs>
+        <mask id="vv-mk">
+          <rect width="96" height="96" fill="#fff" />
+          <path d={VEE} fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+        </mask>
+      </defs>
+      <path d={HEX} fill="#fff" mask="url(#vv-mk)" />
     </svg>
   );
 }
@@ -105,7 +115,7 @@ export function LogoPilula({ className = "" }: { className?: string }) {
       <Marca tamanho={46} />
       <span className="vv-nome">
         <small>Windows</small>
-        <b>VINOVIM</b>
+        <b>Vinovim</b>
       </span>
     </span>
   );
