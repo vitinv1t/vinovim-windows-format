@@ -12,6 +12,8 @@
   <a href="#como-funciona">Como funciona</a>
 </p>
 
+<p align="center">**Português (Portugal)** · [English](README.en.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)</p>
+
 ---
 
 ## O que faz
@@ -25,6 +27,17 @@ Um assistente em 4 passos, com privilégios de administrador:
 | 3. ISO | ISO oficial da Microsoft, verificação SHA-256, compatibilidade de arquitetura, idioma e edição |
 | 4. Confirmação | Escrever FORMATAR, ponto de restauro, cópia de drivers, Wi-Fi e chave BitLocker, registo em tempo real, modo de teste |
 
+## Novidades da versão 4.0.0
+
+- **Barra lateral nova**, recolhível (`Ctrl+B`), com destaque elástico, dicas com atalhos e só informação da app.
+- **Centro de notificações** (`Ctrl+N`): nova versão, avisos do diagnóstico, ISO pronta e operação concluída. Cada tipo liga-se e desliga-se nas Definições.
+- **Medidor de armazenamento** no diagnóstico, com atalho para a Limpeza do disco.
+- **Largar a ISO** na janela, com anel de progresso e visto verde. Ao descarregar, mostra os passos como num assistente.
+- **Segurar para apagar** a ISO escolhida, sem cliques acidentais.
+- **Texto animado** enquanto a app prepara ou executa cada passo.
+- **4 idiomas** na app, no site e no instalador: português (Portugal), English, Español e português (Brasil). Muda-se nas Definições, sem reiniciar.
+- **Ecrã inteiro real** (`F11`), cobrindo a barra de tarefas, e botões planos sem contornos de foco.
+
 ## Como funciona
 
 O Modo 1 substitui o pen-drive por uma partição no próprio disco:
@@ -36,35 +49,44 @@ O Modo 1 substitui o pen-drive por uma partição no próprio disco:
 
 Se algo falhar antes de reiniciar, a app desfaz a partição sozinha.
 
+## Idiomas
+
+O texto original é português de Portugal. Cada idioma é um dicionário (`app/VinovimFormat/Idiomas/` na app, `web/lib/traducoes.ts` no site). Um texto sem tradução aparece em português de Portugal, nunca em branco. O registo técnico detalhado (comandos e saída do Windows) mantém-se em português de Portugal para facilitar o suporte. No site, use o seletor do menu ou `?lang=en`, `?lang=es`, `?lang=pt-BR`.
+
 ## Estrutura
 
 ```
 vinovim-windows-format/
-├── app/                      Aplicação Windows (C# .NET 10, WPF)
-│   └── VinovimFormat/
-│       ├── Models/           Dados do diagnóstico, ISO e modos
-│       ├── Services/         Diagnóstico, partição + BCD, setup, reparação, ISO, backup
-│       ├── MainWindow.xaml   Assistente em 4 passos
-│       └── App.xaml          Tema (cores, botões, ícones Lucide)
-├── web/                      Site oficial (Next.js, na Vercel)
-│   ├── app/                  Páginas e rotas /api
-│   ├── components/           Hero, pré-visualização da app, como funciona, barra de admin
-│   ├── lib/                  GitHub Releases, Supabase (servidor), configuração
-│   └── middleware.ts         Manutenção fail-closed
-├── supabase/migrations/      Schema "winformat" (manutenção e contador de downloads)
+├── app/                          Aplicações Windows (C#)
+│   ├── VinovimFormat/            App principal (.NET 10, WPF)
+│   │   ├── Controls/             Barra lateral, notificações, medidor, largar ISO, segurar para apagar
+│   │   ├── Idiomas/              Traduções (en, es, pt-BR)
+│   │   ├── Models/               Dados do diagnóstico, ISO, fases e notificações
+│   │   ├── Services/             Diagnóstico, partição + BCD, setup, reparação, ISO, backup, idiomas
+│   │   ├── MainWindow*.cs        Janela principal por partes (barra, diagnóstico, ISO, execução, notificações)
+│   │   └── App.xaml              Tema (cores, botões, ícones Lucide)
+│   └── VinovimSetup/             Instalador (.NET Framework 4.8, já vem no Windows)
+├── web/                          Site oficial (Next.js, na Vercel)
+│   ├── app/                      Páginas e rotas /api
+│   ├── components/               Hero, pré-visualização da app, como funciona, seletor de idioma
+│   ├── lib/                      GitHub Releases, Supabase (servidor), traduções
+│   └── middleware.ts             Manutenção fail-closed
+├── supabase/migrations/          Schema "winformat" (manutenção e contador de downloads)
 └── .github/workflows/
-    ├── ci.yml                Compila a app e o site em cada push
-    └── release.yml           Gera os .exe e o SHA256SUMS.txt em cada tag vX.Y.Z
+    ├── ci.yml                    Compila a app e o site em cada push
+    └── release.yml               Gera os instaladores e o SHA256SUMS.txt em cada tag vX.Y.Z
 ```
 
 ## Publicar uma versão
 
+Atualize `<Version>` nos dois `.csproj` e execute o fluxo **Release** com a tag (por exemplo `v4.0.0`), ou envie a tag:
+
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+git tag v4.0.0
+git push origin v4.0.0
 ```
 
-O GitHub Actions compila `VinovimWindowsFormat-1.0.0-x64.exe` e `-arm64.exe` (um ficheiro, sem dependências), gera o `SHA256SUMS.txt` e cria a release. O site mostra a versão nova sozinho (consulta a API do GitHub Releases a cada 5 minutos).
+O GitHub Actions compila os instaladores x64 e ARM64 (um ficheiro, sem dependências), gera o `SHA256SUMS.txt` e cria a release. O site mostra a versão nova sozinho (consulta a API do GitHub Releases).
 
 **Assinatura digital (opcional):** adicione os secrets `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, `AZURE_SIGNING_ENDPOINT`, `AZURE_SIGNING_ACCOUNT` e `AZURE_SIGNING_PROFILE` (Azure Trusted Signing). Sem eles, os .exe saem sem assinatura e o Windows mostra o aviso do SmartScreen.
 
