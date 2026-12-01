@@ -44,10 +44,10 @@ const T: Record<string, L4> = {
   permitir: { "pt-PT": "Permitir", en: "Allow", es: "Permitir", "pt-BR": "Permitir" },
   agoraNao: { "pt-PT": "Agora não", en: "Not now", es: "Ahora no", "pt-BR": "Agora não" },
   negado: {
-    "pt-PT": "O microfone está bloqueado. Clique no ícone de cadeado ao lado do endereço, permita o microfone para este site e tente outra vez.",
-    en: "The microphone is blocked. Click the lock icon next to the address, allow the microphone for this site and try again.",
-    es: "El micrófono está bloqueado. Haz clic en el candado junto a la dirección, permite el micrófono para este sitio e inténtalo de nuevo.",
-    "pt-BR": "O microfone está bloqueado. Clique no ícone de cadeado ao lado do endereço, permita o microfone para este site e tente de novo.",
+    "pt-PT": "O microfone está bloqueado para este site e o browser não deixa voltar a perguntar. Abra as definições do site (normalmente o ícone junto ao endereço, à esquerda), mude o Microfone para Permitir e carregue no microfone outra vez. Se pedir, recarregue a página.",
+    en: "The microphone is blocked for this site and the browser won't ask again. Open the site settings (usually the icon beside the address bar), set Microphone to Allow, then click the microphone again. Reload the page if asked.",
+    es: "El micrófono está bloqueado para este sitio y el navegador no vuelve a preguntar. Abre los ajustes del sitio (normalmente el icono junto a la barra de direcciones), pon Micrófono en Permitir y pulsa el micrófono otra vez. Recarga la página si te lo pide.",
+    "pt-BR": "O microfone está bloqueado para este site e o navegador não deixa perguntar de novo. Abra as configurações do site (normalmente o ícone ao lado do endereço), deixe Microfone em Permitir e clique no microfone de novo. Recarregue a página se pedir.",
   },
   semVoz: {
     "pt-PT": "Este browser não tem reconhecimento de voz (o Brave, por exemplo, desativa-o). Use o Chrome ou o Edge, ou escreva a pergunta.",
@@ -513,8 +513,8 @@ export function AssistenteAjuda() {
     } catch {
       /* alguns browsers não expõem a permissão */
     }
-    if (estado === "denied") setAviso({ tipo: "erro", texto: T.negado[idioma] });
-    else if (estado === "granted") comecarGravar();
+    // mesmo "bloqueado" tenta pedir: alguns browsers voltam a mostrar o aviso deles; se não, aparece a explicação
+    if (estado === "denied" || estado === "granted") comecarGravar();
     else setAviso({ tipo: "pedir", texto: "" });
   };
 
