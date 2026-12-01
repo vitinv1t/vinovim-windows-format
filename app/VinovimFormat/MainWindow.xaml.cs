@@ -310,8 +310,8 @@ public partial class MainWindow : Window
         if (PodeAvancar()) await ExecutarAsync();
     }
 
-    /// <summary>"Cancelar" confirmado: volta ao início do assistente sem alterar nada.</summary>
-    private void ConfCancelar_Confirmado() => IrPara(0);
+    /// <summary>"Cancelar" confirmado: volta ao passo da ISO (que continua escolhida e pronta) sem alterar nada.</summary>
+    private void ConfCancelar_Confirmado() => IrPara(2);
 
     // ───────────────────────── Atualizações da app ─────────────────────────
 
