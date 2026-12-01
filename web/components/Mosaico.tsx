@@ -133,8 +133,8 @@ export function Mosaico({ className = "" }: { className?: string }) {
       sky.addColorStop(1, "#5aa6f8");
       c.fillStyle = sky;
       c.fillRect(0, 0, W, H);
-      const sw = Math.max(40, Math.round(W / (6 * dpr)));
-      const sh = Math.max(24, Math.round(H / (6 * dpr)));
+      const sw = Math.max(40, Math.round(W / (10 * dpr)));
+      const sh = Math.max(24, Math.round(H / (10 * dpr)));
       nuvA = criar(sw, sh);
       nuvB = criar(sw, sh);
       nuvT = -9;
@@ -235,7 +235,7 @@ export function Mosaico({ className = "" }: { className?: string }) {
       const c = quadroC.getContext("2d")!;
       c.clearRect(0, 0, W, H);
       c.drawImage(fundo, 0, 0);
-      if (t - nuvT > 0.07) {
+      if (t - nuvT > 0.12) {
         pintarNuvens(nuvA, 0, t);
         pintarNuvens(nuvB, 1, t);
         nuvT = t;
@@ -248,6 +248,7 @@ export function Mosaico({ className = "" }: { className?: string }) {
     };
 
     let ultimo = performance.now();
+    let ultimoReal = performance.now();
     let t = 0;
     const quadro = (agora: number) => {
       raf = 0;
@@ -255,7 +256,8 @@ export function Mosaico({ className = "" }: { className?: string }) {
       ultimo = agora;
       t += dt;
       if (visivel && reveloT < 0) reveloT = 0;
-      if (reveloT >= 0 && reveloT < 5) reveloT += dt;
+      if (reveloT >= 0 && reveloT < 5) reveloT += Math.min(0.25, (agora - ultimoReal) / 1000);
+      ultimoReal = agora;
       compor(t, dt);
       // entrada: revelação em pixéis
       const passos = [0.018, 0.03, 0.05, 0.085, 0.14, 0.24, 0.42, 0.7, 1];
