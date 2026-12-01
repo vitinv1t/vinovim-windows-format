@@ -902,3 +902,9 @@ footer { position: relative; z-index: 2; margin-top: -26px; }
 @media (max-width: 1000px) { .ed-flor { left: 50%; } }
 .aj-hero .ed-flor { left: 50%; top: 52%; }
 .ed-flor { width: min(116vh, 120vw); height: min(116vh, 120vw); margin: calc(min(116vh, 120vw) / -2) 0 0 calc(min(116vh, 120vw) / -2); }
+/* v16: flor estável e sempre inteira; duas camadas a girar em sentidos opostos e a respirar */
+.ed-petala, .ed-vivo { animation: none !important; }
+.ed-petalas { transform-box: view-box; transform-origin: 50% 50%; animation: ed-gira 90s linear infinite; }
+.ed-petalas2 { transform-box: view-box; transform-origin: 50% 50%; animation: ed-gira-inv 60s linear infinite; }
+@keyframes ed-gira-inv { to { transform: rotate(-360deg); } }
+.ed-flor { animation: ed-respira 9s ease-in-out infinite; }
