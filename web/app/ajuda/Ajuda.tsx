@@ -51,7 +51,7 @@ export function Ajuda() {
           </div>
         </section>
 
-        <section className="ed-s ed-pap ed-rasga aj-corpo" style={{ clipPath: rasgado(41) }}>
+        <section id="guias" className="ed-s ed-pap ed-rasga aj-corpo" style={{ clipPath: rasgado(41) }}>
           <div className="wrap">
             <Reveal className="aj-ass">
               <AssistenteAjuda />
