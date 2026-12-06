@@ -129,38 +129,28 @@ function Hero({ release }: { release: Release | null }) {
         <small>{t("Só para PCs com Windows 10 e 11 · x64 e ARM64")}</small>
       </div>
       <div className="cn-hero-f" aria-hidden="true">
-        <div className="cn-moldura">
-          <div className="cn-moldura-b">
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className="cn-moldura-c">
-            <Papel />
-            <div className="cn-cartas">
-              <div className="ct ct-a">
-                <JanelaWin titulo="Vinovim">
-                  <MiniModo ativo={0} />
-                </JanelaWin>
-              </div>
-              <div className="ct ct-b">
-                <JanelaWin titulo="Vinovim Windows Format">
-                  <MiniDiag ate={6} grande />
-                </JanelaWin>
-              </div>
-              <div className="ct ct-c">
-                <JanelaWin titulo="Vinovim">
-                  <MiniIso pct={64} />
-                </JanelaWin>
-              </div>
-              <div className="ct ct-d">
-                <JanelaWin titulo="Vinovim">
-                  <MiniConf />
-                </JanelaWin>
-              </div>
-            </div>
-            <div className="cn-barra" />
-          </div>
+        <div className="cn-gj">
+          <AppTeste />
+        </div>
+        <div className="ct ct-a">
+          <JanelaWin titulo="Vinovim">
+            <MiniModo ativo={0} />
+          </JanelaWin>
+        </div>
+        <div className="ct ct-b">
+          <JanelaWin titulo="Vinovim Windows Format">
+            <MiniDiag ate={6} grande />
+          </JanelaWin>
+        </div>
+        <div className="ct ct-c">
+          <JanelaWin titulo="Vinovim">
+            <MiniIso pct={64} />
+          </JanelaWin>
+        </div>
+        <div className="ct ct-d">
+          <JanelaWin titulo="Vinovim">
+            <MiniConf />
+          </JanelaWin>
         </div>
       </div>
     </section>
