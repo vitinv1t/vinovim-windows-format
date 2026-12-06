@@ -177,11 +177,6 @@ function Hero({ release }: { release: Release | null }) {
             </div>
           </div>
           <div className="cn-cards">
-            <div className="ct ct-b">
-              <JanelaWin titulo="Vinovim Windows Format">
-                <MiniDiag ate={6} grande />
-              </JanelaWin>
-            </div>
             <div className="ct ct-d">
               <JanelaWin titulo="Vinovim">
                 <MiniConf />
