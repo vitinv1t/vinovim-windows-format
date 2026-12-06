@@ -133,7 +133,7 @@
 /* palco sticky */
 .cn-palco { --k: 0; --e: clamp(0, calc(var(--k) * 2.4), 1); height: 240vh; position: relative; }
 .cn-palco-i { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 76px 20px 28px; overflow: hidden; }
-.cn-palco-h { font-size: clamp(26px, 4vw, 54px); line-height: 1.06; text-align: center; max-width: 18ch; opacity: calc(.25 + var(--e) * .75); translate: 0 calc((1 - var(--e)) * 30px); }
+.cn-palco-h { font-size: clamp(26px, 4vw, 54px); line-height: 1.06; text-align: center; max-width: 26ch; opacity: calc(.25 + var(--e) * .75); translate: 0 calc((1 - var(--e)) * 30px); }
 .cn-desk { position: relative; width: min(1000px, 100%); aspect-ratio: 16 / 9.4; max-height: 60svh; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); transform-origin: 50% 0; transform: perspective(1800px) rotateX(calc((1 - var(--e)) * 24deg)) scale(calc(.74 + var(--e) * .26)); opacity: calc(.4 + var(--e) * .6); box-shadow: 0 60px 100px -40px rgba(20,86,216,.5); }
 .cn-desk-p { position: absolute; inset: 6% 5% 12%; display: flex; align-items: center; justify-content: center; gap: 2.4%; }
 .dp { flex: 1; max-width: 31%; will-change: transform, filter; font-size: clamp(8px, 1.15vw, 13px); }

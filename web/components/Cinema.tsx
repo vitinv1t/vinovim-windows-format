@@ -42,6 +42,10 @@ export function Topo({ release = null }: { release?: Release | null }) {
     const f = () => setRolou(window.scrollY > 24);
     f();
     window.addEventListener("scroll", f, { passive: true });
+    if (window.location.pathname.startsWith("/ajuda")) {
+      setAtiva("ajuda");
+      return () => window.removeEventListener("scroll", f);
+    }
     const els = LIGACOES.map((l) => document.getElementById(l.id)).filter((e): e is HTMLElement => !!e);
     const obs = new IntersectionObserver(
       (es) => {
@@ -63,7 +67,7 @@ export function Topo({ release = null }: { release?: Release | null }) {
       </a>
       <nav className="cn-lig" aria-label={t("Secções")}>
         {LIGACOES.map((l) => (
-          <a key={l.id} href={l.id === "ajuda" ? "/ajuda" : `#${l.id}`} className={ativa === l.id ? "on" : ""}>
+          <a key={l.id} href={l.id === "ajuda" ? "/ajuda" : `/#${l.id}`} className={ativa === l.id ? "on" : ""}>
             {t(l.nome)}
           </a>
         ))}
