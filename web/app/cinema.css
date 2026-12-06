@@ -189,7 +189,7 @@
 /* escolher o modo */
 .cn-jogo { display: grid; gap: 12px; }
 .cn-jogo-p { --r: 18px; --s: .6; position: relative; border-radius: 26px; overflow: hidden; display: grid; place-items: center; border: 1px solid var(--cn-bd2); min-height: 560px; }
-.cn-jogo-j { width: min(var(--l, 760px), 92%); position: relative; z-index: 1; transition: width .5s cubic-bezier(.22,1,.36,1); margin: 40px 0 70px; filter: drop-shadow(0 calc(40px * var(--s)) calc(60px * var(--s)) rgba(0,0,0,calc(var(--s) * .85))); }
+.cn-jogo-j { width: min(var(--l, 880px), 92%); position: relative; z-index: 1; transition: width .5s cubic-bezier(.22,1,.36,1); margin: 40px 0 70px; filter: drop-shadow(0 calc(40px * var(--s)) calc(60px * var(--s)) rgba(0,0,0,calc(var(--s) * .85))); }
 .jw-j { width: min(420px, 82%); position: relative; z-index: 1; border-radius: var(--r); box-shadow: 0 calc(40px * var(--s)) calc(80px * var(--s)) calc(-10px * var(--s)) rgba(0,0,0,calc(var(--s) * .9)); transition: border-radius .2s, box-shadow .2s; }
 .jg h4 { font-size: 22px; } .jg p { font-size: 13px; line-height: 1.55; color: rgba(255,255,255,.62); margin-bottom: 14px; }
 .jg small { color: #4cc2ff; text-transform: none; letter-spacing: 0; font-size: 11.5px; }

@@ -341,7 +341,7 @@ function Jogo() {
   const [raio, setRaio] = useState(18);
   const [sombra, setSombra] = useState(60);
   const [cheio, setCheio] = useEcraCheio();
-  const larg = ["520px", "760px", "980px"][tam];
+  const larg = ["600px", "880px", "1080px"][tam];
   return (
     <section className="cn-s" id="experimente">
       <div className="cn-w">
