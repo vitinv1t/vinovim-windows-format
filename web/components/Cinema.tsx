@@ -424,11 +424,15 @@ function Fluxo() {
   const pista = useRef<HTMLOListElement>(null);
   const [ativo, setAtivo] = useState(0);
   useProgresso(ref, (k) => {
-    setAtivo(Math.min(FLUXO.length - 1, Math.floor(k * FLUXO.length)));
     const p = pista.current;
     if (p) {
-      const max = Math.max(0, p.scrollWidth - p.parentElement!.clientWidth);
-      p.style.transform = `translate3d(${-(k * max).toFixed(1)}px,0,0)`;
+      const vw = p.parentElement!.clientWidth;
+      const max = Math.max(0, p.scrollWidth - vw);
+      const dx = k * max;
+      p.style.transform = `translate3d(${-dx.toFixed(1)}px,0,0)`;
+      const li = Array.from(p.children) as HTMLElement[];
+      const primeiro = li.findIndex((c) => c.offsetLeft - dx + c.offsetWidth / 2 + p.parentElement!.getBoundingClientRect().left >= vw * 0.32);
+      setAtivo(primeiro < 0 ? li.length - 1 : primeiro);
     }
   });
   const visuais = [<MiniDiag key="d" ate={4} />, <MiniModo key="m" ativo={ativo === 1 ? 0 : 0} />, <MiniIso key="i" pct={82} />, <MiniConf key="c" />, <div key="o" className="ok-g"><Icon nome="check" tamanho={40} /><b>{t("Concluído")}</b></div>];

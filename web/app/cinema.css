@@ -223,10 +223,11 @@
 .cn-fluxo { --k: 0; height: 360vh; position: relative; }
 .cn-fluxo-i { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(24px, 4vh, 48px); overflow: hidden; padding-top: 60px; }
 .cn-fluxo h2 { font-size: clamp(28px, 4vw, 54px); line-height: 1.05; max-width: 14ch; }
-.cn-pista-c { overflow: hidden; padding: 16px max(24px, calc((100vw - 1200px) / 2)); }
-.cn-pista { list-style: none; margin: 0; padding: 0; display: flex; gap: 16px; will-change: transform; width: max-content; }
-.cn-pista li { width: clamp(280px, 28vw, 380px); flex: none; padding: 22px; border-radius: 26px; background: #0e0f12; border: 1px solid var(--cn-bd); display: flex; flex-direction: column; gap: 12px; transition: border-color .4s, box-shadow .4s, background .4s; }
-.cn-pista li.on { border-color: rgba(255,138,61,.55); box-shadow: 0 0 60px -20px rgba(255,138,61,.5); background: #141012; }
+.cn-fluxo .cn-w { max-width: none; width: 100%; padding-inline: 8vw; }
+.cn-pista-c { overflow: hidden; padding: 16px 0 16px 8vw; }
+.cn-pista { list-style: none; margin: 0; padding: 0 8vw 0 0; display: flex; gap: 1.6vw; will-change: transform; width: max-content; }
+.cn-pista li { width: clamp(280px, 28.7vw, 560px); flex: none; padding: 22px; border-radius: 26px; background: #0e0f12; border: 1px solid var(--cn-bd); display: flex; flex-direction: column; gap: 12px; transition: border-color .4s, box-shadow .4s, background .4s; }
+.cn-pista li.on { border-color: rgba(255,255,255,.14); }
 .cn-f-t { display: flex; justify-content: space-between; align-items: center; color: rgba(255,255,255,.35); }
 .cn-f-t b { font-size: 46px; font-weight: 400; letter-spacing: -.05em; transition: color .4s; font-family: var(--font-geist-sans); color: rgba(255,255,255,.22); }
 .cn-pista li.on .cn-f-t b { color: #ff8a3d; }
@@ -418,3 +419,5 @@
 @keyframes cn-pop { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
 .cn-pista li.on .mc2-b .p1 { animation: cn-pul 1.8s ease-in-out infinite; }
 @keyframes cn-pul { 50% { box-shadow: 0 0 0 6px rgba(255,255,255,.18); } }
+
+.cn-fluxo-p { display: none; }
