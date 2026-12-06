@@ -431,8 +431,14 @@ function Fluxo() {
       const dx = k * max;
       p.style.transform = `translate3d(${-dx.toFixed(1)}px,0,0)`;
       const li = Array.from(p.children) as HTMLElement[];
-      const primeiro = li.findIndex((c) => c.offsetLeft - dx + c.offsetWidth / 2 + p.parentElement!.getBoundingClientRect().left >= vw * 0.32);
-      setAtivo(primeiro < 0 ? li.length - 1 : primeiro);
+      const foco = vw * (0.22 + 0.58 * k);
+      let melhor = 0;
+      let dist = Infinity;
+      li.forEach((c, i) => {
+        const d = Math.abs(c.offsetLeft - dx + c.offsetWidth / 2 - foco);
+        if (d < dist) { dist = d; melhor = i; }
+      });
+      setAtivo(melhor);
     }
   });
   const visuais = [<MiniDiag key="d" ate={4} />, <MiniModo key="m" ativo={ativo === 1 ? 0 : 0} />, <MiniIso key="i" pct={82} />, <MiniConf key="c" />, <div key="o" className="ok-g"><Icon nome="check" tamanho={40} /><b>{t("Concluído")}</b></div>];
