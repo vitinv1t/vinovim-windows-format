@@ -66,7 +66,7 @@ export function AjudaDemo() {
 }
 
 export const AJUDA_PONTOS: { icone: NomeIcone; titulo: string; texto: string }[] = [
-  { icone: "terminal", titulo: "Escreve ou fala", texto: "Descreve o problema como te for mais fácil." },
+  { icone: "terminal", titulo: "Escreva ou fale", texto: "Descreva o problema da forma que lhe for mais fácil." },
   { icone: "fileCheck", titulo: "Respostas da própria app", texto: "Baseadas nos guias da app, sem IA externa." },
-  { icone: "wrench", titulo: "Guias passo a passo", texto: "Do erro à solução, sem procurar noutros sítios." },
+  { icone: "wrench", titulo: "Guias passo a passo", texto: "Do erro à solução, sem andar à procura noutros sítios." },
 ];

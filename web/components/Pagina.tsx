@@ -29,7 +29,7 @@ const MODOS = [
     reinicia: "Sim, pelo instalador",
     iso: "Sim",
     icone: "hardDrive" as NomeIcone,
-    ideal: "O PC está lento, cheio de lixo ou vais vendê-lo.",
+    ideal: "O PC está lento, cheio de lixo ou vai ser vendido.",
     nivel: [3, 2, 2],
   },
   {
@@ -40,7 +40,7 @@ const MODOS = [
     reinicia: "Sim, sozinho",
     iso: "Sim",
     icone: "rotate" as NomeIcone,
-    ideal: "Queres renovar o Windows mas manter os teus ficheiros.",
+    ideal: "Quer renovar o Windows mas manter os seus ficheiros.",
     nivel: [2, 2, 2],
   },
   {
@@ -106,6 +106,10 @@ const PERGUNTAS = [
   [
     "O Windows mostra um aviso do SmartScreen. É normal?",
     "Sim, enquanto o executável não tiver assinatura digital. Pode confirmar que o ficheiro é original comparando o hash com o SHA256SUMS.txt publicado em cada versão.",
+  ],
+  [
+    "Funciona em telemóvel, Mac ou Linux?",
+    "Não. O Vinovim Windows Format é só para computadores com Windows 10 ou 11 (x64 e ARM64). O site pode ser consultado no telemóvel, mas a app não corre lá.",
   ],
   [
     "Funciona em PCs com BIOS antiga (Legacy)?",
@@ -216,7 +220,7 @@ export function Pagina({ release }: { release: Release | null }) {
                 </Reveal>
               ))}
             </div>
-            <p className="mc-nota">{t("Não sabes qual escolher? A app faz o diagnóstico e recomenda o modo certo para o teu PC.")}</p>
+            <p className="mc-nota">{t("Não sabe qual escolher? A app faz o diagnóstico e recomenda o modo certo para o seu PC.")}</p>
           </div>
         </section>
 
