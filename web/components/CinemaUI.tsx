@@ -201,26 +201,38 @@ export function Papel({ className = "" }: { className?: string }) {
     <svg className={`pp ${className}`} viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <linearGradient id="pp-a" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#0a1a5c" />
-          <stop offset="0.55" stopColor="#1456d8" />
-          <stop offset="1" stopColor="#4cc2ff" />
+          <stop offset="0" stopColor="#060b30" />
+          <stop offset="0.4" stopColor="#1530b4" />
+          <stop offset="0.72" stopColor="#4a47e0" />
+          <stop offset="1" stopColor="#8a5cf6" />
         </linearGradient>
         <linearGradient id="pp-b" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#bfe6ff" stopOpacity="0" />
-          <stop offset="0.5" stopColor="#bfe6ff" stopOpacity="0.9" />
+          <stop offset="0" stopColor="#d9e4ff" stopOpacity="0" />
+          <stop offset="0.5" stopColor="#e6ecff" stopOpacity="0.95" />
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </linearGradient>
-        <radialGradient id="pp-c" cx="0.75" cy="0.15" r="0.6">
-          <stop offset="0" stopColor="#8fd6ff" stopOpacity="0.8" />
-          <stop offset="1" stopColor="#8fd6ff" stopOpacity="0" />
+        <radialGradient id="pp-c" cx="0.8" cy="0.1" r="0.7">
+          <stop offset="0" stopColor="#7dd3fc" stopOpacity="0.65" />
+          <stop offset="1" stopColor="#7dd3fc" stopOpacity="0" />
         </radialGradient>
+        <radialGradient id="pp-d" cx="0.1" cy="1" r="0.8">
+          <stop offset="0" stopColor="#c4a8ff" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#c4a8ff" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="pp-h" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#b9c4ff" stopOpacity="0.38" />
+          <stop offset="1" stopColor="#1a2a9a" stopOpacity="0.1" />
+        </linearGradient>
       </defs>
       <rect width="800" height="500" fill="url(#pp-a)" />
       <rect width="800" height="500" fill="url(#pp-c)" />
+      <rect width="800" height="500" fill="url(#pp-d)" />
+      <path d="M0 392C80 340 150 300 240 346S380 300 470 336 640 290 800 372V500H0Z" fill="url(#pp-h)" />
+      <path d="M0 440C110 396 200 372 300 408S470 380 560 410 710 380 800 420V500H0Z" fill="url(#pp-h)" opacity=".75" />
       <g fill="none" stroke="url(#pp-b)" strokeLinecap="round">
-        <path className="fita f1" d="M-40 360C140 300 260 440 430 380S680 250 860 300" strokeWidth="46" opacity=".5" />
-        <path className="fita f2" d="M-40 410C160 350 300 470 470 420S700 310 860 350" strokeWidth="26" opacity=".7" />
-        <path className="fita f3" d="M-40 300C120 240 280 360 440 300S690 200 860 230" strokeWidth="10" opacity=".9" />
+        <path className="fita f1" d="M-40 330C140 270 260 410 430 350S680 220 860 270" strokeWidth="44" opacity=".34" />
+        <path className="fita f2" d="M-40 380C160 320 300 440 470 390S700 280 860 320" strokeWidth="24" opacity=".5" />
+        <path className="fita f3" d="M-40 270C120 210 280 330 440 270S690 170 860 200" strokeWidth="8" opacity=".8" />
       </g>
     </svg>
   );

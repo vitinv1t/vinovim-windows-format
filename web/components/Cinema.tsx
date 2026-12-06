@@ -103,6 +103,14 @@ function Hero({ release }: { release: Release | null }) {
   const [entrou, setEntrou] = useState(false);
   useProgresso(raiz as React.RefObject<HTMLElement>);
   useEffect(() => {
+    const repetir = () => {
+      setEntrou(false);
+      requestAnimationFrame(() => requestAnimationFrame(() => setEntrou(true)));
+    };
+    window.addEventListener("vinovim-topo", repetir);
+    return () => window.removeEventListener("vinovim-topo", repetir);
+  }, []);
+  useEffect(() => {
     const id = requestAnimationFrame(() => setEntrou(true));
     const el = raiz.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(pointer: fine)").matches) return () => cancelAnimationFrame(id);
@@ -129,28 +137,26 @@ function Hero({ release }: { release: Release | null }) {
         <small>{t("Só para PCs com Windows 10 e 11 · x64 e ARM64")}</small>
       </div>
       <div className="cn-hero-f" aria-hidden="true">
-        <div className="cn-gj">
-          <AppTeste />
-        </div>
-        <div className="ct ct-a">
-          <JanelaWin titulo="Vinovim">
-            <MiniModo ativo={0} />
-          </JanelaWin>
-        </div>
-        <div className="ct ct-b">
-          <JanelaWin titulo="Vinovim Windows Format">
-            <MiniDiag ate={6} grande />
-          </JanelaWin>
-        </div>
-        <div className="ct ct-c">
-          <JanelaWin titulo="Vinovim">
-            <MiniIso pct={64} />
-          </JanelaWin>
-        </div>
-        <div className="ct ct-d">
-          <JanelaWin titulo="Vinovim">
-            <MiniConf />
-          </JanelaWin>
+        <div className="cn-stage">
+          <div className="cn-halo" />
+          <div className="cn-gj">
+            <AppTeste />
+          </div>
+          <div className="ct ct-b">
+            <JanelaWin titulo="Vinovim Windows Format">
+              <MiniDiag ate={6} grande />
+            </JanelaWin>
+          </div>
+          <div className="ct ct-d">
+            <JanelaWin titulo="Vinovim">
+              <MiniConf />
+            </JanelaWin>
+          </div>
+          <div className="ct ct-c">
+            <JanelaWin titulo="Vinovim">
+              <MiniIso pct={64} />
+            </JanelaWin>
+          </div>
         </div>
       </div>
     </section>
@@ -346,7 +352,7 @@ function Jogo() {
           <div className="cn-jogo-p" style={{ ["--r" as string]: `${raio}px`, ["--s" as string]: sombra / 100, ["--l" as string]: larg } as CSSProperties}>
             <Papel className="fundo" />
             <div className="cn-jogo-j">
-              <AppTeste />
+              <AppTeste compacto={tam === 0} />
             </div>
             <button type="button" className="cn-tela" onClick={() => setCheio(true)}>
               <Icon nome="panel" tamanho={15} />
@@ -750,7 +756,17 @@ export function RodapeCinema({ release = null }: { release?: Release | null }) {
           </nav>
           <div className="cn-rod-b">
             <span>© 2026 Vinovim</span>
-            <a href="#inicio" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+            <a
+              href="#inicio"
+              onClick={(e) => {
+                e.preventDefault();
+                const l = (window as unknown as { __lenis?: { scrollTo: (n: number, o: { immediate: boolean; force: boolean }) => void } }).__lenis;
+                if (l) l.scrollTo(0, { immediate: true, force: true });
+                else window.scrollTo(0, 0);
+                history.replaceState(null, "", window.location.pathname);
+                window.dispatchEvent(new Event("vinovim-topo"));
+              }}
+            >
               {t("Voltar ao topo")}
               <i>
                 <Icon nome="arrowRight" tamanho={13} />
