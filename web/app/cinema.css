@@ -124,7 +124,7 @@
 .ct-b { --ry: 0deg; --rz: 0deg; --px: 8; --sx: -40; --sy: -80; --d: -4s; left: 5%; top: 25vh; width: 26%; z-index: 4; animation-delay: .4s; }
 .ct-c { --ry: -18deg; --rz: 4deg; --px: 24; --sx: 40; --sy: -60; --d: -1s; left: 60%; top: 52vh; width: 22%; z-index: 3; animation-delay: .7s; }
 .ct-d { --ry: -12deg; --rz: -3deg; --px: 30; --sx: 70; --sy: -20; --d: -5s; left: 36%; top: 66vh; width: 22%; z-index: 5; animation-delay: .85s; }
-@media (max-width: 960px) { .cn-hero h1 { white-space: normal; } .cn-hero { flex-direction: column; min-height: auto; padding-top: 110px; padding-bottom: 0; } .cn-hero-t { max-width: 560px; } .cn-hero-f { position: relative; width: 100%; height: 440px; margin-top: 30px; } .cn-gj { left: 4%; width: 92%; top: 0; } .ct-a, .ct-c, .ct-d { display: none; } .ct-b { left: 10%; top: 150px; width: 54%; } .cn-hero-t { align-items: center; text-align: center; } .cn-hero-t > p { max-width: 46ch; } }
+@media (max-width: 960px) { .cn-hero h1 { white-space: normal; } .cn-hero { flex-direction: column; min-height: auto; padding-top: 110px; padding-bottom: 0; } .cn-hero-t { max-width: 560px; } .cn-hero-f { position: relative; width: 100%; height: 440px; margin-top: 30px; } .cn-gj { left: 4%; width: 92%; top: 0; } .ct { display: none; } .cn-gj .janela.at .corpo { min-height: 330px; } .cn-hero-t { align-items: center; text-align: center; } .cn-hero-t > p { max-width: 46ch; } }
 
 
 /* palco sticky */
