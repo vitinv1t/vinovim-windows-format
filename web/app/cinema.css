@@ -375,3 +375,9 @@
   .ct-b { left: 10%; top: 5%; width: 78%; } .ct-a { left: 3%; top: 56%; width: 46%; } .ct-c { right: 3%; top: 47%; width: 46%; } .ct-d { display: none; }
   .cn-pil.g { height: 44px; font-size: 14.5px; }
 }
+@media (max-width: 700px) {
+  .cn-comp-n, .cn-comp-v { padding: 18px 12px; gap: 10px; }
+  .cn-comp-n > *, .cn-comp-v > * { width: 47%; }
+  .cn-comp li { font-size: 11px; padding: 8px 9px; gap: 7px; } .cn-comp li b { width: 19px; height: 19px; font-size: 10px; } .cn-comp-n p { font-size: 11px; }
+  .cn-comp-c { min-height: 400px; }
+}
