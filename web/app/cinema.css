@@ -431,3 +431,7 @@
 .janela.at .lat button.topo-lat { background: none; border: 0; font: inherit; cursor: pointer; text-align: left; border-radius: 10px; }
 .janela.at .lat button.topo-lat:hover { background: rgba(255,255,255,.06); color: #fff; }
 .janela.at .base-lat em { font-style: normal; }
+
+/* entradas ligadas ao scroll (Reveal): avançam e recuam com a roda */
+.rv { opacity: var(--r, 1); translate: 0 calc((1 - var(--r, 1)) * 60px); scale: calc(.95 + var(--r, 1) * .05); transform-origin: 50% 100%; will-change: opacity, translate, scale; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; translate: none; scale: none; } }
