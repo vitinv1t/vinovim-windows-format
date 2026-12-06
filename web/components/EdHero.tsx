@@ -103,6 +103,7 @@ export function EdHero({ release: inicial }: { release: Release | null }) {
             <Icon nome="arrowRight" tamanho={16} />
           </Ancora>
         </div>
+        <p className="ed-so">{t("Só para PCs com Windows 10 e 11 · x64 e ARM64")}</p>
       </div>
     </div>
     </div>

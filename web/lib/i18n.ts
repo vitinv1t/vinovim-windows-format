@@ -2,10 +2,10 @@ import { DICT } from "./traducoes";
 
 /** Idiomas disponíveis. O texto original do site é português de Portugal (pt-PT) e serve de chave. */
 export const IDIOMAS = [
-  { codigo: "pt-PT", nome: "Português (Portugal)", curto: "PT", html: "pt-PT", intl: "pt-PT" },
+  { codigo: "pt-PT", nome: "Português", curto: "PT", html: "pt-PT", intl: "pt-PT" },
   { codigo: "en", nome: "English", curto: "EN", html: "en", intl: "en-GB" },
   { codigo: "es", nome: "Español", curto: "ES", html: "es", intl: "es-ES" },
-  { codigo: "pt-BR", nome: "Português (Brasil)", curto: "BR", html: "pt-BR", intl: "pt-BR" },
+  { codigo: "pt-BR", nome: "Português do Brasil", curto: "BR", html: "pt-BR", intl: "pt-BR" },
 ] as const;
 
 export type Idioma = (typeof IDIOMAS)[number]["codigo"];
