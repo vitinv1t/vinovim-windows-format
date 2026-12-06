@@ -366,3 +366,12 @@
 .cn .cn-ajg .aj-cartao ol { color: rgba(255,255,255,.62); font-size: 14.5px; line-height: 1.6; padding: 0 0 22px 22px; }
 .cn .cn-ajg .aj-cartao li::marker { color: #4cc2ff; }
 @media (max-width: 860px) { .cn-ajg { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .cn-moldura-c { aspect-ratio: 1 / 1.08; }
+  .ct .jw-c { padding: 9px 10px 11px; } .ct h4 { font-size: 11px; margin-bottom: 6px; }
+  .ct .md li { font-size: 8px; padding: 5px 7px; gap: 5px; } .ct .md li b { display: none; } .ct .md ul { gap: 4px; }
+  .ct .mm-i { font-size: 8.5px; padding: 6px 8px; margin-bottom: 4px; } .ct .mi-f div { font-size: 9px; } .ct .jw-b { height: 24px; font-size: 9px; } .ct .jw-b i b { width: 22px; }
+  .ct .mc2 p { font-size: 8.5px; margin-bottom: 8px; } .ct .mc2-b span { font-size: 8.5px; padding: 6px 10px; }
+  .ct-b { left: 10%; top: 5%; width: 78%; } .ct-a { left: 3%; top: 56%; width: 46%; } .ct-c { right: 3%; top: 47%; width: 46%; } .ct-d { display: none; }
+  .cn-pil.g { height: 44px; font-size: 14.5px; }
+}
