@@ -232,7 +232,7 @@ export function Pagina({ release }: { release: Release | null }) {
               <span className="ed-n">IV</span>
               <Titulo className="ed-h" texto={t("Diagnóstico primeiro,")} em={t("confirmação depois.")} />
               <p className="ed-sub">
-                {t("Cria um ponto de restauro, mostra um registo em tempo real e só altera o disco depois de escrever FORMATAR. Há também um modo de teste que não altera nada.")}
+                {t("Cria um ponto de restauro, mostra um registo em tempo real e só altera o disco depois de confirmar. Há também um modo de teste que não altera nada.")}
               </p>
             </Reveal>
             <div className="diag">

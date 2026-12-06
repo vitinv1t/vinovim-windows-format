@@ -8,7 +8,7 @@ const PASSOS = [
   ["Descarregue o instalador", "Menos de 60 MB, sem pen-drive."],
   ["Abra e aceite o aviso do Windows", "A app pede administrador para mexer no disco."],
   ["Escolha o modo e a ISO", "A app descarrega a ISO oficial ou usa a que já tem."],
-  ["Escreva FORMATAR e deixe correr", "No fim, o Windows novo arranca sozinho."],
+  ["Confirme e deixe correr", "No fim, o Windows novo arranca sozinho."],
 ];
 
 /** Linha do tempo cujo fio se preenche com o scroll e acende cada ponto, como a dos lançamentos no vídeo. */

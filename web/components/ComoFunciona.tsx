@@ -114,7 +114,7 @@ export function ComoFunciona() {
           </div>
           <div>
             <Icon nome="shield" tamanho={16} />
-            {t("Nada é alterado sem escrever FORMATAR para confirmar.")}
+            {t("Nada é alterado sem a sua confirmação.")}
           </div>
         </div>
       </div>
