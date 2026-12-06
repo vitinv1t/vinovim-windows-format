@@ -69,8 +69,10 @@ function Pilula({ pergunta, acao, perigo, ao, desativado }: { pergunta: string; 
 }
 
 /** Versão de demonstração e jogável da janela da app: tudo funciona, mas nada toca no PC de quem visita. */
-export function AppTeste({ aoMudar }: { aoMudar?: () => void }) {
+export function AppTeste({ aoMudar, compacto = false }: { aoMudar?: () => void; compacto?: boolean }) {
   const t = useT();
+  const [recolhido, setRecolhido] = useState(compacto);
+  useEffect(() => setRecolhido(compacto), [compacto]);
   const [passo, setPasso] = useState(0);
   const [tick, setTick] = useState(0);
   const [modo, setModo] = useState(0);
@@ -129,7 +131,7 @@ export function AppTeste({ aoMudar }: { aoMudar?: () => void }) {
   };
 
   return (
-    <div className="janela at">
+    <div className={`janela at${recolhido ? " rec" : ""}`}>
       <div className="barra">
         <Logo tamanho={16} />
         Vinovim Windows Format
@@ -142,10 +144,10 @@ export function AppTeste({ aoMudar }: { aoMudar?: () => void }) {
 
       <div className="corpo">
         <div className="lat" role="tablist" aria-label={t("Passos da aplicação")}>
-          <div className="topo-lat" aria-hidden="true">
+          <button type="button" className="topo-lat at-rec" aria-pressed={recolhido} aria-label={recolhido ? t("Expandir") : t("Recolher")} onClick={() => setRecolhido((r) => !r)}>
             <Icon nome="panel" tamanho={16} />
-            {t("Recolher")}
-          </div>
+            <span className="n">{recolhido ? t("Expandir") : t("Recolher")}</span>
+          </button>
           <div className="sec" aria-hidden="true">{t("ASSISTENTE")}</div>
           {PASSOS.map((p, i) => (
             <button key={p.nome} role="tab" aria-selected={i === passo} className={`passo ${i === passo ? "on" : ""} ${i < passo ? "feito" : ""}`} onClick={() => ir(i)}>
@@ -156,7 +158,7 @@ export function AppTeste({ aoMudar }: { aoMudar?: () => void }) {
           ))}
           <div className="base-lat" aria-hidden="true">
             <small>{t("Versão {0}", "4.2.5")}</small>
-            <span><Icon nome="sliders" tamanho={15} />{t("Definições")}</span>
+            <span><Icon nome="sliders" tamanho={15} /><em className="n">{t("Definições")}</em></span>
           </div>
         </div>
 
