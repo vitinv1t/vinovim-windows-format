@@ -469,3 +469,13 @@
   .cn-ab .cn-stage { translate: none; scale: none; }
   .cn-ab .cn-hero-f { transform: none; }
 }
+
+/* diagnóstico: a janela sai para a esquerda no fim, como no vídeo */
+.cn-lin-t { opacity: calc(1 - clamp(0, (var(--k) - .8) * 5, 1)); }
+.cn-lin-v { translate: calc((1 - clamp(0, var(--k) * 3.2, 1)) * 38vw - clamp(0, (var(--k) - .78) * 4.5, 1) * 80vw) calc(var(--k) * -5vh); }
+/* ISO: quadro pequeno que cresce com o scroll */
+.cn-iso { --k: 0; height: 280vh; position: relative; }
+.cn-iso-i { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 90px 24px 30px; overflow: hidden; }
+.cn-iso .cn-cab { max-width: 760px; align-items: center; text-align: center; opacity: calc(1 - clamp(0, (var(--k) - .45) * 1.3, .75)); }
+.cn-iso .cn-quadro { width: min(920px, 92vw); max-height: 46svh; aspect-ratio: 16 / 8; scale: calc(.4 + clamp(0, var(--k) * 2.2, 1) * .6); transform-origin: 50% 0; border-radius: calc(26px * (1 - clamp(0, var(--k) * 1.6, 1) * .3)); }
+@media (max-width: 900px), (prefers-reduced-motion: reduce) { .cn-iso { height: auto; } .cn-iso-i { position: static; height: auto; padding: 80px 24px; } .cn-iso .cn-cab { opacity: 1; } .cn-iso .cn-quadro { scale: none; max-height: none; } .cn-lin-t { opacity: 1; } }

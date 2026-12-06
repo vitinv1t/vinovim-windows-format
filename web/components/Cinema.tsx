@@ -236,10 +236,12 @@ function LinhaDiag() {
 /* ───────── ISO ───────── */
 function LinhaIso() {
   const t = useT();
+  const ref = useRef<HTMLDivElement>(null);
+  useProgresso(ref);
   return (
-    <section className="cn-s cn-centro">
-      <div className="cn-w">
-        <Reveal className="cn-cab c">
+    <div ref={ref} className="cn-iso">
+      <div className="cn-iso-i">
+        <div className="cn-cab c">
           <Rotulo icone="disc" cor="ambar">{t("ISO oficial")}</Rotulo>
           <Palavras texto={t("Qualquer ISO oficial vira um instalador.")} />
           <p>{t("Descarregue a ISO da Microsoft dentro da app, ou arraste a que já tem. A app confirma que serve ao seu processador.")}</p>
@@ -248,15 +250,15 @@ function LinhaIso() {
             <li><Icon nome="upload" tamanho={14} />{t("Arraste, escolha ou cole uma ISO que já tenha")}</li>
             <li><Icon nome="cpu" tamanho={14} />{t("Confirma a arquitetura x64 ou ARM64")}</li>
           </ul>
-        </Reveal>
-        <Reveal className="cn-quadro">
+        </div>
+        <div className="cn-quadro" aria-hidden="true">
           <Papel className="fundo" />
           <JanelaWin titulo="Vinovim Windows Format" className="jw-m">
             <MiniIso pct={78} />
           </JanelaWin>
-        </Reveal>
+        </div>
       </div>
-    </section>
+    </div>
   );
 }
 
