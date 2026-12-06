@@ -1,19 +1,16 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { useIdioma } from "@/components/Idioma";
-import { Footer } from "@/components/Footer";
-import { EdTopo } from "@/components/EdTopo";
-import { Flor } from "@/components/Flor";
-import { LogoPilula } from "@/components/Icon";
-import { BotaoLuz } from "@/components/BotaoLuz";
+import { RodapeCinema, Topo } from "@/components/Cinema";
+import { Palavras, Rotulo } from "@/components/CinemaUI";
+import { Icon } from "@/components/Icon";
 import { AssistenteAjuda } from "@/components/AssistenteAjuda";
 import { Reveal } from "@/components/Reveal";
-import { Titulo } from "@/components/Titulo";
 import { ITENS, type L4 } from "@/lib/ajudaBase";
-import { rasgado } from "@/lib/rasgado";
 
-const TITULO: L4 = { "pt-PT": "Problemas comuns", en: "Common problems", es: "Problemas comunes", "pt-BR": "Problemas comuns" };
-const EM: L4 = { "pt-PT": "resolvidos num instante.", en: "solved in an instant.", es: "resueltos al instante.", "pt-BR": "resolvidos num instante." };
+const TITULO: L4 = { "pt-PT": "Problemas comuns resolvidos num instante.", en: "Common problems solved in an instant.", es: "Problemas comunes resueltos al instante.", "pt-BR": "Problemas comuns resolvidos num instante." };
+const ROTULO: L4 = { "pt-PT": "Ajuda inteligente", en: "Smart help", es: "Ayuda inteligente", "pt-BR": "Ajuda inteligente" };
 const INTRO: L4 = {
   "pt-PT": "Escreva ou fale com o assistente, ou abra um dos guias abaixo. Cada resposta diz-lhe o que fazer, passo a passo.",
   en: "Type or speak to the assistant, or open one of the guides below. Each answer tells you what to do, step by step.",
@@ -22,24 +19,29 @@ const INTRO: L4 = {
 };
 const PERGUNTAR: L4 = { "pt-PT": "Perguntar ao assistente", en: "Ask the assistant", es: "Preguntar al asistente", "pt-BR": "Perguntar ao assistente" };
 const GUIAS: L4 = { "pt-PT": "Guias passo a passo", en: "Step-by-step guides", es: "Guías paso a paso", "pt-BR": "Guias passo a passo" };
+const GUIAS_R: L4 = { "pt-PT": "Do erro à solução", en: "From error to solution", es: "Del error a la solución", "pt-BR": "Do erro à solução" };
 
 export function Ajuda() {
   const { idioma } = useIdioma();
+  const [entrou, setEntrou] = useState(false);
+  const raiz = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setEntrou(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
   return (
     <>
-      <EdTopo />
-      <main className="ajuda aj">
-        <section className="aj-hero">
-          <div className="ed-ceu" aria-hidden="true" />
-          <div className="ed-raios" aria-hidden="true" />
-          <Flor />
-          <div className="aj-hero-c">
-            <LogoPilula />
-            <h1>
-              {TITULO[idioma]} <em>{EM[idioma]}</em>
-            </h1>
+      <Topo />
+      <main className="cn ajuda aj">
+        <section ref={raiz} className={`cn-aj-h${entrou ? " entrou" : ""}`}>
+          <div className="cn-aj-halo" aria-hidden="true" />
+          <div className="cn-w cn-aj-t">
+            <Rotulo icone="terminal" cor="rosa">{ROTULO[idioma]}</Rotulo>
+            <h1>{TITULO[idioma]}</h1>
             <p>{INTRO[idioma]}</p>
-            <BotaoLuz
+            <button
+              type="button"
+              className="cn-btn cn-btn-p"
               onClick={() => {
                 const campo = document.querySelector<HTMLTextAreaElement>(".assist textarea");
                 campo?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -47,23 +49,33 @@ export function Ajuda() {
               }}
             >
               {PERGUNTAR[idioma]}
-            </BotaoLuz>
+              <Icon nome="arrowRight" tamanho={16} />
+            </button>
           </div>
         </section>
 
-        <section id="guias" className="ed-s ed-pap ed-rasga aj-corpo" style={{ clipPath: rasgado(41) }}>
-          <div className="wrap">
+        <section className="cn-s cn-aj-a">
+          <div className="cn-w">
             <Reveal className="aj-ass">
               <AssistenteAjuda />
             </Reveal>
-            <Titulo className="ed-h aj-h" texto={GUIAS[idioma]} />
-            <div className="aj-grade">
+          </div>
+        </section>
+
+        <section id="guias" className="cn-s cn-aj-g">
+          <div className="cn-w">
+            <div className="cn-cab">
+              <Rotulo icone="wrench" cor="ambar">{GUIAS_R[idioma]}</Rotulo>
+              <Palavras texto={GUIAS[idioma]} />
+            </div>
+            <div className="aj-grade cn-ajg">
               {ITENS.map((it, i) => (
                 <Reveal key={i} atraso={(i % 2) * 0.08}>
                   <details className="aj-cartao" open={i === 0}>
                     <summary>
                       <span>{String(i + 1).padStart(2, "0")}</span>
                       {it.p[idioma]}
+                      <Icon nome="plus" tamanho={18} />
                     </summary>
                     <ol>
                       {it.r.map((r, j) => (
@@ -77,7 +89,7 @@ export function Ajuda() {
           </div>
         </section>
       </main>
-      <Footer />
+      <RodapeCinema />
     </>
   );
 }

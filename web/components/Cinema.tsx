@@ -34,7 +34,7 @@ const CASOS = ["PC lento", "Vender o PC", "Windows corrompido", "Repor este PC f
 const ICONES_CASOS: NomeIcone[] = ["activity", "power", "wrench", "rotate", "hardDrive", "disc", "alert", "battery", "hardDrive", "cpu", "terminal", "layers"];
 
 /* ───────── topo ───────── */
-function Topo({ release }: { release: Release | null }) {
+export function Topo({ release = null }: { release?: Release | null }) {
   const t = useT();
   const [rolou, setRolou] = useState(false);
   const [ativa, setAtiva] = useState("inicio");
