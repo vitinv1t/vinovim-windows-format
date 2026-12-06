@@ -337,3 +337,32 @@
   .cn-pista { flex-wrap: wrap; width: auto; }
   .cn-desk, .dp, .cn-lin-v { transform: none !important; opacity: 1 !important; filter: none !important; translate: none !important; }
 }
+
+/* ───── página de Ajuda no mesmo estilo (o assistente em si não muda) ───── */
+.cn-btn-p { background: #fff; color: #000; border-color: #fff; font-weight: 600; }
+.cn-btn-p:hover { background: #e6edf7; }
+.cn-aj-h { position: relative; padding: 150px 0 40px; text-align: center; overflow: hidden; isolation: isolate; }
+.cn-aj-halo { position: absolute; inset: 0; z-index: -1; background: radial-gradient(55% 70% at 50% 0%, rgba(20,86,216,.4), transparent 70%); }
+.cn-aj-t { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.cn-aj-t > * { opacity: 0; transform: translateY(18px); }
+.entrou .cn-aj-t > * { animation: cn-pal-in .8s cubic-bezier(.22,1,.36,1) forwards; }
+.entrou .cn-aj-t > :nth-child(2) { animation-delay: .08s; } .entrou .cn-aj-t > :nth-child(3) { animation-delay: .18s; } .entrou .cn-aj-t > :nth-child(4) { animation-delay: .28s; }
+.cn-aj-t h1 { font-size: clamp(36px, 6vw, 86px); line-height: 1; letter-spacing: -.05em; max-width: 14ch; background: linear-gradient(180deg, #fff 35%, rgba(255,255,255,.6)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cn-aj-t p { max-width: 54ch; color: var(--cn-fr); font-size: clamp(15px, 1.4vw, 18px); line-height: 1.6; }
+.cn-aj-a { padding-top: 40px; padding-bottom: 20px; }
+.cn .aj-ass { margin-bottom: 0; }
+.cn .assist { margin-bottom: 0; }
+.cn .assist-card { border-radius: 30px; border: 1px solid var(--cn-bd2); background: linear-gradient(180deg, #0d0e12 0%, #07080b 100%); box-shadow: 0 60px 100px -50px rgba(20,86,216,.5); height: min(620px, 78vh); }
+.cn-aj-g .cn-cab { margin-bottom: 36px; }
+.cn-ajg { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.cn .cn-ajg .aj-cartao { background: var(--cn-card); border: 1px solid var(--cn-bd); border-radius: 22px; padding: 4px 22px; color: #f4f6fa; transition: border-color .3s, transform .4s cubic-bezier(.22,1,.36,1), background .3s; }
+.cn .cn-ajg .aj-cartao:hover { border-color: var(--cn-bd2); transform: translateY(-3px); box-shadow: none; }
+.cn .cn-ajg .aj-cartao[open] { border-color: rgba(76,194,255,.4); background: linear-gradient(180deg, rgba(20,86,216,.14), var(--cn-card) 60%); }
+.cn .cn-ajg .aj-cartao summary { font-family: var(--font-geist-sans), system-ui, sans-serif; font-size: clamp(15.5px, 1.4vw, 18px); font-weight: 500; letter-spacing: -.02em; color: #f4f6fa; padding: 20px 0; align-items: center; gap: 14px; }
+.cn .cn-ajg .aj-cartao[open] summary { color: #fff; }
+.cn .cn-ajg .aj-cartao summary span { font-family: var(--font-geist-mono), monospace; font-size: 12px; color: #4cc2ff; }
+.cn .cn-ajg .aj-cartao summary svg { margin-left: auto; flex: none; color: #ff8a3d; transition: transform .35s cubic-bezier(.22,1,.36,1); }
+.cn .cn-ajg .aj-cartao[open] summary svg { transform: rotate(45deg); }
+.cn .cn-ajg .aj-cartao ol { color: rgba(255,255,255,.62); font-size: 14.5px; line-height: 1.6; padding: 0 0 22px 22px; }
+.cn .cn-ajg .aj-cartao li::marker { color: #4cc2ff; }
+@media (max-width: 860px) { .cn-ajg { grid-template-columns: 1fr; } }
