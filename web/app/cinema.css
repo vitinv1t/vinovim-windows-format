@@ -131,10 +131,10 @@
 @media (max-width: 560px) { .cn-moldura-c { aspect-ratio: 4 / 5; } .ct-a { left: 2%; top: 44%; width: 44%; } .ct-b { left: 14%; top: 4%; width: 60%; } .ct-c { right: 2%; top: 30%; width: 44%; } .ct-d { display: none; } }
 
 /* palco sticky */
-.cn-palco { --k: 0; --e: clamp(0, calc(var(--k) * 2.4), 1); height: 240vh; position: relative; }
+.cn-palco { --k: 0; --e: clamp(0, calc(var(--k) * 2.4), 1); --z: clamp(0, calc((var(--k) - .45) * 2.2), 1); height: 320vh; position: relative; }
 .cn-palco-i { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 76px 20px 28px; overflow: hidden; }
-.cn-palco-h { font-size: clamp(26px, 4vw, 54px); line-height: 1.06; text-align: center; max-width: 26ch; opacity: calc(.25 + var(--e) * .75); translate: 0 calc((1 - var(--e)) * 30px); }
-.cn-desk { position: relative; width: min(1000px, 100%); aspect-ratio: 16 / 9.4; max-height: 60svh; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); transform-origin: 50% 0; transform: perspective(1800px) rotateX(calc((1 - var(--e)) * 24deg)) scale(calc(.74 + var(--e) * .26)); opacity: calc(.4 + var(--e) * .6); box-shadow: 0 60px 100px -40px rgba(20,86,216,.5); }
+.cn-palco-h { font-size: clamp(26px, 4vw, 54px); line-height: 1.06; text-align: center; max-width: 26ch; opacity: calc((.25 + var(--e) * .75) * (1 - var(--z))); translate: 0 calc((1 - var(--e)) * 30px - var(--z) * 40px); }
+.cn-desk { position: relative; width: min(1000px, 100%); aspect-ratio: 16 / 9.4; max-height: 60svh; border-radius: calc(22px * (1 - var(--z))); overflow: hidden; border: 1px solid rgba(255,255,255,.12); transform-origin: 50% 0; transform: perspective(1800px) rotateX(calc((1 - var(--e)) * 24deg)) scale(calc((.74 + var(--e) * .26) * (1 + var(--z) * .45))); opacity: calc(.4 + var(--e) * .6); box-shadow: 0 60px 100px -40px rgba(20,86,216,.5); }
 .cn-desk-p { position: absolute; inset: 6% 5% 12%; display: flex; align-items: center; justify-content: center; gap: 2.4%; }
 .dp { flex: 1; max-width: 31%; will-change: transform, filter; font-size: clamp(8px, 1.15vw, 13px); }
 .dp .jw-c { padding: 12px 13px 14px; } .dp h4 { font-size: 1.3em; } .dp .md li { padding: 5px 8px; font-size: .9em; } .dp small { font-size: .7em; }
