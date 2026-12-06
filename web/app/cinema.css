@@ -178,3 +178,5 @@
   .cn-fita > div { animation: none; }
   .cn-palco { height: auto; } .cn-palco-i { position: static; height: auto; padding: 80px 20px; } .cn-janela { transform: none; opacity: 1; max-height: none; }
 }
+.cn-ajuda > *, .cn-faq-w > *, .cn-rod > * { min-width: 0; }
+@media (max-width: 900px) { .cn-ajuda { padding: 24px 20px; border-radius: 26px; } .cn-ajuda .ad-chips { flex-wrap: wrap; margin-left: 0; } .cn-ajuda .ad-input span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
