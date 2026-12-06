@@ -188,7 +188,8 @@
 
 /* escolher o modo */
 .cn-jogo { display: grid; gap: 12px; }
-.cn-jogo-p { --r: 18px; --s: .6; position: relative; border-radius: 26px; overflow: hidden; aspect-ratio: 16 / 7.4; display: grid; place-items: center; border: 1px solid var(--cn-bd2); min-height: 360px; }
+.cn-jogo-p { --r: 18px; --s: .6; position: relative; border-radius: 26px; overflow: hidden; display: grid; place-items: center; border: 1px solid var(--cn-bd2); min-height: 560px; }
+.cn-jogo-j { width: min(var(--l, 760px), 92%); position: relative; z-index: 1; transition: width .5s cubic-bezier(.22,1,.36,1); margin: 40px 0 70px; filter: drop-shadow(0 calc(40px * var(--s)) calc(60px * var(--s)) rgba(0,0,0,calc(var(--s) * .85))); }
 .jw-j { width: min(420px, 82%); position: relative; z-index: 1; border-radius: var(--r); box-shadow: 0 calc(40px * var(--s)) calc(80px * var(--s)) calc(-10px * var(--s)) rgba(0,0,0,calc(var(--s) * .9)); transition: border-radius .2s, box-shadow .2s; }
 .jg h4 { font-size: 22px; } .jg p { font-size: 13px; line-height: 1.55; color: rgba(255,255,255,.62); margin-bottom: 14px; }
 .jg small { color: #4cc2ff; text-transform: none; letter-spacing: 0; font-size: 11.5px; }
@@ -381,3 +382,39 @@
   .cn-comp li { font-size: 11px; padding: 8px 9px; gap: 7px; } .cn-comp li b { width: 19px; height: 19px; font-size: 10px; } .cn-comp-n p { font-size: 11px; }
   .cn-comp-c { min-height: 400px; }
 }
+
+/* app jogável */
+.janela.at { max-width: 100%; border-radius: var(--r, 20px); }
+.janela.at .corpo { min-height: 380px; }
+.janela.at .lat .passo { cursor: pointer; }
+.at-opc { text-align: left; width: 100%; cursor: pointer; font: inherit; color: inherit; transition: border-color .2s, background .2s, transform .2s; }
+.at-opc:hover { border-color: rgba(76,194,255,.5); transform: translateY(-1px); }
+.at-zona { width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit; transition: border-color .2s, background .2s; }
+.at-zona:hover { border-color: #4cc2ff; background: rgba(76,194,255,.06); }
+.janela.at .rod .b { cursor: pointer; font: inherit; font-size: 12.5px; color: inherit; background: none; }
+.janela.at .rod .b.p { background: var(--ac); color: #fff; }
+.janela.at .rod .b.off, .janela.at .rod .b:disabled { opacity: .4; cursor: not-allowed; }
+.at-dica { margin: 18px 0 10px; font-size: 12.5px; color: var(--fraco); }
+.at-pils { display: flex; gap: 10px; flex-wrap: wrap; }
+.at-pil { position: relative; height: 44px; min-width: 150px; padding: 0 22px; border-radius: 999px; border: 0; background: #fff; color: #000; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: width .4s cubic-bezier(.22,1,.36,1), min-width .4s cubic-bezier(.22,1,.36,1), background .3s, color .3s, transform .2s; }
+.at-pil.perigo { background: rgba(255,70,70,.14); color: #ff9a9a; border: 1px solid rgba(255,90,90,.45); }
+.at-pil.carregar { min-width: 44px; width: 44px; padding: 0; }
+.at-pil.armado { background: #1fb86a; color: #fff; }
+.at-pil.perigo.armado { background: #e5484d; color: #fff; border-color: #e5484d; }
+.at-pil:active { transform: scale(.97); }
+.at-pil .gira { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(0,0,0,.2); border-top-color: currentColor; animation: at-gira .7s linear infinite; }
+@keyframes at-gira { to { transform: rotate(360deg); } }
+@media (max-width: 800px) { .cn-jogo-p { min-height: 0; padding: 20px 0 64px; } .cn-jogo-j { margin: 0; width: 94%; } .janela.at .cont { padding: 18px; } .janela.at .cont h4 { font-size: 20px; } }
+/* dentro dos cartões do fluxo: o ecrã anima quando o passo fica ativo */
+.cn-pista li.on .mi-bar i { animation: cn-enche 2.4s ease-out both; }
+.cn-pista li:not(.on) .mi-bar i { width: 8% !important; }
+@keyframes cn-enche { from { width: 8%; } to { width: 82%; } }
+.cn-pista li.on .md li .ck { animation: cn-visto .4s both; } .cn-pista li.on .md li:nth-child(2) .ck { animation-delay: .35s; } .cn-pista li.on .md li:nth-child(3) .ck { animation-delay: .7s; } .cn-pista li.on .md li:nth-child(4) .ck { animation-delay: 1.05s; }
+@keyframes cn-visto { from { background: transparent; color: transparent; border-color: rgba(255,255,255,.2); } to { background: #1fb86a; color: #fff; border-color: #1fb86a; } }
+.cn-pista li:not(.on) .md li .ck { background: transparent; color: transparent; border-color: rgba(255,255,255,.2); }
+.cn-pista li.on .mm-i:nth-of-type(2) { animation: cn-sel 3.2s ease-in-out infinite; }
+@keyframes cn-sel { 0%,40% { border-color: rgba(255,255,255,.09); } 55%,100% { border-color: #4cc2ff; background: rgba(76,194,255,.12); } }
+.cn-pista li.on .ok-g svg { animation: cn-pop .6s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes cn-pop { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+.cn-pista li.on .mc2-b .p1 { animation: cn-pul 1.8s ease-in-out infinite; }
+@keyframes cn-pul { 50% { box-shadow: 0 0 0 6px rgba(255,255,255,.18); } }
