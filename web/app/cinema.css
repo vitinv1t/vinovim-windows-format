@@ -53,7 +53,7 @@
 /* palco da app, ligado ao scroll */
 .cn-palco { --k: 0; --e: clamp(0, calc(var(--k) * 2.2), 1); height: 230vh; position: relative; }
 .cn-palco-i { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 70px 20px 24px; overflow: hidden; }
-.cn-palco-h { font-size: clamp(28px, 4.6vw, 64px); line-height: 1.04; text-align: center; max-width: 16ch; opacity: calc(.3 + var(--e) * .7); translate: 0 calc((1 - var(--e)) * 24px); }
+.cn-palco-h { font-size: clamp(28px, 4.6vw, 64px); line-height: 1.04; text-align: center; max-width: 22ch; opacity: calc(.3 + var(--e) * .7); translate: 0 calc((1 - var(--e)) * 24px); }
 .cn-janela { width: min(1040px, 100%); transform-origin: 50% 0; transform: perspective(1800px) rotateX(calc((1 - var(--e)) * 26deg)) scale(calc(.72 + var(--e) * .28)); opacity: calc(.45 + var(--e) * .55); filter: drop-shadow(0 60px 80px rgba(20,86,216,.35)); will-change: transform; max-height: 62svh; overflow: hidden; border-radius: 30px; }
 .cn-janela .janela { min-height: 0; }
 
@@ -101,11 +101,11 @@
 /* bento */
 .cn-bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
 .cn-b { grid-column: span 2; display: flex; flex-direction: column; gap: 12px; padding: 26px; border-radius: 24px; background: var(--cn-card); border: 1px solid var(--cn-bd); position: relative; overflow: hidden; }
-.cn-b0, .cn-b3 { grid-column: span 3; }
+.cn-b0, .cn-b3 { grid-column: span 4; } .cn-b4, .cn-b5 { grid-column: span 3; }
 .cn-b::after { content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(closest-side, rgba(76,194,255,.14), transparent); pointer-events: none; }
 .cn-b h3 { font-size: 21px; margin-top: 12px; }
 .cn-b p { margin: 0; font-size: 14.5px; line-height: 1.6; color: rgba(255,255,255,.58); max-width: 46ch; }
-@media (max-width: 900px) { .cn-bento { grid-template-columns: 1fr 1fr; } .cn-b, .cn-b0, .cn-b3 { grid-column: span 1; } }
+@media (max-width: 900px) { .cn-bento { grid-template-columns: 1fr 1fr; } .cn-b, .cn-b0, .cn-b3, .cn-b4, .cn-b5 { grid-column: span 1; } }
 @media (max-width: 600px) { .cn-bento { grid-template-columns: 1fr; } }
 
 /* funcionalidades */
