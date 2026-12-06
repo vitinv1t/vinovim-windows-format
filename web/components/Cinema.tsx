@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { AppPreview } from "./AppPreview";
+import { AppTeste } from "./AppTeste";
 import { ComoFunciona } from "./ComoFunciona";
 import { DownloadButton } from "./DownloadButton";
 import { Icon, Logo, type NomeIcone } from "./Icon";
@@ -9,7 +9,7 @@ import { SeletorIdioma, useIdioma, useT } from "./Idioma";
 import { Reveal } from "./Reveal";
 import { useRelease } from "./useRelease";
 import { JanelaWin, MiniConf, MiniDiag, MiniIso, MiniModo, Palavras, Papel, Rotulo, useEcraCheio, useProgresso } from "./CinemaUI";
-import { APP, MODOS, PERGUNTAS, VERIFICA } from "@/lib/conteudo";
+import { APP, PERGUNTAS, VERIFICA } from "@/lib/conteudo";
 import { procurar, SEM_RESPOSTA } from "@/lib/ajudaBase";
 import { EM_BREVE } from "@/lib/config";
 import type { Release } from "@/lib/release";
@@ -334,52 +334,30 @@ function Comparar() {
   );
 }
 
-/* ───────── parque de jogos: escolher o modo ───────── */
+/* ───────── experimente a app: janela jogável com controlos, como no vídeo ───────── */
 function Jogo() {
   const t = useT();
-  const [modo, setModo] = useState(0);
+  const [tam, setTam] = useState(1);
   const [raio, setRaio] = useState(18);
   const [sombra, setSombra] = useState(60);
   const [cheio, setCheio] = useEcraCheio();
-  const m = MODOS[modo];
-  const janela = (
-    <JanelaWin titulo={t(m.nome)} className="jw-j">
-      <div className="jg">
-        <small>{t(m.tag)}</small>
-        <h4>{t(m.nome)}</h4>
-        <p>{t(m.oQue)}</p>
-        <dl>
-          {[
-            [t("Apaga"), t(m.apaga), m.nivel[0]],
-            [t("Reinicia"), t(m.reinicia), m.nivel[1]],
-            [t("Precisa de ISO"), t(m.iso), m.nivel[2]],
-          ].map(([k, v, n]) => (
-            <div key={String(k)}>
-              <dt>{k}</dt>
-              <dd>
-                <i className={`n${n}`} aria-hidden="true" />
-                {v}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </JanelaWin>
-  );
+  const larg = ["520px", "760px", "980px"][tam];
   return (
-    <section className="cn-s">
+    <section className="cn-s" id="experimente">
       <div className="cn-w">
         <div className="cn-cab-d">
           <div className="cn-cab">
-            <Rotulo icone="sliders" cor="azul">{t("Escolha o modo")}</Rotulo>
-            <Palavras texto={t("Experimente os três modos.")} />
+            <Rotulo icone="sliders" cor="azul">{t("Experimente a app")}</Rotulo>
+            <Palavras texto={t("Teste a app aqui mesmo.")} />
           </div>
-          <p>{t("Mude o modo e veja o que a app apaga, o que reinicia e se precisa de ISO. Depois do diagnóstico, a app recomenda o certo.")}</p>
+          <p>{t("É uma versão de demonstração da janela real: avance pelos 4 passos, escolha o modo, descarregue a ISO e confirme. Nada é alterado no seu PC.")}</p>
         </div>
         <Reveal className="cn-jogo">
-          <div className="cn-jogo-p" style={{ ["--r" as string]: `${raio}px`, ["--s" as string]: sombra / 100 } as CSSProperties}>
+          <div className="cn-jogo-p" style={{ ["--r" as string]: `${raio}px`, ["--s" as string]: sombra / 100, ["--l" as string]: larg } as CSSProperties}>
             <Papel className="fundo" />
-            {janela}
+            <div className="cn-jogo-j">
+              <AppTeste />
+            </div>
             <button type="button" className="cn-tela" onClick={() => setCheio(true)}>
               <Icon nome="panel" tamanho={15} />
               {t("Ver em ecrã inteiro")}
@@ -404,12 +382,12 @@ function Jogo() {
             </label>
             <div className="seg-w">
               <span>
-                <Icon nome="layers" tamanho={14} />
-                {t("Modo")}
+                <Icon nome="panel" tamanho={14} />
+                {t("Tamanho da janela")}
               </span>
               <div role="tablist" className="seg">
-                {["Formatar", "Reinstalar", "Reparar"].map((x, i) => (
-                  <button key={x} role="tab" aria-selected={i === modo} className={i === modo ? "on" : ""} onClick={() => setModo(i)}>
+                {["Compacta", "Normal", "Larga"].map((x, i) => (
+                  <button key={x} role="tab" aria-selected={i === tam} className={i === tam ? "on" : ""} onClick={() => setTam(i)}>
                     {t(x)}
                   </button>
                 ))}
@@ -418,7 +396,7 @@ function Jogo() {
           </div>
           <p className="cn-pilnota">
             <Icon nome="check" tamanho={13} />
-            {t("Estes três modos estão todos incluídos na app.")}
+            {t("O tamanho, o arredondamento e a sombra são só para brincar. A app real tem estes 4 passos.")}
           </p>
         </Reveal>
       </div>
@@ -428,7 +406,7 @@ function Jogo() {
             <Icon nome="plus" tamanho={18} />
           </button>
           <div className="cn-sobre-j" onClick={(e) => e.stopPropagation()}>
-            <AppPreview />
+            <AppTeste />
           </div>
           <p>
             <kbd>Esc</kbd> {t("para sair")}
