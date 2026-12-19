@@ -180,3 +180,25 @@ body:has(.edition-site) .edition-art{background:var(--paper)}
  .vw .vw-foot :is(nav,div){padding-left:12px}
  .vw .vw-foot p{font-size:13px}
 }
+
+body:has(.v-theme[aria-pressed=true]) .assist{
+ --input-ink:#212a42;--input-edge:#cbd4e4;--input-paper:#f6f8fc
+}
+body:has(.v-theme[aria-pressed=true]) .assist .vb .pb{
+ background:var(--input-paper);color:var(--input-ink);border:1px solid var(--input-edge);box-shadow:none;border-radius:17px
+}
+body:has(.v-theme[aria-pressed=true]) .assist .vb .pb:focus-within{
+ background:#fff;border-color:#3372ed;box-shadow:0 0 0 3px #2468ff1a
+}
+body:has(.v-theme[aria-pressed=true]) .assist .vb .pb :is(.campo,textarea,.mic,.legenda,.vcancel){
+ background:transparent;color:var(--input-ink);caret-color:#175ee9
+}
+body:has(.v-theme[aria-pressed=true]) .assist .vb .pb textarea::placeholder{color:#576580;opacity:1}
+body:has(.v-theme[aria-pressed=true]) .assist .vb .pb .mic:hover{background:#e2edff;color:#154cb4}
+body:has(.v-theme[aria-pressed=true]) .assist .pb .fold-send{color:white;opacity:1}
+body:has(.v-theme[aria-pressed=true]) .assist .pb .fold-send__surface{background:#185ee6}
+body:has(.v-theme[aria-pressed=true]) .assist .pb .fold-send:disabled{color:#52627d;opacity:1}
+body:has(.v-theme[aria-pressed=true]) .assist .pb .fold-send:disabled .fold-send__surface{background:#e4eaf4}
+body:has(.v-theme[aria-pressed=true]) .assist .assist-nota,.vw .vw-help .assist .assist-nota{
+ display:block;background:transparent;color:var(--muted,#56617a);font-size:12px;line-height:1.55;max-width:90ch;margin:14px auto 0;text-align:center;opacity:1
+}
