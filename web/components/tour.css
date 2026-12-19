@@ -1,7 +1,7 @@
 /* Windows product tour */
 .vw{--paper:#f4f4f2;--ink:#25273a;--line:#282c4625;--blue:#195bf2;--pad:clamp(22px,6.6vw,142px);background:var(--paper);color:var(--ink);overflow:clip;line-height:1.35}
 .vw-dark{--line:#ffffff2e;--ink:#f3f5ff;background:#35374c;color:var(--ink)}
-.vw :is([id],details){scroll-margin-top:100px}
+.vw :is([id],details){scroll-margin-top:18px}
 .vw :is(.vw-block,.vw-grid,.vw-foot){position:relative;padding-inline:var(--pad);border-bottom:1px solid var(--line)}
 .vw :is(.vw-block,.vw-grid)::before,.vw :is(.vw-block,.vw-grid)::after{content:"";position:absolute;bottom:-4px;left:2%;width:7px;height:7px;background:currentColor;opacity:.5;clip-path:polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%)}
 .vw :is(.vw-block,.vw-grid)::after{left:auto;right:2%}
@@ -104,3 +104,8 @@
 .vw-grid.four article{overflow-wrap:anywhere}
 .vw .vw-dark .vw-diff div{overflow-wrap:anywhere}
 .vw-rain>div:nth-child(17n) span{filter:none;opacity:1}
+
+.vw footer.vw-line .vw-foot nav{display:block;width:auto;color:inherit}
+.vw footer.vw-line .vw-foot nav a{color:inherit;opacity:1;line-height:1.55;padding:0}
+.vw footer.vw-line .vw-foot nav a:hover{color:var(--blue)}
+.vw footer.vw-line .vw-foot small{margin-bottom:20px}
