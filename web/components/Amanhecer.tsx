@@ -18,6 +18,6 @@ export function Amanhecer(){
     <span>ISO</span>
    </div>
   </div>
-  <div className="edition-index">{["Windows 10","Windows 11","x64","ARM64","ISO","UEFI","BitLocker","Wi-Fi"].map(label=><span key={label}>{label}</span>)}</div>
+  <div className="edition-index">{["Windows 10","Windows 11","x64","ARM64","ISO","UEFI","BitLocker","Wi-Fi","Intel","AMD","Snapdragon","NTFS","GPT","SSD","HDD","Windows RE"].map(label=><span key={label}>{label}</span>)}</div>
  </section>;
 }

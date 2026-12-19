@@ -2,20 +2,19 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import PillNav from "./PillNav";
-import { BarTheme, SpecularButton } from "./VinovimUI";
+import { BarTheme } from "./VinovimUI";
 import dynamic from "next/dynamic";
 const AssistenteAjuda=dynamic(()=>import("./AssistenteAjuda").then(m=>m.AssistenteAjuda));
 import { Amanhecer } from "./Amanhecer";
 import { AppTeste } from "./AppTeste";
-import { ComoFunciona } from "./ComoFunciona";
+import "./tour.css";
 import { DownloadButton } from "./DownloadButton";
 import { Icon, Logo, type NomeIcone } from "./Icon";
 import { SeletorIdioma, useIdioma, useT } from "./Idioma";
 import { Reveal } from "./Reveal";
 import { useRelease } from "./useRelease";
-import { JanelaWin, MiniConf, MiniDiag, MiniIso, MiniModo, Palavras, Papel, Rotulo, useEcraCheio, useProgresso } from "./CinemaUI";
-import { APP, PERGUNTAS, VERIFICA } from "@/lib/conteudo";
-import { procurar, SEM_RESPOSTA } from "@/lib/ajudaBase";
+import { Palavras, Papel, Rotulo, useEcraCheio } from "./CinemaUI";
+import { PERGUNTAS } from "@/lib/conteudo";
 import { EM_BREVE } from "@/lib/config";
 import type { Release } from "@/lib/release";
 
@@ -37,10 +36,6 @@ const FLUXO: { n: string; icone: NomeIcone; titulo: string; texto: string }[] = 
   { n: "05", icone: "check", titulo: "Concluído", texto: "O Windows novo arranca sozinho e a partição temporária desaparece." },
 ];
 
-const CASOS = ["PC lento", "Vender o PC", "Windows corrompido", "Repor este PC falha", "Sem pen-drive", "Reinstalar o Windows", "Ecrã azul", "Arranque lento", "Disco cheio", "Trocar de disco", "Sem BIOS", "Windows 10 e 11"];
-const ICONES_CASOS: NomeIcone[] = ["activity", "power", "wrench", "rotate", "hardDrive", "disc", "alert", "battery", "hardDrive", "cpu", "terminal", "layers"];
-
-/* ───────── topo ───────── */
 export function Topo({ release = null }: { release?: Release | null }) {
   const t = useT();
   const {idioma}=useIdioma();
@@ -57,8 +52,8 @@ export function Topo({ release = null }: { release?: Release | null }) {
     const update=()=>{
       frame=0;
       const anchor=Math.min(180,innerHeight*.28);
-      let current="inicio";
-      for(const section of sections)if(section.getBoundingClientRect().top<=anchor)current=section.id;
+      let current="inicio", nearest=-Infinity;
+      for(const section of sections){const top=section.getBoundingClientRect().top;if(top<=anchor && top>nearest){current=section.id;nearest=top}}
       setAtiva(current);
     };
     const scroll=()=>{if(!frame)frame=requestAnimationFrame(update)};
@@ -92,139 +87,6 @@ function PilulaAcao({ release, grande = false, escuro = false }: { release: Rele
 }
 
 /* ───────── hero ───────── */
-function LinhaDiag() {
-  const t = useT();
-  const ref = useRef<HTMLDivElement>(null);
-  const [n, setN] = useState(0);
-  useProgresso(ref, (k) => setN(Math.min(6, Math.floor(k * 7.4))));
-  return (
-    <div ref={ref} className="cn-lin" id="funcionalidades">
-      <div className="cn-lin-i cn-w">
-        <div className="cn-lin-t">
-          <Rotulo icone="activity" cor="azul">{t("Diagnóstico real")}</Rotulo>
-          <Palavras texto={t("Veja o estado do PC antes de tocar em nada.")} />
-          <p>{t("Espaço, energia, ativação, BitLocker e saúde do disco são verificados primeiro. Se algo não estiver bem, a app avisa e explica o que fazer.")}</p>
-          <a className="cn-btn" href="#como-funciona">
-            {t("Ver como funciona")}
-            
-          </a>
-        </div>
-        <div className="cn-lin-v">
-          <JanelaWin titulo="Vinovim Windows Format" className="jw-g">
-            <MiniDiag ate={n} grande />
-          </JanelaWin>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ───────── ISO ───────── */
-function LinhaIso() {
-  const t = useT();
-  const ref = useRef<HTMLDivElement>(null);
-  useProgresso(ref);
-  return (
-    <div ref={ref} className="cn-iso">
-      <div className="cn-iso-i">
-        <div className="cn-cab c">
-          <Rotulo icone="disc" cor="ambar">{t("ISO oficial")}</Rotulo>
-          <Palavras texto={t("Qualquer ISO oficial vira um instalador.")} />
-          <p>{t("Descarregue a ISO da Microsoft dentro da app, ou arraste a que já tem. A app confirma que serve ao seu processador.")}</p>
-          <ul className="cn-linhas">
-            <li>{t("Descarregue a ISO oficial dentro da app")}</li>
-            <li>{t("Arraste, escolha ou cole uma ISO que já tenha")}</li>
-            <li>{t("Confirma a arquitetura x64 ou ARM64")}</li>
-          </ul>
-        </div>
-        <div className="cn-quadro" aria-hidden="true">
-          <Papel className="fundo" />
-          <JanelaWin titulo="Vinovim Windows Format" className="jw-m">
-            <MiniIso pct={78} />
-          </JanelaWin>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ───────── comparação com puxador ───────── */
-function Comparar() {
-  const t = useT();
-  const [c, setC] = useState(52);
-  const caixa = useRef<HTMLDivElement>(null);
-  const arrastar = (e: React.PointerEvent) => {
-    const el = caixa.current;
-    if (!el) return;
-    const mover = (ev: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      setC(Math.min(96, Math.max(4, ((ev.clientX - r.left) / r.width) * 100)));
-    };
-    mover(e.nativeEvent);
-    const parar = () => {
-      window.removeEventListener("pointermove", mover);
-      window.removeEventListener("pointerup", parar);
-    };
-    window.addEventListener("pointermove", mover);
-    window.addEventListener("pointerup", parar);
-  };
-  const velho = ["Descarregar uma ferramenta de criação", "Encontrar um pen-drive vazio", "Gravar a ISO no pen-drive", "Entrar na BIOS e mudar o arranque", "Instalar o Windows"];
-  const novo = ["Diagnóstico", "Modo", "Imagem ISO", "Confirmação"];
-  return (
-    <section className="cn-s">
-      <div className="cn-w">
-        <Reveal className="cn-cab">
-          <Rotulo icone="layers" cor="verde">{t("Com pen-drive vs com o Vinovim")}</Rotulo>
-          <Palavras texto={t("Menos passos. Nenhum pen-drive.")} />
-        </Reveal>
-        <Reveal className="cn-comp" atraso={0.05}>
-          <div ref={caixa} className="cn-comp-c" style={{ ["--c" as string]: `${c}%` } as CSSProperties} onPointerDown={arrastar}>
-            <div className="cn-comp-n">
-              <span className="cn-etq r">{t("Com o Vinovim")}</span>
-              <ol>
-                {novo.map((x, i) => (
-                  <li key={x}>
-                    <b>{i + 1}</b>
-                    {t(x)}
-                  </li>
-                ))}
-              </ol>
-              <p>{t("A app trata do resto, sem pen-drive e sem BIOS.")}</p>
-            </div>
-            <div className="cn-comp-v">
-              <span className="cn-etq">{t("Com pen-drive")}</span>
-              <ol>
-                {velho.map((x, i) => (
-                  <li key={x}>
-                    <b>{i + 1}</b>
-                    {t(x)}
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div className="cn-puxa" aria-hidden="true">
-              <i>
-                
-              </i>
-            </div>
-            <input
-              className="cn-range"
-              type="range"
-              min={4}
-              max={96}
-              value={Math.round(c)}
-              onChange={(e) => setC(Number(e.target.value))}
-              aria-label={t("Comparar com pen-drive e com o Vinovim")}
-              onPointerDown={(e) => e.stopPropagation()}
-            />
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── experimente a app: janela jogável com controlos, como no vídeo ───────── */
 function Jogo() {
   const t = useT();
   const [tam, setTam] = useState(1);
@@ -308,123 +170,6 @@ function Jogo() {
 }
 
 /* ───────── fluxo horizontal preso ao scroll ───────── */
-function Fluxo() {
-  const t = useT();
-  const ref = useRef<HTMLDivElement>(null);
-  const pista = useRef<HTMLOListElement>(null);
-  const [ativo, setAtivo] = useState(0);
-  useProgresso(ref, (k) => {
-    const p = pista.current;
-    if (p) {
-      const vw = p.parentElement!.clientWidth;
-      const max = Math.max(0, p.scrollWidth - vw);
-      const dx = k * max;
-      p.style.transform = `translate3d(${-dx.toFixed(1)}px,0,0)`;
-      const li = Array.from(p.children) as HTMLElement[];
-      const foco = vw * (0.22 + 0.58 * k);
-      let melhor = 0;
-      let dist = Infinity;
-      li.forEach((c, i) => {
-        const d = Math.abs(c.offsetLeft - dx + c.offsetWidth / 2 - foco);
-        if (d < dist) { dist = d; melhor = i; }
-      });
-      setAtivo(melhor);
-    }
-  });
-  const visuais = [<MiniDiag key="d" ate={4} />, <MiniModo key="m" ativo={ativo === 1 ? 0 : 0} />, <MiniIso key="i" pct={82} />, <MiniConf key="c" />, <div key="o" className="ok-g"><Icon nome="check" tamanho={40} /><b>{t("Concluído")}</b></div>];
-  return (
-    <div id="como-funciona" ref={ref} className="cn-fluxo">
-      <div className="cn-fluxo-i">
-        <div className="cn-w cn-cab-d">
-          <div className="cn-cab">
-            <Rotulo icone="rotate" cor="ambar">{t("Como funciona")}</Rotulo>
-            <h2>{t("Diagnóstico. Modo. ISO. Confirmar. Concluir.")}</h2>
-          </div>
-          <p>{t("Do primeiro clique ao Windows novo, tudo acontece numa só app. Continue a deslizar para percorrer os passos.")}</p>
-        </div>
-        <div className="cn-pista-c">
-          <ol ref={pista} className="cn-pista">
-            {FLUXO.map((p, i) => (
-              <li key={p.n} className={i === ativo ? "on" : ""}>
-                <div className="cn-f-t">
-                  <b>{p.n}</b>
-                  <Icon nome={p.icone} tamanho={18} />
-                </div>
-                <div className="cn-f-v" aria-hidden="true">{visuais[i]}</div>
-                <h3>{t(p.titulo)}</h3>
-                <p>{t(p.texto)}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="cn-fluxo-p" aria-hidden="true">
-          {FLUXO.map((p, i) => (
-            <i key={p.n} className={i <= ativo ? "on" : ""} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ───────── explicação visual do disco ───────── */
-function Disco() {
-  const t = useT();
-  return (
-    <section className="cn-s cn-disco">
-      <div className="cn-w">
-        <Reveal className="cn-cab">
-          <Rotulo icone="hardDrive" cor="ciano">{t("Por baixo do capô")}</Rotulo>
-          <Palavras texto={t("O pen-drive passa a ser uma partição.")} />
-          <p>{t("Em vez de copiar o instalador para um pen-drive, a app guarda-o numa pequena partição do próprio disco e diz ao Windows para arrancar por ela uma única vez.")}</p>
-        </Reveal>
-        <div className="cn-como">
-          <ComoFunciona />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── bento ───────── */
-function Bento() {
-  const t = useT();
-  const cores = VERIFICA.map(()=>"#91b9ec");
-  return (
-    <section className="cn-s">
-      <div className="cn-w">
-        <Reveal className="cn-cab">
-          <Rotulo icone="shield" cor="verde">{t("Segurança")}</Rotulo>
-          <Palavras texto={t("Diagnóstico primeiro, confirmação depois.")} />
-          <p>{t("Cria um ponto de restauro, mostra um registo em tempo real e só altera o disco depois de confirmar. Há também um modo de teste que não altera nada.")}</p>
-        </Reveal>
-        <div className="cn-bento">
-          {VERIFICA.map((v, i) => (
-            <Reveal key={v.titulo} className={`cn-b cn-b${i}`} atraso={(i % 3) * 0.07}>
-              <span className="cn-k" style={{ color: cores[i] }}>
-                {String(i + 1).padStart(2, "0")} <i style={{ background: cores[i] }} />
-              </span>
-              <h3>{t(v.titulo)}</h3>
-              <p>{t(v.texto)}</p>
-              
-            </Reveal>
-          ))}
-        </div>
-        <div className="cn-fn">
-          {APP.map(([titulo, texto], i) => (
-            <Reveal key={titulo} className="cn-f" atraso={(i % 4) * 0.06}>
-              <span>{String(i + 1).padStart(2, "0")}</span>
-              <h3>{t(titulo)}</h3>
-              <p>{t(texto)}</p>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── assistente a sério, com a mesma base da página de Ajuda ───────── */
 function LazyHelp(){
  const ref=useRef<HTMLDivElement>(null);
  const [ready,setReady]=useState(false);
@@ -434,123 +179,6 @@ function LazyHelp(){
  },[]);
  return <div ref={ref} style={{minHeight:470}}>{ready&&<AssistenteAjuda/>}</div>
 }
-function AjudaViva(){
- const t=useT();
- return <section id="ajuda" className="cn-s">
-  <div className="cn-w">
-   <div className="cn-cab-d">
-    <div className="cn-cab"><Rotulo icone="panel">{t("Assistente Vinovim")}</Rotulo>
-    <Palavras texto={t("Pergunte. Receba a resposta.")}/></div>
-    <SpecularButton onClick={()=>window.location.assign("/ajuda")}>{t("Abrir a Ajuda")}</SpecularButton>
-   </div>
-   <LazyHelp/>
-  </div>
- </section>
-}
-
-function Versoes({ release }: { release: Release | null }) {
-  const t = useT();
-  const planos = [
-    { nome: "Windows x64", sub: "Intel e AMD", itens: ["Windows 10 e 11", "Formatar, reinstalar e reparar", "ISO oficial dentro da app", "Cópia de segurança de drivers e Wi-Fi"] },
-    { nome: "Windows ARM64", sub: "Snapdragon e outros ARM", itens: ["Windows 11 ARM", "Formatar, reinstalar e reparar", "ISO oficial dentro da app", "Cópia de segurança de drivers e Wi-Fi"] },
-  ];
-  return (
-    <section id="versoes" className="cn-s">
-      <div className="cn-w">
-        <Reveal className="cn-cab c">
-          <Rotulo icone="download" cor="azul">{t("Disponibilidade")}</Rotulo>
-          <Palavras texto={t("Escolha a versão do seu PC.")} />
-          <p>{EM_BREVE ? t("Estamos a acabar os últimos detalhes. A primeira versão pública chega muito em breve.") : t("Menos de 60 MB, sem pen-drive.")}</p>
-        </Reveal>
-        <div className="cn-planos">
-          {planos.map((p, i) => (
-            <Reveal key={p.nome} className="cn-plano" atraso={i * 0.1}>
-              <h3>{t(p.nome)}</h3>
-              <small>{t(p.sub)}</small>
-              <ul>
-                {p.itens.map((x) => (
-                  <li key={x}>
-                    
-                    {t(x)}
-                  </li>
-                ))}
-              </ul>
-              <PilulaAcao release={release} grande />
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── fita ───────── */
-function Fita() {
-  const t = useT();
-  return (
-    <section className="cn-s cn-fita-s">
-      <div className="cn-w">
-        <div className="cn-cab-d">
-          <div className="cn-cab">
-            <Rotulo icone="activity" cor="ciano">{t("Para cada caso")}</Rotulo>
-            <Palavras texto={t("Onde o Windows precisa de ajuda, o Vinovim serve.")} />
-          </div>
-          <p>{t("De um PC lento a um Repor este PC que falha, a mesma app trata de tudo, em português e noutros três idiomas.")}</p>
-        </div>
-      </div>
-      <div className="cn-fitas" aria-hidden="true">
-        {[0, 1].map((linha) => (
-          <div key={linha} className={`fita-l l${linha}`}>
-            {[0, 1].map((k) => (
-              <ul key={k}>
-                {(linha ? [...CASOS].reverse() : CASOS).map((c, i) => (
-                  <li key={c}>
-                    <Icon nome={ICONES_CASOS[(i + linha * 3) % ICONES_CASOS.length]} tamanho={14} />
-                    {t(c)}
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/* ───────── perguntas ───────── */
-function Perguntas() {
-  const t = useT();
-  return (
-    <section id="perguntas" className="cn-s">
-      <div className="cn-w cn-faq-w">
-        <div className="cn-faq-l">
-          <Reveal className="cn-cab">
-            <Rotulo icone="alert" cor="ambar">{t("Perguntas frequentes")}</Rotulo>
-            <Palavras texto={t("Boas perguntas, respondidas antes de formatar.")} />
-          </Reveal>
-          <a className="cn-btn" href="/ajuda">
-            {t("Falar com o assistente")}
-            
-          </a>
-        </div>
-        <div className="cn-faq">
-          {PERGUNTAS.map(([p, r]) => (
-            <details key={p}>
-              <summary>
-                {t(p)}
-                <Icon nome="plus" tamanho={18} />
-              </summary>
-              <p>{t(r)}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── rodapé ───────── */
 export function RodapeCinema({ release = null }: { release?: Release | null }) {
   const t = useT();
   return (
@@ -617,27 +245,98 @@ export function RodapeCinema({ release = null }: { release?: Release | null }) {
   );
 }
 
-export function Cinema({ release: inicial }: { release: Release | null }) {
-  const release = useRelease(inicial);
-  return (
-    <>
-      <Topo release={release} />
-      <main className="cn edition-site">
-        <Amanhecer />
-        <Jogo />
-        <LinhaDiag />
-        <LinhaIso />
-        <Comparar />
-        <Fluxo />
-        <Disco />
-        <Bento />
-        <AjudaViva />
-        <Versoes release={release} />
+function Cascade(){
+ return <div className="vw-rain" aria-hidden>{Array.from({length:90},(_,i)=>
+  <div key={i} style={{"--i":i%18,"--j":Math.floor(i/18),"--lift":i<54?0:(i*37)%86,"--turn":i<54?0:(i*47)%110-55,"--delay":(i*73)%410+Math.floor(i/18)*110} as CSSProperties}>
+    <span><Logo tamanho={88}/></span>
+  </div>)}</div>
+}
 
-        <Perguntas />
-        <div className="edition-sign" aria-hidden="true">{Array.from({length:28},(_,i)=><span key={i}><Logo tamanho={48}/></span>)}</div>
-      </main>
-      <RodapeCinema release={release} />
-    </>
-  );
+function Terrain(){
+ return <svg viewBox="0 0 960 235" aria-hidden className="vw-terrain">
+  {Array.from({length:40},(_,i)=><path key={i} fill="none" stroke="currentColor" strokeWidth=".95"
+    d={`M0 ${225-i*.24} C150 220 130 ${220-i*5.2} 245 ${220-i*5} S400 ${210-i*3} 515 ${218-i*4} S715 ${220-i*5.8} 780 ${220-i*4.4} S860 220 960 224`}/>)}
+  {[170,410,660,788].map((x,i)=><g key={x} transform={`translate(${x} ${[125,178,81,151][i]})`}><rect width="56" height="22" fill="#1e62eb"/><text x="28" y="15" fontSize="12" textAnchor="middle" fill="white">{["UEFI","x64","ISO","ARM64"][i]}</text></g>)}
+ </svg>
+}
+
+export function Cinema({ release: inicial }: { release: Release | null }) {
+ const release=useRelease(inicial);
+ const {idioma}=useIdioma();
+ const t=useT();
+ const l=(pt:string,en:string,es:string)=>idioma==="en"?en:idioma==="es"?es:pt;
+ const root=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+  const el=root.current!;
+  const io=new IntersectionObserver(entries=>entries.forEach(e=>{
+   if(e.isIntersecting){e.target.classList.add("entered");io.unobserve(e.target)}
+  }),{threshold:0,rootMargin:"0px 0px -3%"});
+  el.querySelectorAll(".vw-block,.vw-rain,.vw-grid>article,.vw-line").forEach(node=>{
+   if(node.getBoundingClientRect().top>innerHeight*.95)node.classList.add("waiting");
+   io.observe(node)
+  });
+  return ()=>io.disconnect()
+ },[]);
+ const modes=[
+  [t("Reparar"),l("Corrija problemas no Windows atual.","Fix problems in your current Windows installation.","Corrige problemas de Windows."),t("Reparar"),"Windows"],
+  [t("Reinstalar"),l("Volte a instalar o sistema e reveja o que pode manter.","Reinstall Windows and check what you can keep.","Reinstala Windows y revisa qué puedes conservar."),"Windows","Windows + ISO"],
+  [t("Formatar"),l("Comece de novo. A formatação apaga os dados da partição escolhida.","Start fresh. Formatting erases data on the selected partition.","Empieza de cero. Formatear borra los datos de la partición seleccionada."),"C:","C: / Windows"]
+ ];
+ return <>
+  <Topo release={release}/>
+  <main className="cn edition-site"><Amanhecer/></main>
+  <div ref={root} className="vw">
+   <div className="vw-block vw-center vw-statement">
+    <Logo tamanho={32}/>
+    <h2>{l("Antes de formatar, veja o que vai mudar no seu PC.","See what will change on your PC before formatting.","Antes de formatear, revisa qué cambiará en tu PC.")}</h2>
+    <a className="vw-link" href="#experimente">{t("Experimente a app")}</a>
+   </div>
+   <div className="vw-dark" id="funcionalidades">
+    <div className="vw-block vw-row"><div><small>[ 01 / {t("Funcionalidades")} ]</small><h2>{l("Como o Vinovim prepara o seu PC","How Vinovim prepares your PC","Cómo prepara Vinovim tu PC")}</h2></div><a className="vw-link" href="#como-funciona">{t("Como funciona")}</a></div>
+    <div className="vw-grid">
+     {[0,2,3].map((k,i)=><article key={k}>
+      <div className={"vw-figure fig"+i} aria-hidden>
+       <div className="vw-core">{i===0?<Logo tamanho={60}/>:i===1?"ISO":"C:"}</div>
+       {["UEFI","x64","ARM64","TPM"].map((x,j)=><i key={x}>{[x,["10","11","x64","ARM64"][j],["C:","NTFS","SSD","GPT"][j]][i]}</i>)}
+      </div>
+      <small>[ 0{i+1} ]</small><h3>{t(FLUXO[k].titulo)}</h3><p>{t(FLUXO[k].texto)}</p>
+     </article>)}
+    </div>
+    <div className="vw-block vw-center"><h2>{l("O que pretende fazer?","What would you like to do?","¿Qué quieres hacer?")}</h2><p>{t(FLUXO[1].texto)}</p></div>
+    <div className="vw-grid">{modes.map(([title,desc,a,b])=><article key={title}><h3>{title}</h3><p>{desc}</p><div className="vw-diff"><div>−　{a}</div><div>+　{b}</div></div></article>)}</div>
+    <div className="cn"><Jogo/></div>
+   </div>
+   <div id="como-funciona" className="vw-block vw-center"><small>[ 02 / {t("Como funciona")} ]</small><h2>{l("Da imagem ISO ao primeiro arranque","From ISO to first boot","De la ISO al primer arranque")}</h2></div>
+   <div className="vw-grid two">
+    <article><div className="vw-sheet"><div><small>VINOVIM / ISO</small><strong>Windows 11</strong><code>Win11_x64.iso</code><b/></div></div><h3>{t("Imagem ISO")}</h3><p>{t(FLUXO[2].texto)}</p></article>
+    <article><div className="vw-orbit"><div/><div/><div/><Logo tamanho={60}/></div><h3>{t("Confirmação")}</h3><p>{t(FLUXO[3].texto)}</p></article>
+   </div>
+   <div className="vw-block vw-row"><div><small>[ 03 / Windows ]</small><h2>{l("Antes de reiniciar","Before restarting","Antes de reiniciar")}</h2></div><a className="vw-link" href="/ajuda#guias">{t("Guias passo a passo")}</a></div>
+   <div className="vw-grid four">{[
+    ["01",t("Cópia de segurança"),l("Guarde os ficheiros importantes fora do disco a formatar.","Back up important files to a separate drive.","Guarda los archivos importantes fuera del disco que vas a formatear.")],
+    ["02","BitLocker",l("Tenha a chave de recuperação à mão.","Keep the recovery key handy.","Ten a mano la clave de recuperación.")],
+    ["03","Wi-Fi",t("Cópia de segurança de drivers e Wi-Fi")],
+    ["04",t("Energia"),l("Ligue o portátil à corrente.","Connect the laptop to power.","Conecta el portátil a la corriente.")]
+   ].map(([n,h,p])=><article key={n}><small>[ {n} ]</small><h3>{h}</h3><p>{p}</p></article>)}</div>
+   <div id="versoes" className="vw-block vw-center vw-versions"><small>[ 04 / {t("Disponibilidade")} ]</small><h2>{t("Escolha a versão do seu PC.")}</h2>
+    <div className="vw-pair"><span>Windows x64 · {t("Intel e AMD")}</span><span>Windows 11 ARM64 · Snapdragon</span></div>
+    {EM_BREVE?<span className="vw-link">{t("Em breve")}</span>:<PilulaAcao release={release}/>}<Terrain/>
+   </div>
+   <div className="vw-block vw-row" id="ajuda"><div><small>[ 05 / {t("Ajuda")} ]</small><h2>{t("Pergunte. Receba a resposta.")}</h2></div><a className="vw-link" href="/ajuda">{t("Abrir a Ajuda")}</a></div>
+   <div className="cn vw-help"><LazyHelp/></div>
+   <div className="vw-block vw-faq" id="perguntas"><h2>FAQ</h2>{PERGUNTAS.map(([p,r])=><details key={p}><summary>{t(p)}</summary><p>{t(r)}</p></details>)}</div>
+   <div className="vw-dark"><div className="vw-block vw-row vw-cta">
+    <div><h2>{t("Formate o Windows")} {t("sem pen-drive.")}</h2><a className="vw-link" href="#experimente">{t("Experimente a app")}</a></div>
+    <div className="vw-ticket"><Logo tamanho={40}/><strong>Vinovim Windows</strong><code>Windows 11 · x64</code><code>Win11_x64.iso</code><b>{t("Confirmação")}</b></div>
+   </div></div>
+   <footer className="vw-line">
+    <div className="vw-foot">
+     <a href="#inicio"><Logo tamanho={108}/>Vinovim</a>
+     {[[t("Produto"),0,1,2],[t("Como funciona"),3,4],[t("Ajuda"),5,6]].map(([label,...indices])=><nav key={label}><small>{label}</small>{indices.map(i=><a key={i} href={i===6?"/ajuda":"#"+LIGACOES[Number(i)].id}>{t(LIGACOES[Number(i)].nome)}</a>)}</nav>)}
+     <div><small>Vinovim Windows</small><p>© 2026 Vinovim</p><p>{t("Windows é marca da Microsoft. Projeto independente.")}</p><a href="#inicio">{t("Voltar ao topo")}</a></div>
+    </div>
+    <Cascade/>
+   </footer>
+  </div>
+ </>
 }
