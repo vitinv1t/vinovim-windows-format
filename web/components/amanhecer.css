@@ -1,4 +1,4 @@
-.dawn{height:390svh;color:#fff9f0}
+.cn .dawn{padding:0;height:390svh;color:#fff9f0}
 .dawn-stage{height:100svh;position:sticky;top:0;overflow:hidden;isolation:isolate;background:#503727}
 .dawn .studio,.dawn-stage:after,.dawn .floor,.dawn .sunlight,.dawn .vista,.dawn-result{position:absolute;inset:0}
 .dawn .studio{background:radial-gradient(ellipse at 63% 55%,#c09c77,#927052 48%,#402e24);container-type:inline-size}
@@ -76,4 +76,4 @@
 .dawn h1{font-size:min(5vw,9vh)}
 .dawn a{margin-top:4px;padding:.7em}
 }
-@media(prefers-reduced-motion:reduce){.dawn{height:100svh}}
+@media(prefers-reduced-motion:reduce){.cn .dawn{height:100svh}}
