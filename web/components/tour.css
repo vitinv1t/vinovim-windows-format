@@ -126,7 +126,7 @@ body:has(.v-theme[aria-pressed=false]) .vw-terrain{color:#77aaff}
 .vw .vw-help{background:var(--paper);border-bottom:1px solid var(--hair)}
 body:has(.v-theme[aria-pressed=true]) .vw-help .assist{color:#202337}
 body:has(.v-theme[aria-pressed=true]) .vw-help .assist-card{background:white;border:1px solid #252b4029;color:#202337;box-shadow:0 12px 40px #10122b0c}
-body:has(.v-theme[aria-pressed=true]) .vw-help :is(.assist-topo,.assist-msgs,.assist-vazio,.assist-tit,.assist-nota,.assist-grelha button,.ia,.campo,.campo textarea,.assist-nova){color:#25273a;background:#f8f9fd;border-color:#25273a28}
+body:has(.v-theme[aria-pressed=true]) .vw-help :is(.assist-topo,.assist-msgs,.assist-vazio,.assist-tit,.assist-grelha button,.ia,.campo,.campo textarea,.assist-nova){color:#25273a;background:#f8f9fd;border-color:#25273a28}
 body:has(.v-theme[aria-pressed=true]) .vw-help :is(.assist-tit,.assist-vazio,.assist-nota,.ia) :is(p,h3,strong,small,span){color:#343955}
 body:has(.v-theme[aria-pressed=true]) .vw-help textarea::placeholder{color:#59617a}
 .vw .vw-dark .cn #experimente{background:var(--night);border-top:1px solid #ffffff25}
@@ -199,6 +199,6 @@ body:has(.v-theme[aria-pressed=true]) .assist .pb .fold-send{color:white;opacity
 body:has(.v-theme[aria-pressed=true]) .assist .pb .fold-send__surface{background:#185ee6}
 body:has(.v-theme[aria-pressed=true]) .assist .pb .fold-send:disabled{color:#52627d;opacity:1}
 body:has(.v-theme[aria-pressed=true]) .assist .pb .fold-send:disabled .fold-send__surface{background:#e4eaf4}
-body:has(.v-theme[aria-pressed=true]) .assist .assist-nota,.vw .vw-help .assist .assist-nota{
+body:has(.v-theme[aria-pressed=true]) .vw-help .assist .assist-nota,.vw .vw-help .assist .assist-nota{
  display:block;background:transparent;color:var(--muted,#56617a);font-size:12px;line-height:1.55;max-width:90ch;margin:14px auto 0;text-align:center;opacity:1
 }
