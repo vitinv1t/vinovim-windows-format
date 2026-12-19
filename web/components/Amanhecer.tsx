@@ -5,6 +5,12 @@ import { useEffect, useRef } from "react";
 import { useT } from "./Idioma";
 import "./amanhecer.css";
 
+function ActionIcon({guide=false}:{guide?:boolean}){
+ return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+ {guide?<path d="M12 7c-2-2-5-2.5-10-2v14c5-.5 8 0 10 2 2-2 5-2.5 10-2V5c-5-.5-8 0-10 2v14"/>:<><rect x="4" y="4" width="16" height="13" rx="2"/><path d="m4 17-2 2.5q-.5 1 1 1h18q1.5 0 1-1L20 17"/></>}
+ </svg>
+}
+
 export function Amanhecer() {
   const t = useT();
   const root = useRef<HTMLElement>(null);
@@ -65,13 +71,13 @@ export function Amanhecer() {
         <small>Windows 10 &amp; 11 · x64 / ARM64</small>
         <h1>{t("Formate o Windows")}<br/><em>{t("sem pen-drive.")}</em></h1>
         <p>{t("Uma forma mais simples de formatar, reinstalar e reparar o Windows, e de saber o que vai acontecer antes de acontecer.")}</p>
-        <a href="#experimente">{t("Experimente a app")}</a>
-        <a href="#como-funciona">{t("Como funciona")}</a>
+        <a href="#experimente"><ActionIcon/>{t("Experimente a app")}</a>
+        <a href="#como-funciona"><ActionIcon guide/>{t("Como funciona")}</a>
       </div>
       <div className="dawn-result" inert>
         <small>Vinovim Windows Format</small>
         <h2>{t("Teste a app aqui mesmo.")}</h2>
-        <a href="#experimente">{t("Experimente a app")}</a>
+        <a href="#experimente"><ActionIcon/>{t("Experimente a app")}</a>
       </div>
     </div>
   </section>;
