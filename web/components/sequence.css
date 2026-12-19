@@ -66,3 +66,20 @@ body:has(.sequence) .v-bar:has([aria-pressed=true]) .pill-nav__item{background:w
 @media(max-width:1049px){body:has(.sequence) header.v-pill-header{transform:none;width:95%}.seq-hero{padding-top:86px!important}.seq-bars{height:32svh}.seq-grid{grid-template-columns:1fr 1fr}.seq-grid details{padding:20px}.seq-copy{max-width:none}.sequence .seq-split{grid-template-columns:42% 50%}}
 @media(max-width:700px){.sequence .seq-hero,.seq-end{padding-inline:3vw}.seq-meta{font-size:9px;margin-top:8px}.seq-meta span:nth-child(3):not(:last-child){display:none}main.sequence .seq-hero p{width:100%;font-size:9vw}.sequence .seq-split{display:block;padding:36px 0}.seq-art{width:96%;height:92vw}.seq-disc span,.seq-stub{font-size:3vw}.seq-stub b{font-size:33vw}.seq-tape{font-size:3vw}.seq-copy{padding:30px 6vw}.sequence .seq-copy h2{margin:28px 0 20px}.sequence .seq-block{padding:0 4vw 44px}.seq-grid details{padding:16px 10px}.seq-grid p{font-size:13px}.sequence .seq-flow>h2{margin:0 6vw 30px}.seq-strip{grid-template-columns:15% 85%;padding:24px 5vw}.seq-end{min-height:72svh;padding-bottom:15px}}
 @media(prefers-reduced-motion:reduce){main.sequence .seq-hero p{animation:none}}
+
+@media(min-width:1050px){
+ body:has(.sequence) header.v-pill-header .cn-dir{position:absolute;left:52px;top:58px;height:30px;padding:0 6px}
+ body:has(.sequence) header.v-pill-header .v-theme{width:26px;height:26px}
+ body:has(.sequence) header.v-pill-header .v-theme svg{width:15px}
+ body:has(.sequence) header.v-pill-header .idioma-btn{height:26px;font-size:11px}
+ body:has(.sequence) header.v-pill-header{width:fit-content;left:1.15vw;right:auto;margin:0}
+ body:has(.sequence) header.v-pill-header .v-pill-host{width:770px;max-width:770px;pointer-events:none}
+ body:has(.sequence) .pill-nav{pointer-events:auto}
+ body:has(.sequence) .pill-nav .pill-nav__measure .pill-nav__ink-item{font-size:11px;padding:0 11px}
+ body:has(.sequence) .pill-nav__bar .pill-nav__track{height:auto}
+ body:has(.sequence) .sequence .seq-hero p{width:55%;font-size:min(3.2vw,6.6vh)}
+ body:has(.sequence) .sequence .cn-cab-d,body:has(.sequence) .sequence .cn-faq-w{padding-top:48px}
+}
+.sequence .seq-split,.sequence .seq-block,.sequence .seq-flow{background:#141518}
+.sequence .seq-hero{background:#141518}
+@media(max-width:1049px){main.cn.sequence .seq-hero{padding-top:84px}}
