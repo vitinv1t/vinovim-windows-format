@@ -167,3 +167,16 @@ body:has(.edition-site) .edition-art{background:var(--paper)}
 @keyframes vv-enter{from{opacity:.04;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes vv-rise{from{translate:0 30px}to{translate:0 -7px}}
 @keyframes vv-scroll{to{translate:0 9vh}}
+
+.vw footer.vw-line{color:var(--ink);background:var(--paper);padding:0;margin:0}
+.vw footer.vw-line .vw-foot nav,.vw footer.vw-line .vw-foot>div{color:var(--ink)}
+.vw footer.vw-line .vw-foot :is(p,small){color:var(--muted);opacity:1}
+.vw footer.vw-line .vw-foot nav a:hover{color:var(--accent)}
+.vw footer.vw-line .vv-pile{border-bottom:5px solid var(--blue)}
+@media(max-width:639px){
+ .vw .vw-foot{padding-block:90px 28px}
+ .vw .vw-foot>a:first-child svg{width:74px;height:74px}
+ .vw .vw-foot a{margin-bottom:10px}
+ .vw .vw-foot :is(nav,div){padding-left:12px}
+ .vw .vw-foot p{font-size:13px}
+}
