@@ -134,8 +134,8 @@ body:has(.v-theme[aria-pressed=true]) .v-help textarea::placeholder{color:#59617
 .vw .vw-dark .vw-figure{background-color:#111a351f}
 .vw .vw-sheet code,.vw .vw-ticket code{font:13px ui-monospace,monospace}
 .vw .vw-ticket b{background:#c9e2ff}
-.edition-site .edition-news{position:fixed;inset:0 0 auto;z-index:90}
-.edition-site #inicio .edition-page{margin-top:28px}
+
+
 .edition-site .edition{isolation:auto;overflow:clip}
 .edition-site .edition-art{isolation:isolate}
 .edition-site .edition-art .edition-print{background-color:white}
@@ -282,3 +282,14 @@ body .help-tour main.v-help .v-actions>a{background:var(--wash)!important;color:
   .help-tour .v-lead .signal-orb{animation:vv-scroll linear both;animation-timeline:scroll(root);animation-range:0 110vh}
  }
 }
+body:has(.edition-site) header.cn-topo.v-pill-header{top:14px}
+.vinovim-signature{display:block;width:clamp(128px,13vw,230px);max-width:100%;aspect-ratio:4400/1360;background:url(/brand/Noir.svg) center/contain no-repeat}
+body:has(.v-theme[aria-pressed=false]) .vinovim-signature{background-image:url(/brand/Branco.svg)}
+.vw-foot>a:first-child{justify-content:center;align-self:start}
+.vw-ticket .vinovim-signature{width:142px}
+.v-lead .vinovim-signature{width:138px;margin-block:16px}
+.vw .vw-core,.assist-av,.mini-av,.vw .vw-dark .vw-core{--mark-color:#fff}
+.vv-pile .vinovim-mark{scale:.86}
+body:has(.v-theme[aria-pressed=false]) :is(.v-pill-host,.vw-seal,.vw-orbit){--mark-color:#fff}
+body:has(.v-theme[aria-pressed=true]) .v-pill-host{--mark-color:#1e62eb}
+@media(max-width:980px){.v-lead .vinovim-signature{margin-inline:auto}}
