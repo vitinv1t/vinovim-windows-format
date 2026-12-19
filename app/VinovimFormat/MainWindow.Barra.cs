@@ -14,7 +14,7 @@ public partial class MainWindow
     private const double LarguraAberta = 252;
     private const double LarguraRecolhida = 78;
 
-    private readonly Mola _largura = new(LarguraAberta, 230, 27);
+    private readonly Mola _largura = new(LarguraAberta, 260, 24);
     private readonly Mola _ativoTopo = new(0, 300, 25);
     private readonly Mola _ativoFundo = new(0, 300, 25);
     private readonly Mola _hoverTopo = new(0, 380, 28);

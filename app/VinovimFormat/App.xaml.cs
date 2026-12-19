@@ -10,6 +10,7 @@ public partial class App : Application
     {
         // Necessário para ler a saída de dism/netsh/manage-bde, que usam a página de código OEM (ex.: 850).
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+        Tema.Load();
         base.OnStartup(e);
     }
 

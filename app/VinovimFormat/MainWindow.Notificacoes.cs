@@ -58,6 +58,7 @@ public partial class MainWindow
         while (_notificacoes.Count > 30) _notificacoes.RemoveAt(_notificacoes.Count - 1);
         if (!_centroAberto) _naoLidas++;
         AtualizarMarcaNotif();
+        if (_focusMode && tipo == TipoNotificacao.Versao) return;
         MostrarToast(n);
         if (!IsActive) Piscar();
     }

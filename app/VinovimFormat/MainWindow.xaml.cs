@@ -49,6 +49,7 @@ public partial class MainWindow : Window
     {
         Loc.Definir(Loc.DeCodigo(_def.CodigoIdioma), false);
         InitializeComponent();
+        InitMotion();
         BtnConfFormatar.Confirmado += ConfFormatar_Confirmado;
         BtnConfCancelar.Confirmado += ConfCancelar_Confirmado;
         AplicarEscala(_def.Escala);
@@ -172,7 +173,7 @@ public partial class MainWindow : Window
         ArredondarConteudo();
         _log.Info($"Vinovim Windows Format {UpdateService.VersaoAtual} iniciado.");
         IrPara(0);
-        Dispatcher.BeginInvoke(new Action(() => PosicionarDestaques(true)), System.Windows.Threading.DispatcherPriority.Loaded);
+        _ = Dispatcher.BeginInvoke(new Action(() => PosicionarDestaques(true)), System.Windows.Threading.DispatcherPriority.Loaded);
         if (_def.VerificarAtualizacoes) _ = VerificarAtualizacaoAsync();
         await DiagnosticarAsync();
     }
@@ -215,6 +216,7 @@ public partial class MainWindow : Window
     private void IrPara(int passo)
     {
         _passo = passo;
+        MoveLens(passo);
         for (var i = 0; i < Paineis.Length; i++)
             Paineis[i].Visibility = i == passo ? Visibility.Visible : Visibility.Collapsed;
 

@@ -13,7 +13,7 @@
           </StackPanel>
         </Button>
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-          <Path Style="{StaticResource Icone}" Data="{StaticResource IcHardDrive}" Width="18" Height="18" Margin="0,0,10,0" Stroke="{StaticResource DestaqueTexto}"/>
+          <Path Style="{StaticResource Icone}" Data="{StaticResource IcHardDrive}" Width="18" Height="18" Margin="0,0,10,0" Stroke="{DynamicResource DestaqueTexto}"/>
           <TextBlock x:Name="TxtTitulo" FontWeight="SemiBold" FontSize="14.5"/>
         </StackPanel>
       </DockPanel>
@@ -23,7 +23,7 @@
       <UniformGrid x:Name="Segmentos" Rows="1" Height="26" Margin="0,0,0,14"/>
 
       <WrapPanel x:Name="Legenda" Margin="0,0,0,2"/>
-      <TextBlock x:Name="TxtNota" Foreground="{StaticResource TextoFraco}" FontSize="12.5" TextWrapping="Wrap" Margin="0,8,0,0"/>
+      <TextBlock x:Name="TxtNota" Foreground="{DynamicResource TextoFraco}" FontSize="12.5" TextWrapping="Wrap" Margin="0,8,0,0"/>
 
       <StackPanel x:Name="Outros" Margin="0,14,0,0"/>
     </StackPanel>

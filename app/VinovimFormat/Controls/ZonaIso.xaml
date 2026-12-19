@@ -3,8 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              AllowDrop="True" Cursor="Hand" Focusable="False" Background="Transparent">
   <Grid MinHeight="190">
-    <Border x:Name="Fundo" CornerRadius="18" Background="#08FFFFFF"/>
-    <Rectangle x:Name="Contorno" RadiusX="18" RadiusY="18" Stroke="{StaticResource LinhaForte}" StrokeThickness="1.5"
+    <Border x:Name="Fundo" CornerRadius="18" Background="{DynamicResource Tone08FFFFFF}"/>
+    <Rectangle x:Name="Contorno" RadiusX="18" RadiusY="18" Stroke="{DynamicResource LinhaForte}" StrokeThickness="1.5"
                StrokeDashArray="5 4" IsHitTestVisible="False"/>
     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="24,26" IsHitTestVisible="False">
       <Grid x:Name="Pasta" Width="150" Height="104" HorizontalAlignment="Center" Margin="0,16,0,12">
@@ -19,8 +19,8 @@
         </Ellipse>
         <Grid Width="116" Height="78" VerticalAlignment="Bottom" Margin="0,0,0,8">
           <Border Width="50" Height="16" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,-12,0,0"
-                  CornerRadius="9,9,0,0" Background="#222226"/>
-          <Border CornerRadius="3,12,12,12" BorderThickness="1" BorderBrush="#18FFFFFF">
+                  CornerRadius="9,9,0,0" Background="{DynamicResource Tone222226}"/>
+          <Border CornerRadius="3,12,12,12" BorderThickness="1" BorderBrush="{DynamicResource Tone18FFFFFF}">
             <Border.Background>
               <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                 <GradientStop Color="#2C2C31" Offset="0"/>
@@ -29,7 +29,7 @@
             </Border.Background>
           </Border>
           <Border x:Name="Cartao" Width="56" Height="40" VerticalAlignment="Top" HorizontalAlignment="Center" Opacity="0"
-                  CornerRadius="7" BorderThickness="1" BorderBrush="#40FFFFFF" RenderTransformOrigin="0.5,0.5">
+                  CornerRadius="7" BorderThickness="1" BorderBrush="{DynamicResource Tone40FFFFFF}" RenderTransformOrigin="0.5,0.5">
             <Border.Background>
               <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                 <GradientStop Color="#4A4A52" Offset="0"/>
@@ -43,14 +43,14 @@
               </TransformGroup>
             </Border.RenderTransform>
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left" Margin="9,0,0,0">
-              <Rectangle Width="26" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="#99FFFFFF" HorizontalAlignment="Left"/>
-              <Rectangle Width="36" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="#44FFFFFF" HorizontalAlignment="Left" Margin="0,5,0,0"/>
-              <Rectangle Width="30" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="#44FFFFFF" HorizontalAlignment="Left" Margin="0,5,0,0"/>
+              <Rectangle Width="26" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="{DynamicResource Tone99FFFFFF}" HorizontalAlignment="Left"/>
+              <Rectangle Width="36" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="{DynamicResource Tone44FFFFFF}" HorizontalAlignment="Left" Margin="0,5,0,0"/>
+              <Rectangle Width="30" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="{DynamicResource Tone44FFFFFF}" HorizontalAlignment="Left" Margin="0,5,0,0"/>
             </StackPanel>
           </Border>
           <Grid x:Name="Frente" Height="58" VerticalAlignment="Bottom" RenderTransformOrigin="0.5,1">
             <Grid.RenderTransform><ScaleTransform x:Name="FrenteEscala" ScaleY="1"/></Grid.RenderTransform>
-            <Border CornerRadius="12" BorderThickness="1" BorderBrush="#20FFFFFF">
+            <Border CornerRadius="12" BorderThickness="1" BorderBrush="{DynamicResource Tone20FFFFFF}">
               <Border.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                   <GradientStop Color="#3A3A40" Offset="0"/>
@@ -65,18 +65,18 @@
       </Grid>
       <Grid x:Name="GrelhaIcone" Width="72" Height="72" HorizontalAlignment="Center" Margin="0,0,0,16" RenderTransformOrigin="0.5,0.5" Visibility="Collapsed">
         <Grid.RenderTransform><ScaleTransform x:Name="EscalaIcone" ScaleX="1" ScaleY="1"/></Grid.RenderTransform>
-        <Ellipse x:Name="Pista" Stroke="{StaticResource Linha}" StrokeThickness="3"/>
-        <Ellipse x:Name="Anel" Stroke="{StaticResource Destaque}" StrokeThickness="3" StrokeDashCap="Round"
+        <Ellipse x:Name="Pista" Stroke="{DynamicResource Linha}" StrokeThickness="3"/>
+        <Ellipse x:Name="Anel" Stroke="{DynamicResource Destaque}" StrokeThickness="3" StrokeDashCap="Round"
                  RenderTransformOrigin="0.5,0.5" Opacity="0">
           <Ellipse.RenderTransform><RotateTransform Angle="-90"/></Ellipse.RenderTransform>
         </Ellipse>
         <Path x:Name="Ic" Style="{StaticResource Icone}" Data="{StaticResource IcUpload}" Width="28" Height="28"
-              Stroke="{StaticResource DestaqueTexto}" StrokeThickness="1.6"/>
+              Stroke="{DynamicResource DestaqueTexto}" StrokeThickness="1.6"/>
         <TextBlock x:Name="Percentagem" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" FontWeight="SemiBold"
                    FontFamily="{StaticResource FonteMono}" Visibility="Collapsed"/>
       </Grid>
       <TextBlock x:Name="Titulo" HorizontalAlignment="Center" FontSize="16" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"/>
-      <TextBlock x:Name="Subtitulo" HorizontalAlignment="Center" Foreground="{StaticResource TextoFraco}" FontSize="13"
+      <TextBlock x:Name="Subtitulo" HorizontalAlignment="Center" Foreground="{DynamicResource TextoFraco}" FontSize="13"
                  TextAlignment="Center" TextWrapping="Wrap" MaxWidth="460" Margin="0,5,0,0"/>
     </StackPanel>
   </Grid>

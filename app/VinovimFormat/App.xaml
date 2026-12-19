@@ -5,25 +5,45 @@
              DispatcherUnhandledException="App_DispatcherUnhandledException">
   <Application.Resources>
     <ResourceDictionary>
-      <!-- Paleta Vinovim -->
-      <SolidColorBrush x:Key="Fundo" Color="#09090B"/>
-      <SolidColorBrush x:Key="Superficie" Color="#121215"/>
-      <SolidColorBrush x:Key="Superficie2" Color="#18181C"/>
+            <SolidColorBrush x:Key="Tone59FFFFFF" Color="#59FFFFFF"/>
+      <SolidColorBrush x:Key="Tone0FFFFFFF" Color="#0FFFFFFF"/>
+      <SolidColorBrush x:Key="Tone1AFFFFFF" Color="#1AFFFFFF"/>
+      <SolidColorBrush x:Key="Tone2EFFFFFF" Color="#2EFFFFFF"/>
+      <SolidColorBrush x:Key="Tone1FFFFFFF" Color="#1FFFFFFF"/>
+      <SolidColorBrush x:Key="Tone0A0A0C" Color="#0A0A0C"/>
+      <SolidColorBrush x:Key="Tone0AFFFFFF" Color="#0AFFFFFF"/>
+      <SolidColorBrush x:Key="Tone33FFFFFF" Color="#33FFFFFF"/>
+      <SolidColorBrush x:Key="Tone55FFFFFF" Color="#55FFFFFF"/>
+      <SolidColorBrush x:Key="Tone77FFFFFF" Color="#77FFFFFF"/>
+      <SolidColorBrush x:Key="ToneE6121215" Color="#E6121215"/>
+      <SolidColorBrush x:Key="ToneF01C1C21" Color="#F01C1C21"/>
+      <SolidColorBrush x:Key="ToneF2161619" Color="#F2161619"/>
+      <SolidColorBrush x:Key="Tone121215" Color="#121215"/>
+      <SolidColorBrush x:Key="Tone08FFFFFF" Color="#08FFFFFF"/>
+      <SolidColorBrush x:Key="Tone222226" Color="#222226"/>
+      <SolidColorBrush x:Key="Tone18FFFFFF" Color="#18FFFFFF"/>
+      <SolidColorBrush x:Key="Tone40FFFFFF" Color="#40FFFFFF"/>
+      <SolidColorBrush x:Key="Tone99FFFFFF" Color="#99FFFFFF"/>
+      <SolidColorBrush x:Key="Tone44FFFFFF" Color="#44FFFFFF"/>
+      <SolidColorBrush x:Key="Tone20FFFFFF" Color="#20FFFFFF"/>
+      <SolidColorBrush x:Key="Fundo" Color="#121318"/>
+      <SolidColorBrush x:Key="Superficie" Color="#1B1E26"/>
+      <SolidColorBrush x:Key="Superficie2" Color="#242833"/>
       <SolidColorBrush x:Key="Linha" Color="#12FFFFFF"/>
       <SolidColorBrush x:Key="LinhaForte" Color="#2EFFFFFF"/>
       <Style x:Key="Painel" TargetType="Border">
-        <Setter Property="Background" Value="{StaticResource Superficie}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource Linha}"/>
+        <Setter Property="Background" Value="{DynamicResource Superficie}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Linha}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="CornerRadius" Value="16"/>
       </Style>
       <SolidColorBrush x:Key="Texto" Color="#F5F5F7"/>
       <SolidColorBrush x:Key="TextoFraco" Color="#A1A1AA"/>
       <SolidColorBrush x:Key="TextoMudo" Color="#71717A"/>
-      <SolidColorBrush x:Key="Destaque" Color="#0078D4"/>
+      <SolidColorBrush x:Key="Destaque" Color="#1E62EB"/>
       <SolidColorBrush x:Key="DestaqueHover" Color="#1A86DD"/>
       <SolidColorBrush x:Key="SobreDestaque" Color="#FFFFFF"/>
-      <SolidColorBrush x:Key="DestaqueTexto" Color="#4CA3EB"/>
+      <SolidColorBrush x:Key="DestaqueTexto" Color="#80AEFF"/>
       <SolidColorBrush x:Key="DestaqueFundo" Color="#1F0078D4"/>
       <SolidColorBrush x:Key="Ok" Color="#4ADE80"/>
       <SolidColorBrush x:Key="Aviso" Color="#FBBF24"/>
@@ -66,7 +86,7 @@
         <Setter Property="StrokeStartLineCap" Value="Round"/>
         <Setter Property="StrokeEndLineCap" Value="Round"/>
         <Setter Property="StrokeLineJoin" Value="Round"/>
-        <Setter Property="Stroke" Value="{StaticResource TextoFraco}"/>
+        <Setter Property="Stroke" Value="{DynamicResource TextoFraco}"/>
         <Setter Property="SnapsToDevicePixels" Value="True"/>
       </Style>
 
@@ -74,8 +94,8 @@
       <SolidColorBrush x:Key="VidroFundo" Color="#0FFFFFFF"/>
       <SolidColorBrush x:Key="VidroBorda" Color="#1FFFFFFF"/>
       <LinearGradientBrush x:Key="GradienteAzul" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#2B93E8" Offset="0"/>
-        <GradientStop Color="#0069C2" Offset="1"/>
+        <GradientStop Color="#286AF1" Offset="0"/>
+        <GradientStop Color="#1556D9" Offset="1"/>
       </LinearGradientBrush>
       <LinearGradientBrush x:Key="BrilhoBotao" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Color="#2EFFFFFF" Offset="0"/>
@@ -92,7 +112,7 @@
       <Geometry x:Key="IcLixo">M3 6h18 M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6 M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2</Geometry>
 
       <Style TargetType="Button">
-        <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
         <Setter Property="Background" Value="{StaticResource VidroFundo}"/>
         <Setter Property="BorderBrush" Value="{StaticResource VidroBorda}"/>
         <Setter Property="Padding" Value="20,0"/>
@@ -136,11 +156,11 @@
 
       <Style x:Key="Primario" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
         <Setter Property="Background" Value="{StaticResource GradienteAzul}"/>
-        <Setter Property="BorderBrush" Value="#59FFFFFF"/>
-        <Setter Property="Foreground" Value="{StaticResource SobreDestaque}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Tone59FFFFFF}"/>
+        <Setter Property="Foreground" Value="{DynamicResource SobreDestaque}"/>
         <Setter Property="FontWeight" Value="Bold"/>
         <Setter Property="Effect">
-          <Setter.Value><DropShadowEffect Color="#0078D4" BlurRadius="22" ShadowDepth="0" Opacity="0.42"/></Setter.Value>
+          <Setter.Value><DropShadowEffect Color="#1E62EB" BlurRadius="22" ShadowDepth="0" Opacity="0.42"/></Setter.Value>
         </Setter>
         <Style.Triggers>
           <Trigger Property="IsMouseOver" Value="True">
@@ -157,7 +177,7 @@
       <Style x:Key="Perigo" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
         <Setter Property="Background" Value="#14F87171"/>
         <Setter Property="BorderBrush" Value="#40F87171"/>
-        <Setter Property="Foreground" Value="{StaticResource Erro}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Erro}"/>
       </Style>
 
       <LinearGradientBrush x:Key="GradienteAzulVidro" StartPoint="0,0" EndPoint="1,1">
@@ -172,7 +192,7 @@
       <Style x:Key="AzulVidro" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
         <Setter Property="Background" Value="{StaticResource GradienteAzulVidro}"/>
         <Setter Property="BorderBrush" Value="#550078D4"/>
-        <Setter Property="Foreground" Value="{StaticResource DestaqueTexto}"/>
+        <Setter Property="Foreground" Value="{DynamicResource DestaqueTexto}"/>
         <Setter Property="Height" Value="38"/>
         <Setter Property="FontSize" Value="12.5"/>
         <Setter Property="Padding" Value="12,0"/>
@@ -188,7 +208,7 @@
 
       <!-- Botão simples: só texto, aparece ao passar o rato -->
       <Style x:Key="Fantasma" TargetType="Button">
-        <Setter Property="Foreground" Value="{StaticResource TextoFraco}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextoFraco}"/>
         <Setter Property="FontSize" Value="13.5"/>
         <Setter Property="Height" Value="38"/>
         <Setter Property="Padding" Value="14,0"/>
@@ -203,11 +223,11 @@
               </Border>
               <ControlTemplate.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
-                  <Setter TargetName="B" Property="Background" Value="#0FFFFFFF"/>
-                  <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+                  <Setter TargetName="B" Property="Background" Value="{DynamicResource Tone0FFFFFFF}"/>
+                  <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
                 </Trigger>
                 <Trigger Property="IsPressed" Value="True">
-                  <Setter TargetName="B" Property="Background" Value="#1AFFFFFF"/>
+                  <Setter TargetName="B" Property="Background" Value="{DynamicResource Tone1AFFFFFF}"/>
                 </Trigger>
               </ControlTemplate.Triggers>
             </ControlTemplate>
@@ -217,7 +237,7 @@
 
       <!-- Botões de ícone da barra superior -->
       <Style x:Key="BotaoBarra" TargetType="Button">
-        <Setter Property="Foreground" Value="{StaticResource TextoFraco}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextoFraco}"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Width" Value="40"/>
         <Setter Property="Height" Value="32"/>
@@ -251,13 +271,13 @@
         <Setter Property="Template">
           <Setter.Value>
             <ControlTemplate TargetType="CheckBox">
-              <Border x:Name="Pista" Width="46" Height="26" CornerRadius="13" Background="#2EFFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1">
+              <Border x:Name="Pista" Width="46" Height="26" CornerRadius="13" Background="{DynamicResource Tone2EFFFFFF}" BorderBrush="{DynamicResource Tone1FFFFFFF}" BorderThickness="1">
                 <Ellipse x:Name="Bola" Width="18" Height="18" Fill="White" HorizontalAlignment="Left" Margin="3,0,0,0"/>
               </Border>
               <ControlTemplate.Triggers>
                 <Trigger Property="IsChecked" Value="True">
-                  <Setter TargetName="Pista" Property="Background" Value="{StaticResource Destaque}"/>
-                  <Setter TargetName="Pista" Property="BorderBrush" Value="{StaticResource Destaque}"/>
+                  <Setter TargetName="Pista" Property="Background" Value="{DynamicResource Destaque}"/>
+                  <Setter TargetName="Pista" Property="BorderBrush" Value="{DynamicResource Destaque}"/>
                   <Trigger.EnterActions>
                     <BeginStoryboard><Storyboard><ThicknessAnimation Storyboard.TargetName="Bola" Storyboard.TargetProperty="Margin" To="23,0,0,0" Duration="0:0:0.15"/></Storyboard></BeginStoryboard>
                   </Trigger.EnterActions>
@@ -273,15 +293,15 @@
 
       <!-- Texto -->
       <Style TargetType="TextBlock">
-        <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
       </Style>
 
       <Style TargetType="TextBox">
-        <Setter Property="Foreground" Value="{StaticResource Texto}"/>
-        <Setter Property="Background" Value="{StaticResource Superficie}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource Linha}"/>
-        <Setter Property="CaretBrush" Value="{StaticResource Texto}"/>
-        <Setter Property="SelectionBrush" Value="{StaticResource Destaque}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
+        <Setter Property="Background" Value="{DynamicResource Superficie}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Linha}"/>
+        <Setter Property="CaretBrush" Value="{DynamicResource Texto}"/>
+        <Setter Property="SelectionBrush" Value="{DynamicResource Destaque}"/>
         <Setter Property="Padding" Value="10,7"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="Template">
@@ -292,7 +312,7 @@
               </Border>
               <ControlTemplate.Triggers>
                 <Trigger Property="IsKeyboardFocused" Value="True">
-                  <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Destaque}"/>
+                  <Setter TargetName="B" Property="BorderBrush" Value="{DynamicResource Destaque}"/>
                 </Trigger>
               </ControlTemplate.Triggers>
             </ControlTemplate>
@@ -307,13 +327,13 @@
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="TextWrapping" Value="Wrap"/>
         <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
-        <Setter Property="Foreground" Value="{StaticResource TextoFraco}"/>
-        <Setter Property="Background" Value="#0A0A0C"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextoFraco}"/>
+        <Setter Property="Background" Value="{DynamicResource Tone0A0A0C}"/>
       </Style>
 
       <!-- CheckBox -->
       <Style TargetType="CheckBox">
-        <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Template">
           <Setter.Value>
@@ -324,15 +344,15 @@
                   <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
                 <Border x:Name="Caixa" Width="18" Height="18" CornerRadius="5" BorderThickness="1"
-                        BorderBrush="{StaticResource LinhaForte}" Background="{StaticResource Superficie}" VerticalAlignment="Top" Margin="0,1,10,0">
-                  <Path x:Name="Marca" Data="{StaticResource IcCheck}" Style="{StaticResource Icone}" Width="12" Height="12" Stroke="{StaticResource SobreDestaque}" StrokeThickness="2.2" Visibility="Collapsed"/>
+                        BorderBrush="{DynamicResource LinhaForte}" Background="{DynamicResource Superficie}" VerticalAlignment="Top" Margin="0,1,10,0">
+                  <Path x:Name="Marca" Data="{StaticResource IcCheck}" Style="{StaticResource Icone}" Width="12" Height="12" Stroke="{DynamicResource SobreDestaque}" StrokeThickness="2.2" Visibility="Collapsed"/>
                 </Border>
                 <ContentPresenter Grid.Column="1" VerticalAlignment="Top"/>
               </Grid>
               <ControlTemplate.Triggers>
                 <Trigger Property="IsChecked" Value="True">
-                  <Setter TargetName="Caixa" Property="Background" Value="{StaticResource Destaque}"/>
-                  <Setter TargetName="Caixa" Property="BorderBrush" Value="{StaticResource Destaque}"/>
+                  <Setter TargetName="Caixa" Property="Background" Value="{DynamicResource Destaque}"/>
+                  <Setter TargetName="Caixa" Property="BorderBrush" Value="{DynamicResource Destaque}"/>
                   <Setter TargetName="Marca" Property="Visibility" Value="Visible"/>
                 </Trigger>
               </ControlTemplate.Triggers>
@@ -343,7 +363,7 @@
 
       <!-- Caixa redonda (lista de notificações) -->
       <Style x:Key="CirculoCheck" TargetType="CheckBox">
-        <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
         <Setter Property="Template">
@@ -356,7 +376,7 @@
                     <ColumnDefinition/>
                   </Grid.ColumnDefinitions>
                   <Border x:Name="Aro" Width="20" Height="20" CornerRadius="10" BorderThickness="1.5"
-                          BorderBrush="{StaticResource LinhaForte}" Background="Transparent" VerticalAlignment="Center" Margin="0,0,12,0">
+                          BorderBrush="{DynamicResource LinhaForte}" Background="Transparent" VerticalAlignment="Center" Margin="0,0,12,0">
                     <Path x:Name="Marca" Data="{StaticResource IcCheck}" Style="{StaticResource Icone}" Width="11" Height="11"
                           Stroke="White" StrokeThickness="2.4" Opacity="0"/>
                   </Border>
@@ -365,11 +385,11 @@
               </Border>
               <ControlTemplate.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
-                  <Setter TargetName="Linha" Property="Background" Value="#0AFFFFFF"/>
+                  <Setter TargetName="Linha" Property="Background" Value="{DynamicResource Tone0AFFFFFF}"/>
                 </Trigger>
                 <Trigger Property="IsChecked" Value="True">
-                  <Setter TargetName="Aro" Property="Background" Value="{StaticResource Destaque}"/>
-                  <Setter TargetName="Aro" Property="BorderBrush" Value="{StaticResource Destaque}"/>
+                  <Setter TargetName="Aro" Property="Background" Value="{DynamicResource Destaque}"/>
+                  <Setter TargetName="Aro" Property="BorderBrush" Value="{DynamicResource Destaque}"/>
                   <Setter TargetName="Marca" Property="Opacity" Value="1"/>
                 </Trigger>
                 <Trigger Property="IsEnabled" Value="False">
@@ -383,32 +403,32 @@
 
       <!-- Linha de opção (modos) -->
       <Style x:Key="Opcao" TargetType="RadioButton">
-        <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Margin" Value="0,0,0,8"/>
         <Setter Property="Template">
           <Setter.Value>
             <ControlTemplate TargetType="RadioButton">
-              <Border x:Name="B" Background="{StaticResource Superficie}" BorderBrush="{StaticResource Linha}" BorderThickness="1" CornerRadius="14" Padding="18,16">
+              <Border x:Name="B" Background="{DynamicResource Superficie}" BorderBrush="{DynamicResource Linha}" BorderThickness="1" CornerRadius="14" Padding="18,16">
                 <Grid>
                   <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition/>
                   </Grid.ColumnDefinitions>
-                  <Border x:Name="Anel" Width="18" Height="18" CornerRadius="9" BorderThickness="1.5" BorderBrush="{StaticResource LinhaForte}" VerticalAlignment="Top" Margin="0,2,14,0">
-                    <Ellipse x:Name="Ponto" Width="8" Height="8" Fill="{StaticResource Destaque}" Visibility="Collapsed"/>
+                  <Border x:Name="Anel" Width="18" Height="18" CornerRadius="9" BorderThickness="1.5" BorderBrush="{DynamicResource LinhaForte}" VerticalAlignment="Top" Margin="0,2,14,0">
+                    <Ellipse x:Name="Ponto" Width="8" Height="8" Fill="{DynamicResource Destaque}" Visibility="Collapsed"/>
                   </Border>
                   <ContentPresenter Grid.Column="1"/>
                 </Grid>
               </Border>
               <ControlTemplate.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
-                  <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource LinhaForte}"/>
+                  <Setter TargetName="B" Property="BorderBrush" Value="{DynamicResource LinhaForte}"/>
                 </Trigger>
                 <Trigger Property="IsChecked" Value="True">
-                  <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Destaque}"/>
-                  <Setter TargetName="B" Property="Background" Value="{StaticResource DestaqueFundo}"/>
-                  <Setter TargetName="Anel" Property="BorderBrush" Value="{StaticResource Destaque}"/>
+                  <Setter TargetName="B" Property="BorderBrush" Value="{DynamicResource Destaque}"/>
+                  <Setter TargetName="B" Property="Background" Value="{DynamicResource DestaqueFundo}"/>
+                  <Setter TargetName="Anel" Property="BorderBrush" Value="{DynamicResource Destaque}"/>
                   <Setter TargetName="Ponto" Property="Visibility" Value="Visible"/>
                 </Trigger>
               </ControlTemplate.Triggers>
@@ -420,7 +440,7 @@
 
       <!-- ComboBox escuro -->
       <Style TargetType="ComboBox">
-        <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
         <Setter Property="Height" Value="38"/>
         <Setter Property="MaxDropDownHeight" Value="320"/>
         <Setter Property="Cursor" Value="Hand"/>
@@ -432,15 +452,15 @@
                               IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
                   <ToggleButton.Template>
                     <ControlTemplate TargetType="ToggleButton">
-                      <Border x:Name="B" Background="{StaticResource Superficie}" BorderBrush="{StaticResource Linha}" BorderThickness="1" CornerRadius="10">
+                      <Border x:Name="B" Background="{DynamicResource Superficie}" BorderBrush="{DynamicResource Linha}" BorderThickness="1" CornerRadius="10">
                         <Path Data="{StaticResource IcChevron}" Style="{StaticResource Icone}" Width="14" Height="14" HorizontalAlignment="Right" Margin="0,0,12,0"/>
                       </Border>
                       <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                          <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource LinhaForte}"/>
+                          <Setter TargetName="B" Property="BorderBrush" Value="{DynamicResource LinhaForte}"/>
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
-                          <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Destaque}"/>
+                          <Setter TargetName="B" Property="BorderBrush" Value="{DynamicResource Destaque}"/>
                         </Trigger>
                       </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -452,7 +472,7 @@
                                   ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"/>
                 <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}"
                        AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
-                  <Border Background="{StaticResource Superficie2}" BorderBrush="{StaticResource LinhaForte}" BorderThickness="1"
+                  <Border Background="{DynamicResource Superficie2}" BorderBrush="{DynamicResource LinhaForte}" BorderThickness="1"
                           CornerRadius="12" Margin="0,4,0,0" Padding="6"
                           MinWidth="{Binding ActualWidth, ElementName=Raiz}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -472,7 +492,7 @@
       </Style>
 
       <Style TargetType="ComboBoxItem">
-        <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Template">
           <Setter.Value>
@@ -482,7 +502,7 @@
               </Border>
               <ControlTemplate.Triggers>
                 <Trigger Property="IsHighlighted" Value="True">
-                  <Setter TargetName="B" Property="Background" Value="{StaticResource Linha}"/>
+                  <Setter TargetName="B" Property="Background" Value="{DynamicResource Linha}"/>
                 </Trigger>
                 <Trigger Property="IsSelected" Value="True">
                   <Setter TargetName="B" Property="Background" Value="#330078D4"/>
@@ -510,13 +530,13 @@
         <Setter Property="Template">
           <Setter.Value>
             <ControlTemplate TargetType="Thumb">
-              <Border x:Name="P" Background="#33FFFFFF" CornerRadius="3" Margin="3"/>
+              <Border x:Name="P" Background="{DynamicResource Tone33FFFFFF}" CornerRadius="3" Margin="3"/>
               <ControlTemplate.Triggers>
                 <Trigger Property="IsMouseOver" Value="True">
-                  <Setter TargetName="P" Property="Background" Value="#55FFFFFF"/>
+                  <Setter TargetName="P" Property="Background" Value="{DynamicResource Tone55FFFFFF}"/>
                 </Trigger>
                 <Trigger Property="IsDragging" Value="True">
-                  <Setter TargetName="P" Property="Background" Value="#77FFFFFF"/>
+                  <Setter TargetName="P" Property="Background" Value="{DynamicResource Tone77FFFFFF}"/>
                 </Trigger>
               </ControlTemplate.Triggers>
             </ControlTemplate>
@@ -564,8 +584,8 @@
 
       <Style TargetType="ProgressBar">
         <Setter Property="Height" Value="6"/>
-        <Setter Property="Foreground" Value="{StaticResource Destaque}"/>
-        <Setter Property="Background" Value="{StaticResource Superficie2}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Destaque}"/>
+        <Setter Property="Background" Value="{DynamicResource Superficie2}"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="Template">
           <Setter.Value>

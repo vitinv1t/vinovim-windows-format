@@ -73,7 +73,7 @@ public partial class ItemBarra : UserControl
         Rotulo.Opacity = o;
     }
 
-    private void Pintar()
+    internal void Pintar()
     {
         Brush cor;
         if (_perigo) cor = new SolidColorBrush(Color.FromRgb(0xFB, 0x71, 0x85));

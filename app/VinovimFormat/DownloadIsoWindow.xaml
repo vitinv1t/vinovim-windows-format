@@ -6,23 +6,23 @@
         Width="1020" Height="760" MinWidth="760" MinHeight="520"
         WindowStartupLocation="CenterOwner"
         FontFamily="{StaticResource Fonte}" FontSize="14"
-        Background="{StaticResource Fundo}" Foreground="{StaticResource Texto}"
+        Background="{DynamicResource Fundo}" Foreground="{DynamicResource Texto}"
         SourceInitialized="Window_SourceInitialized" Loaded="Window_Loaded">
   <DockPanel>
-    <Border DockPanel.Dock="Top" Background="{StaticResource Superficie}" BorderBrush="{StaticResource Linha}" BorderThickness="0,0,0,1" Padding="20,14">
+    <Border DockPanel.Dock="Top" Background="{DynamicResource Superficie}" BorderBrush="{DynamicResource Linha}" BorderThickness="0,0,0,1" Padding="20,14">
       <DockPanel>
         <Button DockPanel.Dock="Right" Content="Fechar" Click="BtnFechar_Click" VerticalAlignment="Center"/>
-        <Path DockPanel.Dock="Left" Style="{StaticResource Icone}" Data="{StaticResource IcDownload}" Stroke="{StaticResource Destaque}" Width="18" Height="18" Margin="0,0,14,0" VerticalAlignment="Top"/>
+        <Path DockPanel.Dock="Left" Style="{StaticResource Icone}" Data="{StaticResource IcDownload}" Stroke="{DynamicResource Destaque}" Width="18" Height="18" Margin="0,0,14,0" VerticalAlignment="Top"/>
         <StackPanel Margin="0,0,16,0">
           <TextBlock x:Name="TxtTitulo" FontWeight="SemiBold" Text="Página oficial da Microsoft"/>
-          <TextBlock x:Name="TxtInstrucoes" Foreground="{StaticResource TextoFraco}" FontSize="13" TextWrapping="Wrap" Margin="0,3,0,0"
+          <TextBlock x:Name="TxtInstrucoes" Foreground="{DynamicResource TextoFraco}" FontSize="13" TextWrapping="Wrap" Margin="0,3,0,0"
                      Text="Escolha a edição e o idioma e carregue no botão de download de 64 bits. A app guarda a ISO e trata do resto."/>
         </StackPanel>
       </DockPanel>
     </Border>
     <Grid>
       <wv2:WebView2 x:Name="Navegador"/>
-      <TextBlock x:Name="TxtCarregar" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource TextoFraco}" Text="A abrir a página da Microsoft…"/>
+      <TextBlock x:Name="TxtCarregar" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextoFraco}" Text="A abrir a página da Microsoft…"/>
     </Grid>
   </DockPanel>
 </Window>

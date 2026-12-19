@@ -12,21 +12,21 @@
             <ColumnDefinition Width="Auto"/>
           </Grid.ColumnDefinitions>
           <Grid Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,1,0,0">
-            <Ellipse x:Name="Circulo" Stroke="{StaticResource LinhaForte}" StrokeThickness="1.5"/>
+            <Ellipse x:Name="Circulo" Stroke="{DynamicResource LinhaForte}" StrokeThickness="1.5"/>
             <Path x:Name="Ic" Style="{StaticResource Icone}" Data="{StaticResource IcCheck}" Width="13" Height="13" Visibility="Collapsed"/>
-            <Path x:Name="Roda" Style="{StaticResource Icone}" Data="{StaticResource IcSpinner}" Stroke="{StaticResource DestaqueTexto}"
+            <Path x:Name="Roda" Style="{StaticResource Icone}" Data="{StaticResource IcSpinner}" Stroke="{DynamicResource DestaqueTexto}"
                   StrokeThickness="2" Width="20" Height="20" Visibility="Collapsed" RenderTransformOrigin="0.5,0.5">
               <Path.RenderTransform><RotateTransform/></Path.RenderTransform>
             </Path>
           </Grid>
           <StackPanel Grid.Column="1" VerticalAlignment="Center">
-            <TextBlock x:Name="Nome" Text="{Binding Nome}" Foreground="{StaticResource TextoMudo}" FontSize="14" TextWrapping="Wrap"/>
+            <TextBlock x:Name="Nome" Text="{Binding Nome}" Foreground="{DynamicResource TextoMudo}" FontSize="14" TextWrapping="Wrap"/>
             <TextBlock x:Name="Linha2" Text="{Binding Linha}" FontFamily="{StaticResource FonteMono}" FontSize="11.5"
-                       Foreground="{StaticResource TextoMudo}" TextTrimming="CharacterEllipsis" Margin="0,3,0,0" Visibility="Collapsed"/>
+                       Foreground="{DynamicResource TextoMudo}" TextTrimming="CharacterEllipsis" Margin="0,3,0,0" Visibility="Collapsed"/>
           </StackPanel>
           <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Top" Margin="12,2,0,0">
-            <TextBlock Text="{Binding Detalhe}" Foreground="{StaticResource TextoFraco}" FontSize="12.5" Margin="0,0,10,0"/>
-            <TextBlock Text="{Binding Duracao}" FontFamily="{StaticResource FonteMono}" Foreground="{StaticResource TextoMudo}" FontSize="12" MinWidth="52" TextAlignment="Right"/>
+            <TextBlock Text="{Binding Detalhe}" Foreground="{DynamicResource TextoFraco}" FontSize="12.5" Margin="0,0,10,0"/>
+            <TextBlock Text="{Binding Duracao}" FontFamily="{StaticResource FonteMono}" Foreground="{DynamicResource TextoMudo}" FontSize="12" MinWidth="52" TextAlignment="Right"/>
           </StackPanel>
         </Grid>
       </Border>
@@ -35,9 +35,9 @@
           <Setter TargetName="Linha" Property="Background" Value="#0D0078D4"/>
           <Setter TargetName="Circulo" Property="Visibility" Value="Collapsed"/>
           <Setter TargetName="Roda" Property="Visibility" Value="Visible"/>
-          <Setter TargetName="Nome" Property="Foreground" Value="{StaticResource Texto}"/>
+          <Setter TargetName="Nome" Property="Foreground" Value="{DynamicResource Texto}"/>
           <Setter TargetName="Nome" Property="FontWeight" Value="SemiBold"/>
-          <Setter TargetName="Linha2" Property="Foreground" Value="{StaticResource DestaqueTexto}"/>
+          <Setter TargetName="Linha2" Property="Foreground" Value="{DynamicResource DestaqueTexto}"/>
           <DataTrigger.EnterActions>
             <BeginStoryboard x:Name="Girar">
               <Storyboard>
@@ -53,15 +53,15 @@
         <DataTrigger Binding="{Binding Estado}" Value="Feito">
           <Setter TargetName="Circulo" Property="Visibility" Value="Collapsed"/>
           <Setter TargetName="Ic" Property="Visibility" Value="Visible"/>
-          <Setter TargetName="Ic" Property="Stroke" Value="{StaticResource Ok}"/>
-          <Setter TargetName="Nome" Property="Foreground" Value="{StaticResource TextoFraco}"/>
+          <Setter TargetName="Ic" Property="Stroke" Value="{DynamicResource Ok}"/>
+          <Setter TargetName="Nome" Property="Foreground" Value="{DynamicResource TextoFraco}"/>
         </DataTrigger>
         <DataTrigger Binding="{Binding Estado}" Value="Erro">
           <Setter TargetName="Circulo" Property="Visibility" Value="Collapsed"/>
           <Setter TargetName="Ic" Property="Visibility" Value="Visible"/>
           <Setter TargetName="Ic" Property="Data" Value="{StaticResource IcX}"/>
-          <Setter TargetName="Ic" Property="Stroke" Value="{StaticResource Erro}"/>
-          <Setter TargetName="Nome" Property="Foreground" Value="{StaticResource Erro}"/>
+          <Setter TargetName="Ic" Property="Stroke" Value="{DynamicResource Erro}"/>
+          <Setter TargetName="Nome" Property="Foreground" Value="{DynamicResource Erro}"/>
         </DataTrigger>
         <DataTrigger Binding="{Binding Estado}" Value="Saltada">
           <Setter TargetName="Circulo" Property="StrokeDashArray" Value="2 2"/>
@@ -70,7 +70,7 @@
     </DataTemplate>
   </UserControl.Resources>
   <Grid>
-    <Border x:Name="Trilho" Width="1.5" Background="{StaticResource Linha}" HorizontalAlignment="Left" Margin="27,30,0,30"/>
+    <Border x:Name="Trilho" Width="1.5" Background="{DynamicResource Linha}" HorizontalAlignment="Left" Margin="27,30,0,30"/>
     <ItemsControl x:Name="Itens" ItemTemplate="{StaticResource ModeloPasso}"/>
   </Grid>
 </UserControl>

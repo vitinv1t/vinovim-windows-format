@@ -62,6 +62,8 @@ public partial class MainWindow
 
     private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
     {
+        if (CommandKey(e)) { e.Handled = true; return; }
+        if (Palette.IsVisible) return;
         if (e.Key == Key.F11) { AlternarEcra(); e.Handled = true; }
         else if (e.Key == Key.Escape && _centroAberto) { MostrarCentro(false); e.Handled = true; }
         else if (e.Key == Key.Escape && RolagemDefinicoes.Visibility == Visibility.Visible) { MostrarDefinicoes(false); e.Handled = true; }

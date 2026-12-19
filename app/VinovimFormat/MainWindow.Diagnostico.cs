@@ -32,7 +32,13 @@ public partial class MainWindow
         if (icone is not null)
         {
             IcEstado.Data = (Geometry)FindResource(icone);
-            IcEstado.Stroke = (Brush)FindResource(corIcone);
+            IcEstado.SetResourceReference(System.Windows.Shapes.Shape.StrokeProperty,corIcone);
+            if (SystemParameters.ClientAreaAnimation && icone=="IcCheck")
+            {
+                IcEstado.StrokeDashArray=new DoubleCollection{32,32};
+                IcEstado.BeginAnimation(System.Windows.Shapes.Shape.StrokeDashOffsetProperty,
+                    new System.Windows.Media.Animation.DoubleAnimation(32,0,TimeSpan.FromMilliseconds(370)));
+            }
         }
     }
 
