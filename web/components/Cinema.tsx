@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Amanhecer } from "./Amanhecer";
 import { AppTeste } from "./AppTeste";
 import { ComoFunciona } from "./ComoFunciona";
 import { DownloadButton } from "./DownloadButton";
@@ -97,110 +98,6 @@ function PilulaAcao({ release, grande = false, escuro = false }: { release: Rele
 }
 
 /* ───────── hero ───────── */
-function Hero({ release }: { release: Release | null }) {
-  const t = useT();
-  const raiz = useRef<HTMLElement>(null);
-  const [entrou, setEntrou] = useState(false);
-  const [fora, setFora] = useState(false);
-  useProgresso(raiz as React.RefObject<HTMLElement>, (k) => setFora(k > 0.14));
-  useEffect(() => {
-    const repetir = () => {
-      setEntrou(false);
-      requestAnimationFrame(() => requestAnimationFrame(() => setEntrou(true)));
-    };
-    window.addEventListener("vinovim-topo", repetir);
-    return () => window.removeEventListener("vinovim-topo", repetir);
-  }, []);
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setEntrou(true));
-    const el = raiz.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(pointer: fine)").matches) return () => cancelAnimationFrame(id);
-    const mover = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", (((e.clientX - r.left) / r.width - 0.5) * 2).toFixed(3));
-      el.style.setProperty("--my", (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(3));
-    };
-    el.addEventListener("pointermove", mover);
-    return () => {
-      cancelAnimationFrame(id);
-      el.removeEventListener("pointermove", mover);
-    };
-  }, []);
-  return (
-    <section id="inicio" ref={raiz} className={`cn-hero cn-ab${entrou ? " entrou" : ""}`}>
-     <div className="cn-ab-i">
-      <div className={`cn-hero-t${fora ? " fora" : ""}`}>
-        <Rotulo icone="panel">{t("Feito para Windows")}</Rotulo>
-        <h1>
-          <span>{t("Formate o Windows")}</span> <span>{t("sem pen-drive.")}</span>
-        </h1>
-        <p>{t("Uma forma mais simples de formatar, reinstalar e reparar o Windows, e de saber o que vai acontecer antes de acontecer.")}</p>
-        <PilulaAcao release={release} grande />
-        <small>{t("Só para PCs com Windows 10 e 11 · x64 e ARM64")}</small>
-      </div>
-      <div className="cn-hero-f" aria-hidden="true">
-        <div className="cn-stage">
-          <div className="cn-halo" />
-          <div className="cn-gj">
-            <AppTeste />
-            <div className="cn-ov cn-ov-b">
-              <Papel className="fundo" />
-              <div className="cn-ov-p">
-                <JanelaWin titulo="Vinovim" className="ovj">
-                  <MiniModo ativo={1} />
-                </JanelaWin>
-                <JanelaWin titulo="Vinovim" className="ovj">
-                  <MiniIso pct={78} />
-                </JanelaWin>
-              </div>
-            </div>
-            <div className="cn-ov cn-ov-c">
-              <Papel className="fundo" />
-              <div className="cn-ov-p tres">
-                <JanelaWin titulo="Vinovim" className="ovj">
-                  <MiniModo ativo={0} />
-                </JanelaWin>
-                <JanelaWin titulo="Vinovim Windows Format" className="ovj">
-                  <MiniDiag ate={6} grande />
-                </JanelaWin>
-                <JanelaWin titulo="Vinovim" className="ovj">
-                  <MiniConf />
-                </JanelaWin>
-              </div>
-              <div className="cn-tarefas">
-                <i className="w" />
-                <i />
-                <i />
-                <i />
-                <span>PT</span>
-              </div>
-            </div>
-          </div>
-          <div className="cn-cards">
-            <div className="ct ct-d">
-              <JanelaWin titulo="Vinovim">
-                <MiniConf />
-              </JanelaWin>
-            </div>
-            <div className="ct ct-c">
-              <JanelaWin titulo="Vinovim">
-                <MiniIso pct={64} />
-              </JanelaWin>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="cn-ab-hs">
-        <h2 className="cn-ab-h a">{t("O que vai acontecer deve ver-se antes de acontecer.")}</h2>
-        <h2 className="cn-ab-h b">{t("Pare de imaginar. Veja a app.")}</h2>
-        <h2 className="cn-ab-h c">{t("Feito por quem se fartou de formatar às cegas.")}</h2>
-      </div>
-     </div>
-    </section>
-  );
-}
-
-/* ───────── funcionalidade A: diagnóstico com visto a acender no scroll ───────── */
 function LinhaDiag() {
   const t = useT();
   const ref = useRef<HTMLDivElement>(null);
@@ -810,12 +707,12 @@ export function Cinema({ release: inicial }: { release: Release | null }) {
   return (
     <>
       <Topo release={release} />
-      <main className="cn">
-        <Hero release={release} />
+      <main className="cn sunrise">
+        <Amanhecer />
+        <Jogo />
         <LinhaDiag />
         <LinhaIso />
         <Comparar />
-        <Jogo />
         <Fluxo />
         <Disco />
         <Bento />
