@@ -5,11 +5,10 @@ import {useIdioma} from "./Idioma";
 import "./vinovim.css";
 
 export function GooeyNav({items,active,label}:{items:{id:string;label:string;href:string}[];active:string;label:string}){
- const reduce=useReducedMotion();
+
  return <nav className="gooey-nav gooey-nav--framed" aria-label={label}>
  <ul className="gooey-nav__list">{items.map(item=><li key={item.id} className="gooey-nav__item">
  <a href={item.href} aria-current={active===item.id?"location":undefined} className="gooey-nav__link">
- {active===item.id&&<motion.span aria-hidden layoutId="vinovim-pill" className="v-pill" transition={{duration:reduce?0:.24,ease:[.22,1,.36,1]}}/>}
  <span>{item.label}</span></a></li>)}</ul></nav>
 }
 export function BarTheme(){

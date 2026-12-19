@@ -1,15 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Cormorant_Garamond, Unbounded } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { SmoothScroll } from "@/components/SmoothScroll";
 import { IdiomaProvider } from "@/components/Idioma";
 import { AdminBar } from "@/components/AdminBar";
 import "./globals.css";
 import "./cinema.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
-const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["300", "400", "500"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
-const largo = Unbounded({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-largo", display: "swap" });
+const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["300", "400", "500"], style: ["normal", "italic"], variable: "--font-serif", preload: false, display: "swap" });
+const largo = Unbounded({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-largo", preload: false, display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
@@ -41,7 +40,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pt-PT" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable} ${serif.variable} ${largo.variable}`}>
       <body>
         <IdiomaProvider>
-          <SmoothScroll />
           {children}
           <AdminBar />
         </IdiomaProvider>

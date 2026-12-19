@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { GooeyNav, BarTheme, SpecularButton } from "./VinovimUI";
-import { AssistenteAjuda } from "./AssistenteAjuda";
+import dynamic from "next/dynamic";
+const AssistenteAjuda=dynamic(()=>import("./AssistenteAjuda").then(m=>m.AssistenteAjuda));
 import { Amanhecer } from "./Amanhecer";
 import { AppTeste } from "./AppTeste";
 import { ComoFunciona } from "./ComoFunciona";
@@ -39,31 +40,24 @@ const ICONES_CASOS: NomeIcone[] = ["activity", "power", "wrench", "rotate", "har
 /* ───────── topo ───────── */
 export function Topo({ release = null }: { release?: Release | null }) {
   const t = useT();
-  const [rolou, setRolou] = useState(false);
-  const [ativa, setAtiva] = useState("inicio");
-  useEffect(() => {
-    const f = () => setRolou(window.scrollY > 24);
-    f();
-    window.addEventListener("scroll", f, { passive: true });
-    if (window.location.pathname.startsWith("/ajuda")) {
-      setAtiva("ajuda");
-      return () => window.removeEventListener("scroll", f);
-    }
-    const els = LIGACOES.map((l) => document.getElementById(l.id)).filter((e): e is HTMLElement => !!e);
-    const obs = new IntersectionObserver(
-      (es) => {
-        for (const e of es) if (e.isIntersecting) setAtiva(e.target.id);
-      },
-      { rootMargin: "-40% 0px -55% 0px" },
-    );
-    els.forEach((e) => obs.observe(e));
-    return () => {
-      window.removeEventListener("scroll", f);
-      obs.disconnect();
+  const [ativa,setAtiva]=useState("inicio");
+  useEffect(()=>{
+    if(location.pathname.startsWith("/ajuda")){setAtiva("ajuda");return}
+    const sections=LIGACOES.filter(l=>l.id!=="ajuda").map(l=>document.getElementById(l.id)).filter((el):el is HTMLElement=>!!el);
+    let frame=0;
+    const update=()=>{
+      frame=0;
+      const anchor=Math.min(180,innerHeight*.28);
+      let current="inicio";
+      for(const section of sections)if(section.getBoundingClientRect().top<=anchor)current=section.id;
+      setAtiva(current);
     };
-  }, []);
+    const scroll=()=>{if(!frame)frame=requestAnimationFrame(update)};
+    update(); window.addEventListener("scroll",scroll,{passive:true});window.addEventListener("resize",scroll);
+    return ()=>{window.removeEventListener("scroll",scroll);window.removeEventListener("resize",scroll);cancelAnimationFrame(frame)};
+  },[]);
   return (
-    <header className={`cn-topo v-bar${rolou ? " rolou" : ""}`}>
+    <header className="cn-topo v-bar">
       <a className="cn-marca" href="/" aria-label={t("Vinovim Windows Format, início")}>
         <Logo tamanho={26} />
         <b>Vinovim</b>
@@ -75,7 +69,7 @@ export function Topo({ release = null }: { release?: Release | null }) {
         <a className="cn-ajuda-m" href="/ajuda">
           {t("Ajuda")}
         </a>
-        <PilulaAcao release={release} />
+        {!EM_BREVE && <PilulaAcao release={release} />}
       </div>
     </header>
   );
@@ -85,12 +79,7 @@ function PilulaAcao({ release, grande = false, escuro = false }: { release: Rele
   const t = useT();
   if (!EM_BREVE && release) return <DownloadButton release={release} escuro={escuro} />;
   return (
-    <span className={`cn-pil${grande ? " g" : ""}${escuro ? " e" : ""}`}>
-      <i>
-        <Logo tamanho={grande ? 16 : 13} />
-      </i>
-      {t("Em breve")}
-    </span>
+    <span className="vv-status">{t("Em breve")}</span>
   );
 }
 
@@ -109,7 +98,7 @@ function LinhaDiag() {
           <p>{t("Espaço, energia, ativação, BitLocker e saúde do disco são verificados primeiro. Se algo não estiver bem, a app avisa e explica o que fazer.")}</p>
           <a className="cn-btn" href="#como-funciona">
             {t("Ver como funciona")}
-            <Icon nome="arrowRight" tamanho={16} />
+            
           </a>
         </div>
         <div className="cn-lin-v">
@@ -135,9 +124,9 @@ function LinhaIso() {
           <Palavras texto={t("Qualquer ISO oficial vira um instalador.")} />
           <p>{t("Descarregue a ISO da Microsoft dentro da app, ou arraste a que já tem. A app confirma que serve ao seu processador.")}</p>
           <ul className="cn-linhas">
-            <li><Icon nome="download" tamanho={14} />{t("Descarregue a ISO oficial dentro da app")}</li>
-            <li><Icon nome="upload" tamanho={14} />{t("Arraste, escolha ou cole uma ISO que já tenha")}</li>
-            <li><Icon nome="cpu" tamanho={14} />{t("Confirma a arquitetura x64 ou ARM64")}</li>
+            <li>{t("Descarregue a ISO oficial dentro da app")}</li>
+            <li>{t("Arraste, escolha ou cole uma ISO que já tenha")}</li>
+            <li>{t("Confirma a arquitetura x64 ou ARM64")}</li>
           </ul>
         </div>
         <div className="cn-quadro" aria-hidden="true">
@@ -207,7 +196,7 @@ function Comparar() {
             </div>
             <div className="cn-puxa" aria-hidden="true">
               <i>
-                <Icon nome="arrowRight" tamanho={14} />
+                
               </i>
             </div>
             <input
@@ -392,7 +381,7 @@ function Disco() {
 /* ───────── bento ───────── */
 function Bento() {
   const t = useT();
-  const cores = ["#4cc2ff", "#ff7a59", "#4ade80", "#fbbf24", "#c084fc", "#38bdf8"];
+  const cores = VERIFICA.map(()=>"#91b9ec");
   return (
     <section className="cn-s">
       <div className="cn-w">
@@ -409,9 +398,7 @@ function Bento() {
               </span>
               <h3>{t(v.titulo)}</h3>
               <p>{t(v.texto)}</p>
-              <span className="cn-ic g" style={{ ["--c" as string]: cores[i] } as CSSProperties}>
-                <Icon nome={v.icone} tamanho={26} />
-              </span>
+              
             </Reveal>
           ))}
         </div>
@@ -430,6 +417,15 @@ function Bento() {
 }
 
 /* ───────── assistente a sério, com a mesma base da página de Ajuda ───────── */
+function LazyHelp(){
+ const ref=useRef<HTMLDivElement>(null);
+ const [ready,setReady]=useState(false);
+ useEffect(()=>{
+   const observer=new IntersectionObserver(([e])=>{if(e.isIntersecting){setReady(true);observer.disconnect()}},{rootMargin:"600px"});
+   observer.observe(ref.current!);return ()=>observer.disconnect();
+ },[]);
+ return <div ref={ref} style={{minHeight:470}}>{ready&&<AssistenteAjuda/>}</div>
+}
 function AjudaViva(){
  const t=useT();
  return <section id="ajuda" className="cn-s">
@@ -439,7 +435,7 @@ function AjudaViva(){
     <Palavras texto={t("Pergunte. Receba a resposta.")}/></div>
     <SpecularButton onClick={()=>window.location.assign("/ajuda")}>{t("Abrir a Ajuda")}</SpecularButton>
    </div>
-   <AssistenteAjuda/>
+   <LazyHelp/>
   </div>
  </section>
 }
@@ -447,8 +443,8 @@ function AjudaViva(){
 function Versoes({ release }: { release: Release | null }) {
   const t = useT();
   const planos = [
-    { nome: "Windows x64", sub: "Intel e AMD", itens: ["Windows 10 e 11", "Formatar, reinstalar e reparar", "ISO oficial dentro da app", "Cópia de segurança de drivers e Wi-Fi"], dest: false },
-    { nome: "Windows ARM64", sub: "Snapdragon e outros ARM", itens: ["Windows 11 ARM", "Formatar, reinstalar e reparar", "ISO oficial dentro da app", "Cópia de segurança de drivers e Wi-Fi"], dest: true },
+    { nome: "Windows x64", sub: "Intel e AMD", itens: ["Windows 10 e 11", "Formatar, reinstalar e reparar", "ISO oficial dentro da app", "Cópia de segurança de drivers e Wi-Fi"] },
+    { nome: "Windows ARM64", sub: "Snapdragon e outros ARM", itens: ["Windows 11 ARM", "Formatar, reinstalar e reparar", "ISO oficial dentro da app", "Cópia de segurança de drivers e Wi-Fi"] },
   ];
   return (
     <section className="cn-s">
@@ -460,18 +456,18 @@ function Versoes({ release }: { release: Release | null }) {
         </Reveal>
         <div className="cn-planos">
           {planos.map((p, i) => (
-            <Reveal key={p.nome} className={`cn-plano${p.dest ? " d" : ""}`} atraso={i * 0.1}>
+            <Reveal key={p.nome} className="cn-plano" atraso={i * 0.1}>
               <h3>{t(p.nome)}</h3>
               <small>{t(p.sub)}</small>
               <ul>
                 {p.itens.map((x) => (
                   <li key={x}>
-                    <Icon nome="check" tamanho={14} />
+                    
                     {t(x)}
                   </li>
                 ))}
               </ul>
-              <PilulaAcao release={release} grande escuro={p.dest} />
+              <PilulaAcao release={release} grande />
             </Reveal>
           ))}
         </div>
@@ -527,7 +523,7 @@ function Perguntas() {
           </Reveal>
           <a className="cn-btn" href="/ajuda">
             {t("Falar com o assistente")}
-            <Icon nome="arrowRight" tamanho={16} />
+            
           </a>
         </div>
         <div className="cn-faq">
@@ -553,23 +549,8 @@ export function RodapeCinema({ release = null }: { release?: Release | null }) {
     <footer className="cn-rodape">
       <div className="cn-w">
         <div className="cn-rod-c">
-          <div className="cn-rod-l">
-            <a className="cn-marca" href="/">
-              <Logo tamanho={30} />
-              <b>Vinovim</b>
-            </a>
-            <h2>
-              {t("Formate o Windows")}
-              <br />
-              <span>{t("sem pen-drive.")}</span>
-            </h2>
-            <div className="cn-rod-a">
-              <PilulaAcao release={release} grande />
-              <span className="cn-chip">
-                <Icon nome="panel" tamanho={13} />
-                {t("Feito para Windows")}
-              </span>
-            </div>
+          <div className="cn-rod-l"><a className="cn-marca" href="/"><Logo tamanho={24}/><b>Vinovim Windows</b></a>
+            <p>{t("Feito para Windows")} 10 / 11</p>
           </div>
           <nav aria-label={t("Produto")}>
             <b>{t("Produto")}</b>
@@ -602,31 +583,23 @@ export function RodapeCinema({ release = null }: { release?: Release | null }) {
               }}
             >
               {t("Voltar ao topo")}
-              <i>
-                <Icon nome="arrowRight" tamanho={13} />
-              </i>
+              
             </a>
           </div>
         </div>
         <div className="cn-notas">
           <div>
-            <span className="cn-ic">
-              <Icon nome="shield" tamanho={18} />
-            </span>
+            
             <h3>{t("Permissões")}</h3>
             <p>{t("A app pede administrador porque mexe em partições e no arranque. Só o faz depois de si e nunca envia dados do seu PC.")}</p>
           </div>
           <div>
-            <span className="cn-ic">
-              <Icon nome="fileCheck" tamanho={18} />
-            </span>
+            
             <h3>{t("Marcas")}</h3>
             <p>{t("Windows é marca da Microsoft. Projeto independente.")}</p>
           </div>
           <div>
-            <span className="cn-ic">
-              <Icon nome="check" tamanho={18} />
-            </span>
+            
             <h3>{t("Gratuito")}</h3>
             <p>{t("Sem subscrição, sem anúncios e sem contas. A ISO é a oficial da Microsoft.")}</p>
           </div>
@@ -652,7 +625,7 @@ export function Cinema({ release: inicial }: { release: Release | null }) {
         <Bento />
         <AjudaViva />
         <Versoes release={release} />
-        <Fita />
+
         <Perguntas />
       </main>
       <RodapeCinema release={release} />
