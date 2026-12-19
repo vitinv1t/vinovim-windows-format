@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { SignalOrb, PulseHeart, SpecularButton } from "@/components/VinovimUI";
 import { useIdioma } from "@/components/Idioma";
 import { RodapeCinema, Topo } from "@/components/Cinema";
 import { Palavras, Rotulo } from "@/components/CinemaUI";
@@ -9,59 +10,47 @@ import { AssistenteAjuda } from "@/components/AssistenteAjuda";
 import { Reveal } from "@/components/Reveal";
 import { ITENS, type L4 } from "@/lib/ajudaBase";
 
-const TITULO: L4 = { "pt-PT": "Problemas comuns resolvidos num instante.", en: "Common problems solved in an instant.", es: "Problemas comunes resueltos al instante.", "pt-BR": "Problemas comuns resolvidos num instante." };
-const ROTULO: L4 = { "pt-PT": "Ajuda inteligente", en: "Smart help", es: "Ayuda inteligente", "pt-BR": "Ajuda inteligente" };
-const INTRO: L4 = {
-  "pt-PT": "Escreva ou fale com o assistente, ou abra um dos guias abaixo. Cada resposta diz-lhe o que fazer, passo a passo.",
-  en: "Type or speak to the assistant, or open one of the guides below. Each answer tells you what to do, step by step.",
-  es: "Escriba o hable con el asistente, o abra una de las guías de abajo. Cada respuesta le dice qué hacer, paso a paso.",
-  "pt-BR": "Escreva ou fale com o assistente, ou abra um dos guias abaixo. Cada resposta diz o que fazer, passo a passo.",
-};
+const TITULO: L4={"pt-PT":"Como podemos", "pt-BR":"Como podemos", en:"How can we",es:"¿Cómo podemos"};
+const FINAL: L4={"pt-PT":"ajudar?", "pt-BR":"ajudar?", en:"help?",es:"ayudarte?"};
+const SAVE:L4={"pt-PT":"Guardar guia","pt-BR":"Salvar guia",en:"Save guide",es:"Guardar guía"};
+const SAVED:L4={"pt-PT":"Guia guardado","pt-BR":"Guia salvo",en:"Saved guide",es:"Guía guardada"};
+const INTRO:L4={"pt-PT":"Escreva ou diga o que aconteceu no seu PC. Pode também consultar os guias de instalação e recuperação.","pt-BR":"Digite ou diga o que aconteceu no seu PC, ou consulte os guias de instalação e recuperação.",en:"Type or say what happened on your PC, or browse the installation and recovery guides.",es:"Escribe o di qué ha pasado en tu PC, o consulta las guías de instalación y recuperación."};
 const PERGUNTAR: L4 = { "pt-PT": "Perguntar ao assistente", en: "Ask the assistant", es: "Preguntar al asistente", "pt-BR": "Perguntar ao assistente" };
 const GUIAS: L4 = { "pt-PT": "Guias passo a passo", en: "Step-by-step guides", es: "Guías paso a paso", "pt-BR": "Guias passo a passo" };
 const GUIAS_R: L4 = { "pt-PT": "Do erro à solução", en: "From error to solution", es: "Del error a la solución", "pt-BR": "Do erro à solução" };
 
 export function Ajuda() {
   const { idioma } = useIdioma();
-  const [entrou, setEntrou] = useState(false);
-  const raiz = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setEntrou(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
-  return (
-    <>
-      <Topo />
-      <main className="cn ajuda aj">
-        <section ref={raiz} className={`cn-aj-h${entrou ? " entrou" : ""}`}>
-          <div className="cn-aj-halo" aria-hidden="true" />
-          <div className="cn-w cn-aj-t">
-            <Rotulo icone="terminal" cor="rosa">{ROTULO[idioma]}</Rotulo>
-            <h1>{TITULO[idioma]}</h1>
-            <p>{INTRO[idioma]}</p>
-            <button
-              type="button"
-              className="cn-btn cn-btn-p"
-              onClick={() => {
-                const campo = document.querySelector<HTMLTextAreaElement>(".assist textarea");
-                campo?.scrollIntoView({ behavior: "smooth", block: "center" });
-                campo?.focus({ preventScroll: true });
-              }}
-            >
-              {PERGUNTAR[idioma]}
-              <Icon nome="arrowRight" tamanho={16} />
-            </button>
+  const [saved,setSaved]=useState<string[]>([]);
+  useEffect(()=>{try{
+    const list=JSON.parse(localStorage.getItem("vinovim-guides")||"[]");
+    if(Array.isArray(list))setSaved(list.filter(x=>ITENS.some(it=>it.p["pt-PT"]===x)));
+  }catch{}},[]);
+  const toggle=(id:string)=>{
+    const next=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
+    setSaved(next);
+    try{localStorage.setItem("vinovim-guides",JSON.stringify(next))}catch{}
+  };
+  return <>
+    <Topo/>
+    <main className="cn ajuda aj v-help">
+      <section className="cn-w v-intro">
+        <div className="v-lead">
+          <SignalOrb/>
+          <small>Vinovim Windows</small>
+          <h1>{TITULO[idioma]} <span>{FINAL[idioma]}</span></h1>
+          <p>{INTRO[idioma]}</p>
+          <div className="v-actions">
+            <SpecularButton onClick={()=>{
+              const field=document.querySelector<HTMLTextAreaElement>(".assist textarea");
+              field?.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+              field?.focus({preventScroll:true});
+            }}>{PERGUNTAR[idioma]}</SpecularButton>
+            <a href="#guias">{GUIAS[idioma]}</a>
           </div>
-        </section>
-
-        <section className="cn-s cn-aj-a">
-          <div className="cn-w">
-            <Reveal className="aj-ass">
-              <AssistenteAjuda />
-            </Reveal>
-          </div>
-        </section>
-
+        </div>
+        <AssistenteAjuda/>
+      </section>
         <section id="guias" className="cn-s cn-aj-g">
           <div className="cn-w">
             <div className="cn-cab">
@@ -82,6 +71,10 @@ export function Ajuda() {
                         <li key={j}>{r[idioma]}</li>
                       ))}
                     </ol>
+                    <div className="v-save">
+                      {saved.includes(it.p["pt-PT"])?SAVED[idioma]:SAVE[idioma]}
+                      <PulseHeart label={(saved.includes(it.p["pt-PT"])?SAVED:SAVE)[idioma]+" · "+it.p[idioma]} liked={saved.includes(it.p["pt-PT"])} count={saved.length} onChange={()=>toggle(it.p["pt-PT"])}/>
+                    </div>
                   </details>
                 </Reveal>
               ))}
@@ -90,6 +83,5 @@ export function Ajuda() {
         </section>
       </main>
       <RodapeCinema />
-    </>
-  );
+    </>;
 }
