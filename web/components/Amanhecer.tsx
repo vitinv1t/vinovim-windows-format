@@ -109,13 +109,13 @@ export function Amanhecer() {
         <small>Windows 10 &amp; 11 · x64 / ARM64</small>
         <h1>{t("Formate o Windows")}<br/><em>{t("sem pen-drive.")}</em></h1>
         <p>{t("Uma forma mais simples de formatar, reinstalar e reparar o Windows, e de saber o que vai acontecer antes de acontecer.")}</p>
-        <a href="#experimente">{t("Experimente a app")}　↗</a>
-        <a href="#como-funciona">{t("Como funciona")}　↓</a>
+        <a href="#experimente">{t("Experimente a app")}</a>
+        <a href="#como-funciona">{t("Como funciona")}</a>
       </div>
       <div className="dawn-result" inert>
         <small>Vinovim Windows Format</small>
         <h2>{t("Teste a app aqui mesmo.")}</h2>
-        <a href="#experimente">{t("Experimente a app")}　↓</a>
+        <a href="#experimente">{t("Experimente a app")}</a>
       </div>
     </div>
   </section>;
