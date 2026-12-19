@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { GooeyNav, BarTheme, SpecularButton } from "./VinovimUI";
+import PillNav from "./PillNav";
+import { BarTheme, SpecularButton } from "./VinovimUI";
 import dynamic from "next/dynamic";
 const AssistenteAjuda=dynamic(()=>import("./AssistenteAjuda").then(m=>m.AssistenteAjuda));
 import { Amanhecer } from "./Amanhecer";
@@ -20,10 +21,12 @@ import type { Release } from "@/lib/release";
 
 const LIGACOES = [
   { id: "inicio", nome: "Início" },
+  { id: "experimente", nome: "Demonstração" },
   { id: "funcionalidades", nome: "Funcionalidades" },
   { id: "como-funciona", nome: "Como funciona" },
-  { id: "ajuda", nome: "Ajuda" },
+  { id: "versoes", nome: "Versões" },
   { id: "perguntas", nome: "Perguntas" },
+  { id: "ajuda", nome: "Ajuda" },
 ] as const;
 
 const FLUXO: { n: string; icone: NomeIcone; titulo: string; texto: string }[] = [
@@ -40,6 +43,12 @@ const ICONES_CASOS: NomeIcone[] = ["activity", "power", "wrench", "rotate", "har
 /* ───────── topo ───────── */
 export function Topo({ release = null }: { release?: Release | null }) {
   const t = useT();
+  const {idioma}=useIdioma();
+  const [light,setLight]=useState(false);
+  const links=LIGACOES.map(({id,nome})=>({
+    href:id==="ajuda"?"/ajuda":"/#"+id,
+    label:id==="experimente"?(idioma==="en"?"Demo":idioma==="es"?"Demostración":nome):id==="versoes"?(idioma==="en"?"Versions":idioma==="es"?"Versiones":nome):t(nome)
+  }));
   const [ativa,setAtiva]=useState("inicio");
   useEffect(()=>{
     if(location.pathname.startsWith("/ajuda")){setAtiva("ajuda");return}
@@ -57,18 +66,17 @@ export function Topo({ release = null }: { release?: Release | null }) {
     return ()=>{window.removeEventListener("scroll",scroll);window.removeEventListener("resize",scroll);cancelAnimationFrame(frame)};
   },[]);
   return (
-    <header className="cn-topo v-bar">
-      <a className="cn-marca" href="/" aria-label={t("Vinovim Windows Format, início")}>
-        <Logo tamanho={26} />
-        <b>Vinovim</b>
-      </a>
-      <GooeyNav active={ativa} label={t("Secções")} items={LIGACOES.map(l=>({id:l.id,label:t(l.nome),href:l.id==="ajuda"?"/ajuda":"/#"+l.id}))}/>
+    <header className="cn-topo v-bar v-pill-header">
+      <div className="v-pill-host">
+        <PillNav items={links} activeHref={ativa==="ajuda"?"/ajuda":"/#"+ativa}
+          logo={<Logo tamanho={26}/>} logoHref="/#inicio" logoAlt={t("Vinovim Windows Format, início")}
+          ariaLabel={"Vinovim Windows · "+t("Secções")} theme={light?"light":"dark"}
+          menuLabels={idioma==="en"?["Open menu","Close menu"]:idioma==="es"?["Abrir menú","Cerrar menú"]:["Abrir menu","Fechar menu"]}
+          intro={false} bounce={.08} stretch={.12} barColor={light?"#f6f7faed":"#17181bee"}/>
+      </div>
       <div className="cn-dir">
-        <BarTheme />
+        <BarTheme light={light} set={setLight}/>
         <SeletorIdioma />
-        <a className="cn-ajuda-m" href="/ajuda">
-          {t("Ajuda")}
-        </a>
         {!EM_BREVE && <PilulaAcao release={release} />}
       </div>
     </header>
@@ -447,7 +455,7 @@ function Versoes({ release }: { release: Release | null }) {
     { nome: "Windows ARM64", sub: "Snapdragon e outros ARM", itens: ["Windows 11 ARM", "Formatar, reinstalar e reparar", "ISO oficial dentro da app", "Cópia de segurança de drivers e Wi-Fi"] },
   ];
   return (
-    <section className="cn-s">
+    <section id="versoes" className="cn-s">
       <div className="cn-w">
         <Reveal className="cn-cab c">
           <Rotulo icone="download" cor="azul">{t("Disponibilidade")}</Rotulo>
