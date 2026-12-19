@@ -24,11 +24,38 @@ public partial class MainWindow
         { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } });
     }
 
+    readonly ScaleTransform _glass = new();
+    readonly ScaleTransform _zoom = new();
+    readonly TranslateTransform _travel = new();
+    readonly List<Models.Notificacao> _quiet = new();
+
+    static void Pulse(ScaleTransform scale, double peak, int duration)
+    {
+        if (!SystemParameters.ClientAreaAnimation) return;
+        foreach (var axis in new[] { ScaleTransform.ScaleXProperty, ScaleTransform.ScaleYProperty })
+            scale.BeginAnimation(axis, new DoubleAnimationUsingKeyFrames
+            {
+                KeyFrames = {
+                    new EasingDoubleKeyFrame(peak,TimeSpan.FromMilliseconds(duration*.34),new CubicEase{EasingMode=EasingMode.EaseOut}),
+                    new EasingDoubleKeyFrame(1,TimeSpan.FromMilliseconds(duration),new BackEase{Amplitude=.45,EasingMode=EasingMode.EaseOut})
+                }
+            });
+    }
+
+    void GlassPulse()
+    {
+        if (!SystemParameters.ClientAreaAnimation) return;
+        Pulse(_glass, 1.14, 345);
+        var rim = new SolidColorBrush(Tema.Light ? Color.FromArgb(60, 20, 30, 50) : Color.FromArgb(60, 255, 255, 255));
+        Lens.BorderBrush = rim;
+        rim.BeginAnimation(SolidColorBrush.ColorProperty, new ColorAnimation(Tema.Light ? Colors.RoyalBlue : Colors.White, rim.Color, TimeSpan.FromMilliseconds(325)));
+    }
+
     void MoveLens(int index)
     {
         Ease(_lensPosition, TranslateTransform.XProperty, 2 + index * 40, 260);
         if (SystemParameters.ClientAreaAnimation)
-            Lens.BeginAnimation(WidthProperty, new DoubleAnimation(115, 112, TimeSpan.FromMilliseconds(270))
+            Lens.BeginAnimation(WidthProperty, new DoubleAnimation(124, 112, TimeSpan.FromMilliseconds(270))
             { EasingFunction = new BackEase { Amplitude = .45 } });
         for (int i = 0; i < DockSteps.Children.Count; i++)
         {
@@ -37,14 +64,28 @@ public partial class MainWindow
             b.BeginAnimation(WidthProperty, new DoubleAnimation(i == index ? 116 : 40, TimeSpan.FromMilliseconds(SystemParameters.ClientAreaAnimation ? 260 : 0))
             { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } });
             var label = (TextBlock)((StackPanel)b.Content).Children[1];
-            label.Visibility = i == index ? Visibility.Visible : Visibility.Collapsed;
+            label.BeginAnimation(MaxWidthProperty, new DoubleAnimation(i == index ? 79 : 0, TimeSpan.FromMilliseconds(SystemParameters.ClientAreaAnimation ? 240 : 0))
+            { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } });
+            label.BeginAnimation(OpacityProperty, new DoubleAnimation(i == index ? 1 : 0, TimeSpan.FromMilliseconds(SystemParameters.ClientAreaAnimation ? 160 : 0)));
+            if (i == index)
+            {
+                var icon = (FrameworkElement)((StackPanel)b.Content).Children[0];
+                icon.RenderTransformOrigin = new Point(.5, .5);
+                var pop = new ScaleTransform();
+                icon.RenderTransform = pop;
+                Pulse(pop, 1.17, 295);
+            }
             label.Text = Loc.T(_nomesPassos[i]);
         }
     }
 
     void InitMotion()
     {
-        Lens.RenderTransform = _lensPosition;
+        Sheet.RenderTransform = new TransformGroup { Children = { _zoom, _travel } };
+        Lens.RenderTransform = new TransformGroup { Children = { _glass, _lensPosition } };
+        PreviewKeyDown += (_, e) => { if (e.Key is Key.LeftCtrl or Key.RightCtrl) Shortcut.SetResourceReference(BackgroundProperty, "DestaqueFundo"); };
+        PreviewKeyUp += (_, _) => Shortcut.SetResourceReference(BackgroundProperty, "Linha");
+        Deactivated += (_, _) => Shortcut.SetResourceReference(BackgroundProperty, "Linha");
         for (int i = 0; i < 4; i++)
         {
             int step = i;
@@ -57,9 +98,26 @@ public partial class MainWindow
             {
                 Orientation = Orientation.Horizontal,
                 Children ={icon,
-                new TextBlock { FontSize=11, MaxWidth=83, TextTrimming=TextTrimming.CharacterEllipsis, Margin=new Thickness(5,0,0,0),VerticalAlignment=VerticalAlignment.Center } }
+                new TextBlock { FontSize=11, MaxWidth=i==0?79:0, TextTrimming=TextTrimming.CharacterEllipsis, Margin=new Thickness(5,0,0,0),VerticalAlignment=VerticalAlignment.Center } }
             };
             button.Click += (_, _) => AoPremirPasso(step);
+            button.PreviewMouseLeftButtonDown += (_, _) => GlassPulse();
+            button.PreviewMouseLeftButtonUp += (_, e) =>
+            {
+                if (!button.IsMouseCaptured || button.IsMouseOver) return;
+                var point = e.GetPosition(DockSteps);
+                for (int j = 0; j < DockSteps.Children.Count; j++)
+                {
+                    var target = (Button)DockSteps.Children[j];
+                    if (new Rect(target.TranslatePoint(new Point(), DockSteps), target.RenderSize).Contains(point))
+                    {
+                        button.ReleaseMouseCapture();
+                        e.Handled = true;
+                        AoPremirPasso(j);
+                        break;
+                    }
+                }
+            };
             DockSteps.Children.Add(button);
             button.PreviewMouseMove += (_, e) =>
             {
@@ -127,6 +185,8 @@ public partial class MainWindow
     void SwitchFocus()
     {
         _focusMode = !_focusMode;
+        if (!_focusMode) ReplayQuiet();
+        QuietCount.Text = _focusMode ? _quiet.Count.ToString() : "";
         Ease(FocusThumb, TranslateTransform.XProperty, _focusMode ? 14 : 0, 235);
         TrackFocus.SetResourceReference(BackgroundProperty, _focusMode ? "Ok" : "TextoMudo");
         System.Windows.Automation.AutomationProperties.SetName(FocusButton, _focusMode ? "Desativar foco" : "Ativar foco");
@@ -134,6 +194,31 @@ public partial class MainWindow
         FocusButton.ToolTip = "Silenciar avisos de novas versões";
         if (SystemParameters.ClientAreaAnimation)
             FocusButton.BeginAnimation(OpacityProperty, new DoubleAnimation(.45, 1, TimeSpan.FromMilliseconds(230)));
+    }
+
+    async void ReplayQuiet()
+    {
+        while (!_focusMode && _quiet.Count > 0 && IsVisible)
+        {
+            var n = _quiet[0];
+            _quiet.RemoveAt(0);
+            MostrarToast(n);
+            await Task.Delay(170);
+        }
+    }
+
+    void MorphSheet(bool open)
+    {
+        if (!SystemParameters.ClientAreaAnimation) return;
+        var duration = TimeSpan.FromMilliseconds(open ? 270 : 180);
+        var curve = new CubicEase { EasingMode = open ? EasingMode.EaseOut : EasingMode.EaseIn };
+        void Animate(DependencyProperty property, double small) =>
+            _zoom.BeginAnimation(property, new DoubleAnimation(open ? small : 1, open ? 1 : small, duration) { EasingFunction = curve });
+        var top = SearchButton.TranslatePoint(new Point(0, SearchButton.ActualHeight / 2), Palette).Y - Palette.ActualHeight / 2;
+        _travel.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(open ? top : 0, open ? 0 : top, duration) { EasingFunction = curve });
+        Animate(ScaleTransform.ScaleXProperty, .43);
+        Animate(ScaleTransform.ScaleYProperty, .09);
+        Sheet.BeginAnimation(OpacityProperty, new DoubleAnimation(open ? 0 : 1, open ? 1 : 0, duration) { EasingFunction = curve });
     }
 
     void OpenCommands()
@@ -145,18 +230,19 @@ public partial class MainWindow
         Query.Clear();
         FilterCommands();
         Palette.Visibility = Visibility.Visible;
-        Sheet.BeginAnimation(WidthProperty, new DoubleAnimation(165, 420, TimeSpan.FromMilliseconds(SystemParameters.ClientAreaAnimation ? 270 : 0))
-        { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } });
+        Palette.UpdateLayout();
+        MorphSheet(true);
         Query.Focus();
     }
 
     async void CloseCommands(Action? run = null)
     {
+        if (!Results.IsEnabled) return;
         var ticket = ++_transition;
         Results.IsEnabled = false;
         if (SystemParameters.ClientAreaAnimation)
         {
-            Sheet.BeginAnimation(WidthProperty, new DoubleAnimation(165, TimeSpan.FromMilliseconds(180)));
+            MorphSheet(false);
             await Task.Delay(180);
         }
         if (ticket != _transition) return;
@@ -183,6 +269,7 @@ public partial class MainWindow
         SendQuery.IsEnabled = _matches.Count > 0;
         _selection = 0;
         Results.Children.Clear();
+        CommandScroll.ScrollToTop();
         foreach (var cmd in _matches)
         {
             var row = new DockPanel();
@@ -206,6 +293,15 @@ public partial class MainWindow
             b.Click += (_, _) => CloseCommands(cmd.Run);
             row.Children.Add(b);
             Results.Children.Add(row);
+            if (SystemParameters.ClientAreaAnimation)
+            {
+                var delay = TimeSpan.FromMilliseconds(15 * Math.Min(Results.Children.Count, 6));
+                row.RenderTransform = new TranslateTransform();
+                var slide = new DoubleAnimation(10, 0, TimeSpan.FromMilliseconds(160)) { BeginTime = delay, EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } };
+                ((TranslateTransform)row.RenderTransform).BeginAnimation(TranslateTransform.YProperty, slide);
+                row.Opacity = 0;
+                row.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(135)) { BeginTime = delay });
+            }
         }
         Hint.Text = _matches.Count == 0 ? "Sem resultados. Tenta pesquisar por ISO ou Ajuda." : "Setas para escolher   ·   Enter para abrir   ·   Esc para fechar";
         Highlight();

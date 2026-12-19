@@ -58,7 +58,13 @@ public partial class MainWindow
         while (_notificacoes.Count > 30) _notificacoes.RemoveAt(_notificacoes.Count - 1);
         if (!_centroAberto) _naoLidas++;
         AtualizarMarcaNotif();
-        if (_focusMode && tipo == TipoNotificacao.Versao) return;
+        if (_focusMode && tipo == TipoNotificacao.Versao)
+        {
+            if (_quiet.Count == 3) _quiet.RemoveAt(0);
+            _quiet.Add(n);
+            QuietCount.Text = _quiet.Count.ToString();
+            return;
+        }
         MostrarToast(n);
         if (!IsActive) Piscar();
     }
@@ -113,6 +119,8 @@ public partial class MainWindow
     private void BtnLimparNotif_Click(object sender, RoutedEventArgs e)
     {
         _notificacoes.Clear();
+        _quiet.Clear();
+        QuietCount.Text = _focusMode ? "0" : "";
         AtualizarMarcaNotif();
     }
 
@@ -148,7 +156,7 @@ public partial class MainWindow
             Padding = new Thickness(14, 12, 12, 12),
             Margin = new Thickness(0, 10, 0, 0),
             Opacity = 0,
-            RenderTransform = new TranslateTransform(40, 0),
+            RenderTransform = new TranslateTransform(0, 0),
             Effect = new System.Windows.Media.Effects.DropShadowEffect { Color = Colors.Black, BlurRadius = 24, ShadowDepth = 5, Direction = 270, Opacity = 0.5 },
         };
         var g = new Grid();
@@ -159,7 +167,11 @@ public partial class MainWindow
         var icone = new Border { Width = 34, Height = 34, CornerRadius = new CornerRadius(11), Background = n.CorFundo, VerticalAlignment = VerticalAlignment.Top };
         icone.Child = new System.Windows.Shapes.Path
         {
-            Style = (Style)FindResource("Icone"), Data = n.Icone, Stroke = n.Cor, Width = 16, Height = 16,
+            Style = (Style)FindResource("Icone"),
+            Data = n.Icone,
+            Stroke = n.Cor,
+            Width = 16,
+            Height = 16,
         };
         g.Children.Add(icone);
 
@@ -169,11 +181,21 @@ public partial class MainWindow
         Grid.SetColumn(texto, 1);
         g.Children.Add(texto);
 
-        var fechar = new Button { Style = (Style)FindResource("BotaoBarra"), Width = 28, Height = 28, VerticalAlignment = VerticalAlignment.Top, Content = new System.Windows.Shapes.Path
+        var fechar = new Button
         {
-            Style = (Style)FindResource("Icone"), Data = (Geometry)FindResource("IcX"), Width = 11, Height = 11,
-            Stroke = new SolidColorBrush(Color.FromRgb(0xA1, 0xA1, 0xAA)),
-        } };
+            Style = (Style)FindResource("BotaoBarra"),
+            Width = 28,
+            Height = 28,
+            VerticalAlignment = VerticalAlignment.Top,
+            Content = new System.Windows.Shapes.Path
+            {
+                Style = (Style)FindResource("Icone"),
+                Data = (Geometry)FindResource("IcX"),
+                Width = 11,
+                Height = 11,
+                Stroke = new SolidColorBrush(Color.FromRgb(0xA1, 0xA1, 0xAA)),
+            }
+        };
         Grid.SetColumn(fechar, 2);
         g.Children.Add(fechar);
         cartao.Child = g;
@@ -189,9 +211,9 @@ public partial class MainWindow
         PilhaToasts.Children.Add(cartao);
         while (PilhaToasts.Children.Count > 3) PilhaToasts.Children.RemoveAt(0);
 
-        var d = TimeSpan.FromMilliseconds(320);
+        var d = TimeSpan.FromMilliseconds(SystemParameters.ClientAreaAnimation ? 310 : 0);
         var curva = new BackEase { EasingMode = EasingMode.EaseOut, Amplitude = 0.4 };
-        ((TranslateTransform)cartao.RenderTransform).BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(40, 0, d) { EasingFunction = curva });
+        ((TranslateTransform)cartao.RenderTransform).BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(34, 0, d) { EasingFunction = curva });
         cartao.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(200)));
 
         var relogio = new DispatcherTimer { Interval = TimeSpan.FromSeconds(6.5) };

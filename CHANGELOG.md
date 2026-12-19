@@ -1,5 +1,15 @@
 # Alterações
 
+## 4.2.6-preview.1
+Versão de teste da interface Vinovim Windows. Para PCs Intel e AMD, escolha o instalador x64. Para Windows em ARM, escolha ARM64.
+
+- Pesquisa de comandos com Ctrl + K e navegação pelas setas.
+- Barra de passos com realce animado e seleção por arrasto.
+- Modo Foco para adiar avisos de versão sem ocultar alertas da instalação.
+- Temas claro e escuro.
+
+Esta versão permite operações reais no disco. Para explorar a interface, fique nos passos iniciais.
+
 ## 4.2.5
 - A última verificação já não pede para escrever FORMATAR: carrega em **Deseja formatar?**, o botão gira e passa a **Formatar**; um segundo toque confirma. Ao lado, **Deseja cancelar?** volta ao passo da ISO sem alterar nada. Disponível em português, português do Brasil, inglês e espanhol.
 - Novo ícone da app (hexágono com um V).

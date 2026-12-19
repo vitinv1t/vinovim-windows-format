@@ -112,7 +112,7 @@ jobs:
           generate_release_notes: false
           body_path: dist/notas.md
           append_body: false
-          prerelease: ${{ github.event.inputs.prerelease == 'true' }}
+          prerelease: ${{ github.event.inputs.prerelease == 'true' || contains(env.TAG, '-') }}
           fail_on_unmatched_files: true
           files: |
             dist/*.exe
