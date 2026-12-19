@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: "Vinovim Windows Format · Formatar o Windows sem pen-drive",
   description:
     "Formate e reinstale o Windows 10 e 11 sem pen-drive, ou repare o \"Repor este PC\" avariado. Gratuito, com o instalador oficial da Microsoft.",
-  icons: { icon: "/favicon.svg?v=vinovimw2" },
+  icons: { icon: "/favicon.svg?v=vinovimw3" },
   openGraph: {
     title: "Vinovim Windows Format",
     description: "Formate o Windows 10 e 11 sem pen-drive.",
