@@ -4,17 +4,9 @@ import {motion,useReducedMotion} from "framer-motion";
 import {useIdioma} from "./Idioma";
 import "./vinovim.css";
 
-export function GooeyNav({items,active,label}:{items:{id:string;label:string;href:string}[];active:string;label:string}){
-
- return <nav className="gooey-nav gooey-nav--framed" aria-label={label}>
- <ul className="gooey-nav__list">{items.map(item=><li key={item.id} className="gooey-nav__item">
- <a href={item.href} aria-current={active===item.id?"location":undefined} className="gooey-nav__link">
- <span>{item.label}</span></a></li>)}</ul></nav>
-}
-export function BarTheme(){
- const [light,set]=useState(false);
+export function BarTheme({light,set}:{light:boolean;set:(value:boolean)=>void}){
  const {idioma}=useIdioma();
- useEffect(()=>{try{set(localStorage.getItem("vinovim-nav")==="light")}catch{}},[]);
+ useEffect(()=>{try{set(localStorage.getItem("vinovim-nav")==="light")}catch{}},[set]);
  const label=idioma==="en"?"Light navigation":idioma==="es"?"Barra clara":"Barra clara";
  return <button className="v-theme" title={label} aria-label={label} aria-pressed={light} onClick={()=>{
  set(!light);try{localStorage.setItem("vinovim-nav",light?"dark":"light")}catch{}
