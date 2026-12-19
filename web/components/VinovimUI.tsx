@@ -7,7 +7,7 @@ import "./vinovim.css";
 export function BarTheme({light,set}:{light:boolean;set:(value:boolean)=>void}){
  const {idioma}=useIdioma();
  useEffect(()=>{try{set(localStorage.getItem("vinovim-nav")==="light")}catch{}},[set]);
- const label=idioma==="en"?"Light navigation":idioma==="es"?"Barra clara":"Barra clara";
+ const label=idioma==="en"?"Light mode":idioma==="es"?"Modo claro":"Modo claro";
  return <button className="v-theme" title={label} aria-label={label} aria-pressed={light} onClick={()=>{
  set(!light);try{localStorage.setItem("vinovim-nav",light?"dark":"light")}catch{}
  }}><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden>

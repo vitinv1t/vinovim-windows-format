@@ -57,11 +57,6 @@
 .vw-foot>a:first-child{display:flex}
 .vw-foot a:hover{color:#195bf2}
 .vw-foot :is(nav,div){font-size:14px;border-left:1px solid var(--line);padding-left:1.6vw}
-.vw-rain{position:relative;height:26vw;overflow:hidden}
-.vw-rain>div{position:absolute;width:5.7%;bottom:calc(var(--j)*4.3vw - 1vw + var(--lift)*.08vw);left:calc(var(--i)*5.56% - .2% + .35%);rotate:calc(var(--turn)*1deg)}
-.vw-rain span,.vw-rain svg{display:block;width:100%;height:auto}
-.vw-rain span{filter:grayscale(1);opacity:.16;transition:opacity 1.5s,filter 1.5s,translate .6s}
-.vw-rain>div:hover span,.vw-rain>div:active span{filter:none;opacity:1;translate:0 -10px;transition-duration:.08s}
 @media(max-width:850px){
  .vw-grid,.vw-grid.two{grid-template-columns:1fr}
  .vw-grid.four,.vw-foot{grid-template-columns:1fr 1fr}
@@ -71,7 +66,6 @@
  .vw-foot{gap:26px}
  .vw-foot>a:first-child{grid-column:span 2}
  .vw .vw-help{padding:24px 12px}
- .vw-rain{height:42vw;width:160%;margin-left:-30%}
 }
 @media(prefers-reduced-motion:no-preference){
  .vw .waiting:not(.entered){opacity:0;transform:translateY(28px)}
@@ -84,7 +78,6 @@
  .entered .vw-orbit>div{animation:vw-spin 18s linear infinite}
  .entered .vw-sheet b,.entered .vw-diff div{animation:vw-grow 1.25s both;transform-origin:left}
  .entered .vw-terrain path{stroke-dasharray:1250;animation:vw-draw 2s both}
- .vw-rain.entered>div{animation:vw-drop 1.4s calc(var(--delay)*1ms) both}
  .vw-faq details[open] p{animation:vw-open .3s}
  @supports(animation-timeline:view()){
   .vw-terrain,.vw-ticket{animation:vw-parallax linear both;animation-timeline:view();animation-range:entry 0% cover 75%}
@@ -96,16 +89,81 @@
 @keyframes vw-grow{from{transform:scaleX(0)}}
 @keyframes vw-draw{from{stroke-dashoffset:1250}to{stroke-dashoffset:0}}
 @keyframes vw-parallax{from{translate:0 45px}to{translate:0 -6px}}
-@keyframes vw-drop{0%{translate:0 -35vw;transform:rotate(-140deg)}60%{translate:0 0}76%{translate:0 -3vw}90%{translate:0 0}96%{translate:0 -.6vw}100%{translate:0 0}}
 
 .edition-site .edition-index span{height:clamp(46px,4.7vw,84px);border-bottom:1px solid #252b4020}
 .edition-site .edition-index span:nth-child(n+9){font-family:ui-monospace,monospace;font-weight:500;color:#505266}
 .vw .cn .cn-s#experimente{color:#fafafa}
 .vw-grid.four article{overflow-wrap:anywhere}
 .vw .vw-dark .vw-diff div{overflow-wrap:anywhere}
-.vw-rain>div:nth-child(17n) span{filter:none;opacity:1}
 
 .vw footer.vw-line .vw-foot nav{display:block;width:auto;color:inherit}
 .vw footer.vw-line .vw-foot nav a{color:inherit;opacity:1;line-height:1.55;padding:0}
 .vw footer.vw-line .vw-foot nav a:hover{color:var(--blue)}
 .vw footer.vw-line .vw-foot small{margin-bottom:20px}
+
+/* Paper, ink and system states */
+body:has(.edition-site){--paper:#f4f4f2;--ink:#25273a;--hair:#25273a27;--wash:#fff;--accent:#175ee9;--muted:#505268;--night:#35374c;color-scheme:light}
+body:has(.edition-site):has(.v-theme[aria-pressed=false]){--paper:#12141c;--ink:#f2f4ff;--hair:#ced8ff29;--wash:#1e2231;--accent:#85baff;--muted:#bcc5db;--night:#1b2030;color-scheme:dark}
+body:has(.edition-site) .vw{--paper:inherit;--ink:inherit;--line:var(--hair)}
+body:has(.edition-site) .vw-dark{background:var(--night)}
+main.cn.edition-site .edition{background:var(--paper);color:var(--ink)}
+body:has(.edition-site) :is(.edition-copy small,.edition-index span:nth-child(n+9),.edition-copy p){color:var(--muted)}
+body:has(.edition-site) .edition-index,body:has(.edition-site) .edition-index span{border-color:var(--hair)}
+body:has(.v-theme[aria-pressed=false]) .edition-print{filter:invert(1);mix-blend-mode:screen}
+body:has(.v-theme[aria-pressed=false]) .edition-copy a:first-child{background:#e6eeff;color:#151c33!important}
+body:has(.v-theme[aria-pressed=false]) .vw:not(.vw-dark) :is(.vw-sheet>div,.vw-ticket){background:#262c40;color:#eff4ff;border-color:#516078}
+body:has(.v-theme[aria-pressed=false]) .vw :is(.vw-statement,.vw-row:not(.vw-dark *),.vw-versions) .vw-link{background:#285eeb;color:white}
+body:has(.v-theme[aria-pressed=false]) .vw-terrain{color:#77aaff}
+.vw .vw-foot>a:first-child,.vw .vw-foot a:hover,.vw footer.vw-line .vw-foot nav a:hover{color:var(--accent)}
+.vw .vw-foot nav a{letter-spacing:-.02em}
+.vw .vw-faq details[open] summary{color:var(--accent)}
+.vw .vw-faq details[open] summary:after{content:"−"}
+.vw .vw-faq summary{align-items:center}
+.vw .vw-faq summary:focus-visible,.vw a:focus-visible,.edition a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.vw .vw-guides article{justify-content:flex-end;min-height:290px}
+.vw .vw-guides article:nth-child(2){background:var(--wash)}
+.vw .vw-guides h3{font-size:clamp(20px,1.5vw,32px)}
+.vw .vw-help{background:var(--paper);border-bottom:1px solid var(--hair)}
+body:has(.v-theme[aria-pressed=true]) .vw-help .assist{color:#202337}
+body:has(.v-theme[aria-pressed=true]) .vw-help .assist-card{background:white;border:1px solid #252b4029;color:#202337;box-shadow:0 12px 40px #10122b0c}
+body:has(.v-theme[aria-pressed=true]) .vw-help :is(.assist-topo,.assist-msgs,.assist-vazio,.assist-tit,.assist-nota,.assist-grelha button,.ia,.campo,.campo textarea,.assist-nova){color:#25273a;background:#f8f9fd;border-color:#25273a28}
+body:has(.v-theme[aria-pressed=true]) .vw-help :is(.assist-tit,.assist-vazio,.assist-nota,.ia) :is(p,h3,strong,small,span){color:#343955}
+body:has(.v-theme[aria-pressed=true]) .vw-help textarea::placeholder{color:#59617a}
+.vw .vw-dark .cn #experimente{background:var(--night);border-top:1px solid #ffffff25}
+.vw :is(.vw-sheet,.vw-orbit){background-color:var(--wash)}
+.vw .vw-dark .vw-figure{background-color:#111a351f}
+.vw .vw-sheet code,.vw .vw-ticket code{font:13px ui-monospace,monospace}
+.vw .vw-ticket b{background:#c9e2ff}
+.edition-site .edition-news{position:fixed;inset:0 0 auto;z-index:90}
+.edition-site #inicio .edition-page{margin-top:28px}
+.edition-site .edition{isolation:auto;overflow:clip}
+.edition-site .edition-art{isolation:isolate}
+.edition-site .edition-art .edition-print{background-color:white}
+body:has(.edition-site) .edition-art{background:var(--paper)}
+.vv-pile{position:relative;overflow:hidden;height:26vw;contain:layout paint;touch-action:pan-y;user-select:none}
+.vv-pile>div{position:absolute;top:0;left:0;opacity:.19;filter:grayscale(1);pointer-events:none}
+.vv-pile svg{display:block;width:100%;height:auto}
+@media(max-width:639px){.vv-pile{height:48vw}.vw .vw-guides article{min-height:0}.vw-foot>div{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:no-preference){
+ .vw,.edition,.vw-dark,.vw-help,.vw-sheet,.vw-orbit{transition:background-color .28s,color .22s}
+ .vw .vw-grid article.waiting:nth-child(3){transition-delay:.16s}
+ .vw .vw-grid .vw-figure i{animation-duration:1.9s}
+ .vw .vw-figure:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 46%,#92baff42 50%,transparent 54%);animation:scan-line 3.8s linear infinite}
+ .vw .vw-dark .vw-diff div+div{animation-delay:.22s}
+ @supports(animation-timeline:view()){
+  .vw .waiting,.vw .waiting:not(.entered){opacity:1;transform:none;transition:none}
+  .vw .vw-grid article,.vw .vw-block>h2,.vw .vw-row>div:first-child,.vw .vw-faq details,.vw .vw-foot>*,
+  .edition-index span{animation:vv-enter linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  .vw .vw-grid article:nth-child(2),.vw .vw-foot>:nth-child(2){animation-range:entry 8% entry 66%}
+  .vw .vw-grid article:nth-child(3),.vw .vw-foot>:nth-child(3){animation-range:entry 14% entry 75%}
+  .vw .vw-grid article:nth-child(4){animation-range:entry 20% entry 80%}
+  .vw .vw-sheet>div,.vw .vw-orbit,.vw .vw-guides article:nth-child(2){animation:vv-rise linear both;animation-timeline:view();animation-range:entry 0% cover 68%}
+  .vw .vw-terrain path{stroke-dasharray:1250;animation:vw-draw linear both;animation-timeline:view();animation-range:entry 0% cover 44%}
+  .vw .vw-diff div,.vw .vw-sheet b{animation:vw-grow linear both;animation-timeline:view();animation-range:entry 0% cover 24%;transform-origin:left}
+  .edition-art{animation:vv-scroll linear both;animation-timeline:scroll(root);animation-range:0 80vh}
+ }
+}
+@keyframes scan-line{from{transform:translateY(-55%)}to{transform:translateY(55%)}}
+@keyframes vv-enter{from{opacity:.04;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes vv-rise{from{translate:0 30px}to{translate:0 -7px}}
+@keyframes vv-scroll{to{translate:0 9vh}}

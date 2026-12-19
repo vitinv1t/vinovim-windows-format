@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import {Cascade} from "./Cascade";
 import PillNav from "./PillNav";
 import { BarTheme } from "./VinovimUI";
 import dynamic from "next/dynamic";
@@ -51,7 +52,7 @@ export function Topo({ release = null }: { release?: Release | null }) {
     let frame=0;
     const update=()=>{
       frame=0;
-      const anchor=Math.min(180,innerHeight*.28);
+      const anchor=Math.max(102,Math.min(180,innerHeight*.28));
       let current="inicio", nearest=-Infinity;
       for(const section of sections){const top=section.getBoundingClientRect().top;if(top<=anchor && top>nearest){current=section.id;nearest=top}}
       setAtiva(current);
@@ -245,13 +246,6 @@ export function RodapeCinema({ release = null }: { release?: Release | null }) {
   );
 }
 
-function Cascade(){
- return <div className="vw-rain" aria-hidden>{Array.from({length:90},(_,i)=>
-  <div key={i} style={{"--i":i%18,"--j":Math.floor(i/18),"--lift":i<54?0:(i*37)%86,"--turn":i<54?0:(i*47)%110-55,"--delay":(i*73)%410+Math.floor(i/18)*110} as CSSProperties}>
-    <span><Logo tamanho={88}/></span>
-  </div>)}</div>
-}
-
 function Terrain(){
  return <svg viewBox="0 0 960 235" aria-hidden className="vw-terrain">
   {Array.from({length:40},(_,i)=><path key={i} fill="none" stroke="currentColor" strokeWidth=".95"
@@ -271,7 +265,7 @@ export function Cinema({ release: inicial }: { release: Release | null }) {
   const io=new IntersectionObserver(entries=>entries.forEach(e=>{
    if(e.isIntersecting){e.target.classList.add("entered");io.unobserve(e.target)}
   }),{threshold:0,rootMargin:"0px 0px -3%"});
-  el.querySelectorAll(".vw-block,.vw-rain,.vw-grid>article,.vw-line").forEach(node=>{
+  el.querySelectorAll(".vw-block,.vw-grid>article,.vw-line,.vw-faq details").forEach(node=>{
    if(node.getBoundingClientRect().top>innerHeight*.95)node.classList.add("waiting");
    io.observe(node)
   });
@@ -323,6 +317,7 @@ export function Cinema({ release: inicial }: { release: Release | null }) {
     {EM_BREVE?<span className="vw-link">{t("Em breve")}</span>:<PilulaAcao release={release}/>}<Terrain/>
    </div>
    <div className="vw-block vw-row" id="ajuda"><div><small>[ 05 / {t("Ajuda")} ]</small><h2>{t("Pergunte. Receba a resposta.")}</h2></div><a className="vw-link" href="/ajuda">{t("Abrir a Ajuda")}</a></div>
+   <div className="vw-grid vw-guides">{PERGUNTAS.slice(0,3).map(([q,a],i)=><article key={q}><small>Vinovim / 0{i+1}</small><h3>{t(q)}</h3><p>{t(a)}</p></article>)}</div>
    <div className="cn vw-help"><LazyHelp/></div>
    <div className="vw-block vw-faq" id="perguntas"><h2>FAQ</h2>{PERGUNTAS.map(([p,r])=><details key={p}><summary>{t(p)}</summary><p>{t(r)}</p></details>)}</div>
    <div className="vw-dark"><div className="vw-block vw-row vw-cta">
