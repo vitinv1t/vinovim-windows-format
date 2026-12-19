@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { GooeyNav, BarTheme, SpecularButton } from "./VinovimUI";
+import { AssistenteAjuda } from "./AssistenteAjuda";
 import { Amanhecer } from "./Amanhecer";
 import { AppTeste } from "./AppTeste";
 import { ComoFunciona } from "./ComoFunciona";
@@ -61,19 +63,14 @@ export function Topo({ release = null }: { release?: Release | null }) {
     };
   }, []);
   return (
-    <header className={`cn-topo${rolou ? " rolou" : ""}`}>
+    <header className={`cn-topo v-bar${rolou ? " rolou" : ""}`}>
       <a className="cn-marca" href="/" aria-label={t("Vinovim Windows Format, início")}>
         <Logo tamanho={26} />
         <b>Vinovim</b>
       </a>
-      <nav className="cn-lig" aria-label={t("Secções")}>
-        {LIGACOES.map((l) => (
-          <a key={l.id} href={l.id === "ajuda" ? "/ajuda" : `/#${l.id}`} className={ativa === l.id ? "on" : ""}>
-            {t(l.nome)}
-          </a>
-        ))}
-      </nav>
+      <GooeyNav active={ativa} label={t("Secções")} items={LIGACOES.map(l=>({id:l.id,label:t(l.nome),href:l.id==="ajuda"?"/ajuda":"/#"+l.id}))}/>
       <div className="cn-dir">
+        <BarTheme />
         <SeletorIdioma />
         <a className="cn-ajuda-m" href="/ajuda">
           {t("Ajuda")}
@@ -433,83 +430,20 @@ function Bento() {
 }
 
 /* ───────── assistente a sério, com a mesma base da página de Ajuda ───────── */
-function AjudaViva() {
-  const t = useT();
-  const { idioma } = useIdioma();
-  const [q, setQ] = useState("");
-  const [res, setRes] = useState<{ q: string; txt: string } | null>(null);
-  const sug = ["Como formato sem pen-drive?", "O que faço com os drivers depois de formatar?", "Que proteções tem antes de formatar?"];
-  const perguntar = (texto: string) => {
-    const pergunta = texto.trim();
-    if (!pergunta) return;
-    const r = procurar(pergunta);
-    setRes({ q: pergunta, txt: r.item ? r.item.r.map((x) => x[idioma]).join("\n\n") : SEM_RESPOSTA[idioma] });
-    setQ("");
-  };
-  return (
-    <section id="ajuda" className="cn-s">
-      <div className="cn-w">
-        <div className="cn-cab-d">
-          <div className="cn-cab">
-            <Rotulo icone="terminal" cor="rosa">{t("Ajuda inteligente")}</Rotulo>
-            <Palavras texto={t("Pergunte. Receba a resposta.")} />
-          </div>
-          <p>{t("Escreva uma pergunta e veja a resposta, tal como na página de Ajuda. Tudo corre no seu browser, sem IA externa.")}</p>
-        </div>
-        <Reveal className="cn-chat-q">
-          <Papel className="fundo" />
-          <JanelaWin titulo={t("Assistente Vinovim")} className="jw-chat">
-            <div className="cn-chat">
-              <div className="cn-msgs" aria-live="polite">
-                <div className="bot">
-                  <i>V</i>
-                  <p>{t("Olá! Sou o assistente da app. Pergunte o que quiser sobre o Vinovim Windows Format.")}</p>
-                </div>
-                {res && (
-                  <>
-                    <div className="user">{res.q}</div>
-                    <div className="bot">
-                      <i>V</i>
-                      <p>{res.txt}</p>
-                    </div>
-                  </>
-                )}
-              </div>
-              <div className="cn-sugs">
-                {sug.map((s) => (
-                  <button key={s} type="button" onClick={() => perguntar(t(s))}>
-                    {t(s)}
-                  </button>
-                ))}
-              </div>
-              <form
-                className="cn-in"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  perguntar(q);
-                }}
-              >
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Pergunte sobre a Vinovim Windows Format")} aria-label={t("Pergunte sobre a Vinovim Windows Format")} />
-                <button type="submit" aria-label={t("Enviar")}>
-                  <Icon nome="arrowRight" tamanho={16} />
-                </button>
-              </form>
-            </div>
-          </JanelaWin>
-        </Reveal>
-        <p className="cn-dica">
-          <Icon nome="sliders" tamanho={13} /> {t("Experimente: escreva uma pergunta ou toque numa sugestão.")}
-          <a className="cn-btn" href="/ajuda">
-            {t("Abrir a Ajuda")}
-            <Icon nome="arrowRight" tamanho={16} />
-          </a>
-        </p>
-      </div>
-    </section>
-  );
+function AjudaViva(){
+ const t=useT();
+ return <section id="ajuda" className="cn-s">
+  <div className="cn-w">
+   <div className="cn-cab-d">
+    <div className="cn-cab"><Rotulo icone="panel">{t("Assistente Vinovim")}</Rotulo>
+    <Palavras texto={t("Pergunte. Receba a resposta.")}/></div>
+    <SpecularButton onClick={()=>window.location.assign("/ajuda")}>{t("Abrir a Ajuda")}</SpecularButton>
+   </div>
+   <AssistenteAjuda/>
+  </div>
+ </section>
 }
 
-/* ───────── versões ───────── */
 function Versoes({ release }: { release: Release | null }) {
   const t = useT();
   const planos = [

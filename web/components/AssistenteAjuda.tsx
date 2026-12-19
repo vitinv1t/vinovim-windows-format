@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useIdioma } from "./Idioma";
 import { EXTRA, ITENS, SEM_RESPOSTA, procurar, type Item, type L4 } from "@/lib/ajudaBase";
+import { FoldSend } from "./VinovimUI";
 import { Logo } from "./Icon";
 import { VozBrilho } from "./VozBrilho";
 
@@ -697,14 +698,8 @@ export function AssistenteAjuda() {
                 </svg>
               </button>
             )}
-            <button className={`send ${pronto ? "ready" : ""}`} aria-label={ocupado ? T.stop[idioma] : T.send[idioma]} onClick={() => (ocupado ? parar() : enviar(texto))}>
-              <motion.i animate={{ scale: ocupado ? 0 : 1, rotate: ocupado ? 90 : 0 }} className="seta">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
-                  <path d="M12 19V5M6 11l6-6 6 6" />
-                </svg>
-              </motion.i>
-              <motion.i animate={{ scale: ocupado ? 1 : 0 }} className="quad" />
-            </button>
+            {ocupado && <button type="button" className="v-stop" aria-label={T.stop[idioma]} onClick={parar}><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect x="2" y="2" width="10" height="10" rx="2"/></svg></button>}
+            <FoldSend label={T.send[idioma]} onSend={()=>enviar(texto)} disabled={ocupado||!pronto}/>
           </div>
         )}
         </VozBrilho>
