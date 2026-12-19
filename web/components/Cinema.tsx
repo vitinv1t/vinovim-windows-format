@@ -622,7 +622,7 @@ export function Cinema({ release: inicial }: { release: Release | null }) {
   return (
     <>
       <Topo release={release} />
-      <main className="cn sunrise">
+      <main className="cn edition-site">
         <Amanhecer />
         <Jogo />
         <LinhaDiag />
@@ -635,6 +635,7 @@ export function Cinema({ release: inicial }: { release: Release | null }) {
         <Versoes release={release} />
 
         <Perguntas />
+        <div className="edition-sign" aria-hidden="true">{Array.from({length:28},(_,i)=><span key={i}><Logo tamanho={48}/></span>)}</div>
       </main>
       <RodapeCinema release={release} />
     </>
