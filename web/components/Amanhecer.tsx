@@ -35,6 +35,7 @@ function Studio() {
 export function Amanhecer() {
   const t = useT();
   const root = useRef<HTMLElement>(null);
+  const search = t("Reinstalar o Windows");
   useEffect(() => {
     const section = root.current!;
     const stage = section.querySelector<HTMLElement>(".dawn-stage")!;
@@ -42,6 +43,17 @@ export function Amanhecer() {
     const room = section.querySelector<HTMLElement>(".studio")!;
     const result = section.querySelector<HTMLElement>(".dawn-result")!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const canvas=section.querySelector("canvas")!;
+    let active=true;
+    let model: ReturnType<typeof import("./studio").studio> | undefined;
+    if(!reduced.matches && window.WebGL2RenderingContext) {
+      import("./studio").then(({studio})=>{
+        if(!active)return;
+        model=studio(canvas,search);
+        draw();
+        stage.classList.add("ready");
+      }).catch(()=>{model?.dispose();model=undefined;});
+    }
     let frame = 0, dx = 0, dy = 0, zoom = 1;
     function draw() {
       frame = 0;
@@ -50,10 +62,11 @@ export function Amanhecer() {
         const x = Math.max(0, Math.min(1,(p-a)/(b-a)));
         return x*x*(3-2*x);
       };
+      model?.draw(p,stage.clientWidth,stage.clientHeight);
       const move = ease(0,.42);
       const dive = ease(.62,.94);
       const scale = Math.pow(Math.min(zoom,1.65),move)*(1+dive*(zoom/Math.min(zoom,1.65)-1));
-      room.style.transform = `translate(${dx*move}px,${dy*move}px) scale(${scale})`;
+      if(!model) room.style.transform = `translate(${dx*move}px,${dy*move}px) scale(${scale})`;
       const set = (key:string,value:number,unit="") => stage.style.setProperty("--"+key,value+unit);
       set("intro",1-ease(.01,.19));
       set("hinge",reduced.matches ? 0 : -81*(1-ease(.12,.43)),"deg");
@@ -79,15 +92,19 @@ export function Amanhecer() {
     reduced.addEventListener("change",measure);
     window.addEventListener("scroll",scroll,{passive:true});
     return () => {
+      active=false;
+      stage.classList.remove("ready");
+      model?.dispose();
       observer.disconnect();
       reduced.removeEventListener("change",measure);
       window.removeEventListener("scroll",scroll);
       cancelAnimationFrame(frame);
     };
-  },[]);
+  },[search]);
   return <section id="inicio" ref={root} className="dawn">
     <div className="dawn-stage">
       <Studio/>
+      <canvas className="studio-view" aria-hidden="true"/>
       <div className="dawn-copy">
         <small>Windows 10 &amp; 11 · x64 / ARM64</small>
         <h1>{t("Formate o Windows")}<br/><em>{t("sem pen-drive.")}</em></h1>
