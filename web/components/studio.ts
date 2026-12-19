@@ -115,23 +115,73 @@ export function studio(canvas: HTMLCanvasElement, label: string) {
     }
   }
 
-  // The keyboard and display share the same hinge axis at the back edge.
-  box(2,.066,1.27,silver,0,.043,.15,.032);
-  box(1.78,.008,.66,black,0,.078,-.059,.004);
-  const keys=new T.InstancedMesh(new RoundedBoxGeometry(.106,.021,.088,2,.009),paint(0x303339),84);
-  for(let i=0;i<84;i++) keys.setMatrixAt(i,new T.Matrix4().makeTranslation((i%14-6.5)*.124,.092,Math.floor(i/14)*.106-.327));
+  // Milled enclosure, inset palm rest and separate friction hinges.
+  const alloy=paint(0xa6b1c2,.32,.34), rim=paint(0xdfe7ee,.38,.28);
+  box(1.97,.044,1.235,alloy,0,.033,.15,.022);
+  box(2,.021,1.27,rim,0,.059,.15,.01);
+  box(1.995,.008,1.264,silver,0,.07,.15,.004);
+  box(.31,.012,.014,alloy,0,.062,.78,.006);
+  box(.774,.003,.401,paint(0x596573),0,.074,.534,.001);
+  box(.766,.003,.393,alloy,0,.075,.534,.001);
+  for(const x of [-.69,.69]){
+    cylinder(.024,.024,.33,black,x,.093,-.446).rotation.z=Math.PI/2;
+    cylinder(.025,.025,.26,alloy,x,.093,-.446).rotation.z=Math.PI/2;
+  }
+  for(const z of [-.25,-.08])box(.006,.017,.089,black,-.985,.033,z,.003);
+  const deck=texture(2048,768), pen=deck.ctx;
+  box(1.775,.004,.68,paint(0x444c57),0,.074,-.043,.002);
+  const rows=[
+    "esc F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 del",
+    "º 1 2 3 4 5 6 7 8 9 0 ' « backspace",
+    "tab Q W E R T Y U I O P + ´ ~",
+    "caps A S D F G H J K L Ç ª enter",
+    "shift < Z X C V B N M , . - shift",
+    "ctrl fn win alt space altgr ctrl ← ↑ ↓ →"
+  ];
+  const weights:Record<string,number>={backspace:2,tab:1.55,caps:1.8,enter:2.2,shift:2,space:5.7,ctrl:1.2,altgr:1.18};
+  const keys=new T.InstancedMesh(new RoundedBoxGeometry(1,.105,1,3,.051),paint(0x121418),rows.reduce((n,r)=>n+r.split(" ").length,0));
+  let index=0;
+  rows.forEach((row,i)=>{
+    const labels=row.split(" "), units=labels.map(k=>weights[k]||1);
+    const step=2032/units.reduce((a,b)=>a+b,0);
+    const top=i===0?6:101+(i-1)*132, height=i===0?91:132;
+    let left=8;
+    labels.forEach((k,j)=>{
+      const width=step*units[j],x=left+width/2,y=top+height/2;
+      keys.setMatrixAt(index++,new T.Matrix4().makeScale((width-9)*1.76/2048,.108,(height-9)*.665/768).setPosition((x/2048-.5)*1.76,.08,(y/768-.5)*.665-.043));
+      pen.beginPath();pen.roundRect(left+6,top+6,width-12,height-12,14);
+      const cap=pen.createLinearGradient(0,top,0,top+height);
+      cap.addColorStop(0,"#343943");cap.addColorStop(1,"#1b1e25");
+      pen.fillStyle=cap;pen.fill();pen.lineWidth=2;pen.strokeStyle="#515761";pen.stroke();
+      pen.font=(k.length===1?"46px":"31px")+" Arial";
+      pen.fillStyle="#f1f5fa";pen.textAlign="center";pen.textBaseline="middle";
+      if(k!=="space")pen.fillText(k,x,y,width-26);
+      left+=width;
+    });
+  });
   geometries.add(keys.geometry);materials.add(keys.material as T.Material);scene.add(keys);
-  box(.73,.005,.375,paint(0x8894a3),0,.077,.527,.002);
-  box(.718,.005,.363,silver,0,.079,.527,.002);
-  cylinder(.03,.03,1.75,black,0,.104,-.45).rotation.z=Math.PI/2;
+  const faces=paint(0xffffff);faces.map=deck.map;faces.alphaTest=.5;
+  place(new T.PlaneGeometry(1.76,.665),faces,0,.086,-.043).rotation.x=-Math.PI/2;
+  const grille=texture(64,640);
+  for(let y=5;y<640;y+=10)for(let x=6;x<64;x+=10){
+    grille.ctx.fillStyle="#202530";grille.ctx.beginPath();grille.ctx.arc(x,y,2.5,0,7);grille.ctx.fill();
+  }
+  const holes=new T.MeshBasicMaterial({map:grille.map,transparent:true});
+  for(const x of [-.936,.936])place(new T.PlaneGeometry(.062,.62),holes,x,.075,-.04).rotation.x=-Math.PI/2;
   const hinge=new T.Group();
-  scene.add(hinge);hinge.position.set(0,.108,-.45);
-  box(2,1.235,.042,silver,0,.6175,0,.021,hinge);
-  box(1.984,1.22,.012,black,0,.6175,.022,.006,hinge);
+  scene.add(hinge);hinge.position.set(0,.106,-.45);
+  box(2,1.235,.028,alloy,0,.6175,0,.014,hinge);
+  box(1.988,1.225,.009,black,0,.6175,.016,.004,hinge);
+  const badge=texture(256,256),b=badge.ctx;
+  b.strokeStyle="#25364b";b.lineWidth=36;b.lineCap="round";
+  b.beginPath();b.moveTo(36,52);b.lineTo(128,209);b.lineTo(220,52);b.stroke();
+  const emblem=place(new T.PlaneGeometry(.177,.177),new T.MeshBasicMaterial({map:badge.map,transparent:true}),0,.63,-.0145,hinge);
+  emblem.rotation.y=Math.PI;emblem.castShadow=false;
   const screen=texture(1536,900),ctx=screen.ctx;
   const glass=new T.MeshBasicMaterial({map:screen.map});
-  place(new T.PlaneGeometry(1.935,1.134),glass,0,.621,.029,hinge).castShadow=false;
-  place(new T.CircleGeometry(.009,12),paint(0x30394b),0,1.207,.03,hinge);
+  place(new T.PlaneGeometry(1.944,1.14),glass,0,.625,.021,hinge).castShadow=false;
+  place(new T.CircleGeometry(.008,18),paint(0x485a76),0,1.211,.022,hinge);
+  for(const x of [-.023,.023])place(new T.CircleGeometry(.003,10),silver,x,1.211,.022,hinge);
   const wallpaper=texture(1536,900),w=wallpaper.ctx;
   const sky=w.createLinearGradient(0,0,0,900);
   sky.addColorStop(0,"#98dcff");sky.addColorStop(1,"#0855d8");
@@ -174,17 +224,18 @@ export function studio(canvas: HTMLCanvasElement, label: string) {
       const x=T.MathUtils.clamp((p-a)/(b-a),0,1);
       return x*x*x*(x*(x*6-15)+10);
     };
-    const open=ease(.06,.43), move=ease(0,.48), dive=ease(.61,.95);
-    hinge.rotation.x=1.568*(1-open)-.106*open+.106*dive-.023*Math.sin(Math.PI*ease(.36,.51));
+    const open=ease(.015,.30), move=ease(0,.40), dive=ease(.61,.95);
+    hinge.rotation.x=1.567*(1-open)-.18*open+.18*dive-.022*Math.sin(Math.PI*ease(.25,.36));
     const portrait=camera.aspect<.96;
-    const start=portrait?Math.max(5,3.8/camera.aspect):Math.max(4.5,7.3/camera.aspect);
-    const middle=Math.max(2.44,3.52/camera.aspect);
+    const start=portrait?Math.max(5,3.8/camera.aspect):Math.max(5.35,8.35/camera.aspect);
+    const middle=Math.max(3.43,4.27/camera.aspect);
     const end=Math.min(1.56,2.77/camera.aspect);
     const distance=T.MathUtils.lerp(start,middle,move)*Math.pow(end/middle,dive);
     const side=portrait?0:Math.min(1.65,.135*camera.aspect*start);
-    camera.position.set((-side-.82)*(1-move),.73+(.97+.16*start)*(1-move)+.31*(1-dive),distance-.42);
-    camera.lookAt(-side*(1-move),.73+(portrait?.136*start:-.14)*(1-move),-.42);
-    show(p<.74?Math.floor(label.length*ease(.41,.63)):-1);
+    camera.position.set((-side-.82)*(1-move),.73+(.34+.095*start)*(1-move)+.79*(1-dive),distance-.42);
+    camera.lookAt(-side*(1-move),.73+(portrait?.136*start:-.16)*(1-move)-.265*move*(1-dive),-.42);
+    glass.color.setScalar(.018+.982*ease(.21,.325));
+    show(p>=.33 && p<.74?Math.round(label.length*ease(.35,.59)):-1);
     renderer.render(scene,camera);
   }
   return {draw,dispose(){
