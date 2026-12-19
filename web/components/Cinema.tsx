@@ -5,7 +5,7 @@ import PillNav from "./PillNav";
 import { BarTheme, SpecularButton } from "./VinovimUI";
 import dynamic from "next/dynamic";
 const AssistenteAjuda=dynamic(()=>import("./AssistenteAjuda").then(m=>m.AssistenteAjuda));
-import { Amanhecer } from "./Amanhecer";
+import { Amanhecer, CloseSequence } from "./Amanhecer";
 import { AppTeste } from "./AppTeste";
 import { ComoFunciona } from "./ComoFunciona";
 import { DownloadButton } from "./DownloadButton";
@@ -21,8 +21,8 @@ import type { Release } from "@/lib/release";
 
 const LIGACOES = [
   { id: "inicio", nome: "Início" },
-  { id: "experimente", nome: "Demonstração" },
   { id: "funcionalidades", nome: "Funcionalidades" },
+  { id: "experimente", nome: "Demonstração" },
   { id: "como-funciona", nome: "Como funciona" },
   { id: "versoes", nome: "Versões" },
   { id: "perguntas", nome: "Perguntas" },
@@ -52,10 +52,13 @@ export function Topo({ release = null }: { release?: Release | null }) {
   const [ativa,setAtiva]=useState("inicio");
   useEffect(()=>{
     if(location.pathname.startsWith("/ajuda")){setAtiva("ajuda");return}
+    const header=document.querySelector<HTMLElement>(".v-pill-header");
     const sections=LIGACOES.filter(l=>l.id!=="ajuda").map(l=>document.getElementById(l.id)).filter((el):el is HTMLElement=>!!el);
     let frame=0;
     const update=()=>{
       frame=0;
+      const y=Math.max(0,Math.min(innerHeight*.4,innerWidth*.26)-scrollY-36);
+      header?.style.setProperty("--nav-y",y+"px");
       const anchor=Math.min(180,innerHeight*.28);
       let current="inicio";
       for(const section of sections)if(section.getBoundingClientRect().top<=anchor)current=section.id;
@@ -617,26 +620,41 @@ export function RodapeCinema({ release = null }: { release?: Release | null }) {
   );
 }
 
+function FeatureIndex(){
+ const t=useT();
+ return <section className="seq-block">
+  <h2>{t("Diagnóstico primeiro, confirmação depois.")}</h2>
+  <div className="seq-grid">{[...VERIFICA,...APP.slice(1,7).map(([titulo,texto])=>({titulo,texto}))].map((item,i)=><details key={i}>
+    <summary><span>{String(i+1).padStart(2,"0")}</span>{t(item.titulo)}</summary>
+    <p>{t(item.texto)}</p>
+  </details>)}</div>
+ </section>;
+}
+function Steps(){
+ const t=useT();
+ return <section className="seq-flow" id="como-funciona">
+  <h2>{t("Como funciona")}</h2>
+  {FLUXO.map(step=><div key={step.n} className="seq-strip"><small>{step.n} / 05</small>
+   <div><h3>{t(step.titulo)}</h3><p>{t(step.texto)}</p></div>
+  </div>)}
+ </section>;
+}
 export function Cinema({ release: inicial }: { release: Release | null }) {
   const release = useRelease(inicial);
   return (
     <>
       <Topo release={release} />
-      <main className="cn sunrise">
+      <main className="cn sunrise sequence">
         <Amanhecer />
+        <FeatureIndex/>
         <Jogo />
-        <LinhaDiag />
-        <LinhaIso />
-        <Comparar />
-        <Fluxo />
-        <Disco />
-        <Bento />
+        <Steps/>
         <AjudaViva />
         <Versoes release={release} />
 
         <Perguntas />
       </main>
-      <RodapeCinema release={release} />
+      <CloseSequence/>
     </>
   );
 }
