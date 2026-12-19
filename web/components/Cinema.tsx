@@ -4,8 +4,6 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {Cascade} from "./Cascade";
 import PillNav from "./PillNav";
 import { BarTheme } from "./VinovimUI";
-import dynamic from "next/dynamic";
-const AssistenteAjuda=dynamic(()=>import("./AssistenteAjuda").then(m=>m.AssistenteAjuda));
 import { Amanhecer } from "./Amanhecer";
 import { AppTeste } from "./AppTeste";
 import "./tour.css";
@@ -171,15 +169,6 @@ function Jogo() {
 }
 
 /* ───────── fluxo horizontal preso ao scroll ───────── */
-function LazyHelp(){
- const ref=useRef<HTMLDivElement>(null);
- const [ready,setReady]=useState(false);
- useEffect(()=>{
-   const observer=new IntersectionObserver(([e])=>{if(e.isIntersecting){setReady(true);observer.disconnect()}},{rootMargin:"600px"});
-   observer.observe(ref.current!);return ()=>observer.disconnect();
- },[]);
- return <div ref={ref} style={{minHeight:470}}>{ready&&<AssistenteAjuda/>}</div>
-}
 export function RodapeCinema({ release = null }: { release?: Release | null }) {
   const t = useT();
   return (
@@ -281,7 +270,7 @@ export function Cinema({ release: inicial }: { release: Release | null }) {
   <main className="cn edition-site"><Amanhecer/></main>
   <div ref={root} className="vw">
    <div className="vw-block vw-center vw-statement">
-    <Logo tamanho={32}/>
+    <div className="vw-seal"><Logo tamanho={40}/></div>
     <h2>{l("Antes de formatar, veja o que vai mudar no seu PC.","See what will change on your PC before formatting.","Antes de formatear, revisa qué cambiará en tu PC.")}</h2>
     <a className="vw-link" href="#experimente">{t("Experimente a app")}</a>
    </div>
@@ -314,11 +303,15 @@ export function Cinema({ release: inicial }: { release: Release | null }) {
    ].map(([n,h,p])=><article key={n}><small>[ {n} ]</small><h3>{h}</h3><p>{p}</p></article>)}</div>
    <div id="versoes" className="vw-block vw-center vw-versions"><small>[ 04 / {t("Disponibilidade")} ]</small><h2>{t("Escolha a versão do seu PC.")}</h2>
     <div className="vw-pair"><span>Windows x64 · {t("Intel e AMD")}</span><span>Windows 11 ARM64 · Snapdragon</span></div>
-    {EM_BREVE?<span className="vw-link">{t("Em breve")}</span>:<PilulaAcao release={release}/>}<Terrain/>
+    {EM_BREVE?<span className="vw-soon">{t("Em breve")}</span>:<PilulaAcao release={release}/>}<Terrain/>
    </div>
-   <div className="vw-block vw-row" id="ajuda"><div><small>[ 05 / {t("Ajuda")} ]</small><h2>{t("Pergunte. Receba a resposta.")}</h2></div><a className="vw-link" href="/ajuda">{t("Abrir a Ajuda")}</a></div>
-   <div className="vw-grid vw-guides">{PERGUNTAS.slice(0,3).map(([q,a],i)=><article key={q}><small>Vinovim / 0{i+1}</small><h3>{t(q)}</h3><p>{t(a)}</p></article>)}</div>
-   <div className="cn vw-help"><LazyHelp/></div>
+   <div className="vw-block vw-row vw-access" id="ajuda">
+    <div><small>Vinovim Windows / {t("Ajuda")}</small>
+     <h2>{l("Precisa de ajuda?","Need help?","¿Necesitas ayuda?")}</h2>
+     <p>{l("Consulte os guias ou fale com o assistente sobre o seu PC.","Browse the guides or ask the assistant about your PC.","Consulta las guías o pregunta al asistente sobre tu PC.")}</p>
+    </div>
+    <a className="vw-link" href="/ajuda">{t("Abrir a Ajuda")}</a>
+   </div>
    <div className="vw-block vw-faq" id="perguntas"><h2>FAQ</h2>{PERGUNTAS.map(([p,r])=><details key={p}><summary>{t(p)}</summary><p>{t(r)}</p></details>)}</div>
    <div className="vw-dark"><div className="vw-block vw-row vw-cta">
     <div><h2>{t("Formate o Windows")} {t("sem pen-drive.")}</h2><a className="vw-link" href="#experimente">{t("Experimente a app")}</a></div>
