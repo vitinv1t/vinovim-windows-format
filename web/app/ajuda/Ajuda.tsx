@@ -1,13 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { SignalOrb, PulseHeart, SpecularButton } from "@/components/VinovimUI";
-import { useIdioma } from "@/components/Idioma";
-import { RodapeCinema, Topo } from "@/components/Cinema";
-import { Palavras, Rotulo } from "@/components/CinemaUI";
-import { Icon } from "@/components/Icon";
+import { useIdioma, useT } from "@/components/Idioma";
+import { RodapeCinema, Topo, useTourMotion } from "@/components/Cinema";
+
 import { AssistenteAjuda } from "@/components/AssistenteAjuda";
-import { Reveal } from "@/components/Reveal";
 import { ITENS, type L4 } from "@/lib/ajudaBase";
 
 const TITULO: L4={"pt-PT":"Como podemos", "pt-BR":"Como podemos", en:"How can we",es:"¿Cómo podemos"};
@@ -21,6 +19,8 @@ const GUIAS_R: L4 = { "pt-PT": "Do erro à solução", en: "From error to soluti
 
 export function Ajuda() {
   const { idioma } = useIdioma();
+  const t=useT();
+  const root=useTourMotion();
   const [saved,setSaved]=useState<string[]>([]);
   useEffect(()=>{try{
     const list=JSON.parse(localStorage.getItem("vinovim-guides")||"[]");
@@ -33,6 +33,8 @@ export function Ajuda() {
   };
   return <>
     <Topo/>
+    <div className="edition-site" id="topo"><a className="edition-news" href="/#versoes">Vinovim Windows Format · {t("Em breve")}</a></div>
+    <div className="vw help-tour" ref={root}>
     <main className="cn ajuda aj v-help">
       <section className="cn-w v-intro">
         <div className="v-lead">
@@ -51,20 +53,17 @@ export function Ajuda() {
         </div>
         <AssistenteAjuda/>
       </section>
-        <section id="guias" className="cn-s cn-aj-g">
-          <div className="cn-w">
-            <div className="cn-cab">
-              <Rotulo icone="wrench" cor="ambar">{GUIAS_R[idioma]}</Rotulo>
-              <Palavras texto={GUIAS[idioma]} />
-            </div>
-            <div className="aj-grade cn-ajg">
-              {ITENS.map((it, i) => (
-                <Reveal key={i} atraso={(i % 2) * 0.08}>
-                  <details className="aj-cartao" open={i === 0}>
+    </main>
+    <section id="guias" className="vw-block vw-faq help-guides">
+      <small>[ {GUIAS_R[idioma]} ]</small>
+      <h2>{GUIAS[idioma]}</h2>
+      {ITENS.map((it, i) => (
+                
+                  <details key={i} open={i === 0}>
                     <summary>
                       <span>{String(i + 1).padStart(2, "0")}</span>
                       {it.p[idioma]}
-                      <Icon nome="plus" tamanho={18} />
+                      
                     </summary>
                     <ol>
                       {it.r.map((r, j) => (
@@ -76,12 +75,10 @@ export function Ajuda() {
                       <PulseHeart label={(saved.includes(it.p["pt-PT"])?SAVED:SAVE)[idioma]+" · "+it.p[idioma]} liked={saved.includes(it.p["pt-PT"])} count={saved.length} onChange={()=>toggle(it.p["pt-PT"])}/>
                     </div>
                   </details>
-                </Reveal>
+                
               ))}
-            </div>
-          </div>
-        </section>
-      </main>
-      <RodapeCinema />
+    </section>
+    <RodapeCinema help/>
+    </div>
     </>;
 }
