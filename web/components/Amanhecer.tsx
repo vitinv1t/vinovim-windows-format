@@ -2,72 +2,89 @@
 import {useEffect,useRef} from "react";
 import {useT} from "./Idioma";
 import "./amanhecer.css";
-import "./sequence.css";
 
-function Wordmark(){
- return <svg className="seq-word" viewBox="0 0 1240 128" fill="currentColor" role="img" aria-label="Vinovim">
- <path d="M0 4H68L101 87 134 4H200L141 124H60Z M202 4H260V124H202Z M268 4H334L406 70V4H462V124H398L324 58V124H268Z"/>
- <path fillRule="evenodd" d="M572 0Q678 0 678 64T572 128Q466 128 466 64T572 0M572 36Q528 36 528 64T572 92Q616 92 616 64T572 36"/>
- <path d="M674 4H742L775 87 808 4H874L815 124H734Z M876 4H934V124H876Z M942 4H1035L1091 77 1147 4H1240V124H1182V49L1124 124H1058L1000 49V124H942Z"/>
- </svg>
-}
-
-function Disc(){
- return <div className="seq-art" aria-hidden>
-  <div className="seq-sheet"><div className="seq-disc"><span>VINOVIM &nbsp; / &nbsp; ISO</span></div></div>
-  <div className="seq-stub"><b>64</b><span>Windows Format<br/>x64 &amp; ARM64</span></div>
-  <div className="seq-tape">VINOVIM &nbsp; WINDOWS &nbsp; 11</div>
+const keyboard=[
+ "esc F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 del",
+ "º 1 2 3 4 5 6 7 8 9 0 ' « backspace",
+ "tab Q W E R T Y U I O P + ´ ~",
+ "caps A S D F G H J K L Ç ª enter",
+ "shift < Z X C V B N M , . - shift",
+ "ctrl fn win alt space altgr ctrl home end"
+];
+function Notebook(){
+ const t=useT();
+ return <div aria-hidden className="vv-device">
+  <div className="vv-base">
+    <div className="vv-keys">{keyboard.map(row=><div key={row}>{row.split(" ").map((k,i)=><i key={i} style={{flex:k==="space"?6:k.length>3?1.9:k.length>2?1.35:1}}>{k==="space"?"":k}</i>)}</div>)}</div>
+    <div className="vv-pad"/>
+  </div>
+  <div className="vv-lid">
+    <div className="vv-display">
+      <svg viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice">
+       <defs>
+        <linearGradient id="vv-silk" x1="0" x2=".95" y1=".1" y2=".6">
+         <stop stopColor="#051021"/><stop offset=".22" stopColor="#214b86"/><stop offset=".42" stopColor="#a1d6ff"/><stop offset=".49" stopColor="#508cef"/><stop offset=".65" stopColor="#184490"/><stop offset=".9" stopColor="#0d1932"/><stop offset="1" stopColor="#030714"/>
+        </linearGradient>
+        <linearGradient id="vv-glass" x2=".25" y2="1"><stop stopColor="#000" stopOpacity=".84"/><stop offset=".56" stopColor="#112347" stopOpacity="0"/><stop offset="1" stopColor="#050815" stopOpacity=".7"/></linearGradient>
+       </defs>
+       <rect width="960" height="600" fill="#060b17"/>
+       {Array.from({length:15},(_,i)=><path key={i} d="M-180 620 C 170 660 170 -35 517 146 S 648 615 1170 5 L1200 850H-180Z" fill="url(#vv-silk)" stroke="#d4edff" strokeOpacity=".22" transform={`translate(${i*16-68} ${i*21-142}) rotate(${i*2-17} 520 310)`}/>)}
+       <rect width="960" height="600" fill="url(#vv-glass)"/>
+      </svg>
+      <div className="vv-search"><strong>Vinovim Windows</strong><span>{t("Reinstalar o Windows")}</span></div>
+    </div>
+  </div>
  </div>
 }
 
 export function Amanhecer(){
- const t=useT(),hero=useRef<HTMLElement>(null);
+ const t=useT(),root=useRef<HTMLElement>(null);
  useEffect(()=>{
-  const el=hero.current!,bars=el.querySelectorAll<HTMLElement>(".seq-bar");
-  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-  let timer=0,visible=false;
-  const animate=()=>{
-   clearTimeout(timer);
-   if(!visible||reduced.matches||document.hidden)return;
-   const wave=performance.now()/480;
-   bars.forEach((bar,i)=>{
-    const value=1+Math.round(7*Math.pow(.5+.5*Math.cos(i*.84-wave),1.2));
-    bar.style.setProperty("--cut",(8-value)*12.5+"%");
-   });
-   timer=window.setTimeout(animate,135);
-  };
-  const observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting;animate()});
-  observer.observe(el);reduced.addEventListener("change",animate);document.addEventListener("visibilitychange",animate);
-  return ()=>{clearTimeout(timer);observer.disconnect();reduced.removeEventListener("change",animate);document.removeEventListener("visibilitychange",animate)};
+  const el=root.current!,stage=el.querySelector<HTMLElement>(".dawn-stage")!;
+  const intro=el.querySelector<HTMLElement>(".dawn-copy")!,end=el.querySelector<HTMLElement>(".dawn-result")!;
+  const device=el.querySelector<HTMLElement>(".vv-device")!;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+  let raf=0,last=-1,zoom=1,span=1;
+  function paint(){
+   raf=0;
+   const p=reduce.matches?0:Math.min(1,Math.max(0,-el.getBoundingClientRect().top/span));
+   if(p===last)return;
+   last=p;
+   const ease=(a:number,b:number)=>{
+    const x=Math.min(1,Math.max(0,(p-a)/(b-a)));return x*x*(3-2*x);
+   };
+   const move=ease(0,.42),dive=ease(.6,.95);
+   const set=(key:string,n:number,unit="")=>stage.style.setProperty("--"+key,n+unit);
+   set("away",1-move);set("tilt",1-ease(.03,.38));set("intro",1-ease(0,.21));
+   set("scale",Math.pow(1.16,move*(1-dive))*Math.pow(zoom,dive));
+   set("query",ease(.29,.4)*(1-ease(.61,.76)));
+   set("type",Math.round(ease(.4,.6)*20)*5,"%");
+   set("finish",ease(.79,.95));
+   intro.inert=p>.18;end.inert=p<.88;
+  }
+  function scroll(){if(!raf)raf=requestAnimationFrame(paint)}
+  function measure(){
+    span=Math.max(1,el.offsetHeight-stage.clientHeight);
+    zoom=Math.max(stage.clientWidth/device.offsetWidth,stage.clientHeight/device.offsetHeight)*1.13;
+    last=-1;scroll();
+  }
+  const obs=new ResizeObserver(measure);obs.observe(stage);obs.observe(device);
+  reduce.addEventListener("change",measure);window.addEventListener("scroll",scroll,{passive:true});measure();
+  return ()=>{obs.disconnect();reduce.removeEventListener("change",measure);window.removeEventListener("scroll",scroll);cancelAnimationFrame(raf)};
  },[]);
- return <>
- <section id="inicio" ref={hero} className="seq-hero">
-   <h1><Wordmark/></h1>
-   <div className="seq-meta"><span>Windows Format</span><span>Windows 10 / 11</span><span>x64 / ARM64</span><span>{t("Em breve")}</span></div>
-   <p>{t("Formate o Windows")} {t("sem pen-drive.")}</p>
-   <div className="seq-bars" aria-hidden>{[3,5,7,8,7,4,2,1].map((n,i)=><div key={i} className="seq-bar" style={{"--cut":(8-n)*12.5+"%"} as React.CSSProperties}>{Array.from({length:8},(_,j)=><i key={j}/>)}</div>)}</div>
- </section>
- <section className="seq-split" id="funcionalidades">
-  <Disc/>
-  <div className="seq-copy">
-   <small>Vinovim<br/>Windows Format</small>
-   <h2>{t("Formate o Windows")}<br/>{t("sem pen-drive.")}</h2>
-   <p>{t("Uma forma mais simples de formatar, reinstalar e reparar o Windows, e de saber o que vai acontecer antes de acontecer.")}</p>
-   <p>{t("O pen-drive passa a ser uma partição.")} {t("Em vez de copiar o instalador para um pen-drive, a app guarda-o numa pequena partição do próprio disco e diz ao Windows para arrancar por ela uma única vez.")}</p>
-   <a className="seq-link" href="#experimente">{t("Experimente a app")}</a>
-  </div>
- </section>
- </>
-}
-
-export function CloseSequence(){
- const t=useT();
- return <footer className="seq-end">
-  <div className="seq-globe" aria-hidden>{Array.from({length:9},(_,i)=><i key={i} style={{width:11+i*11+"%"}}/>)}</div>
-  <div className="seq-outro"><h2>{t("Teste a app aqui mesmo.")}</h2>
-   <div><a href="#experimente">{t("Experimente a app")}</a><a href="/ajuda">{t("Ajuda")}</a><a href="/ajuda#guias">{t("Guias passo a passo")}</a><a href="#inicio">{t("Voltar ao topo")}</a></div>
-  </div>
-  <Wordmark/>
-  <div className="seq-meta"><span>© 2026 Vinovim</span><span>Windows Format</span><span>{t("Em breve")}</span></div>
- </footer>
+ return <section id="inicio" ref={root} className="dawn">
+   <div className="dawn-stage">
+    <Notebook/>
+    <div className="dawn-copy">
+     <small>Vinovim Windows Format</small>
+     <h1>{t("Formate o Windows")}<br/><em>{t("sem pen-drive.")}</em></h1>
+     <p>Windows 10 &amp; 11 <span>·</span> x64 / ARM64</p>
+     <div className="vv-actions"><a href="#experimente">{t("Experimente a app")}</a><a href="#como-funciona">{t("Como funciona")}</a></div>
+    </div>
+    <div className="dawn-result" inert>
+     <small>Vinovim Windows Format</small><h2>{t("Teste a app aqui mesmo.")}</h2>
+     <a href="#experimente">{t("Experimente a app")}</a>
+    </div>
+   </div>
+ </section>;
 }
