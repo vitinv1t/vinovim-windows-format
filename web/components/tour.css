@@ -283,8 +283,8 @@ body .help-tour main.v-help .v-actions>a{background:var(--wash)!important;color:
  }
 }
 body:has(.edition-site) header.cn-topo.v-pill-header{top:14px}
-.vinovim-signature{display:block;width:clamp(128px,13vw,230px);max-width:100%;aspect-ratio:4400/1360;background:url(/brand/Noir.svg) center/contain no-repeat}
-body:has(.v-theme[aria-pressed=false]) .vinovim-signature{background-image:url(/brand/Branco.svg)}
+.vinovim-signature{display:block;width:clamp(128px,13vw,230px);max-width:100%;aspect-ratio:4400/1360;background:url(/brand/Noir.svg?v=2) center/contain no-repeat}
+body:has(.v-theme[aria-pressed=false]) .vinovim-signature{background-image:url(/brand/Branco.svg?v=2)}
 .vw-foot>a:first-child{justify-content:center;align-self:start}
 .vw-ticket .vinovim-signature{width:142px}
 .v-lead .vinovim-signature{width:138px;margin-block:16px}
@@ -293,3 +293,32 @@ body:has(.v-theme[aria-pressed=false]) .vinovim-signature{background-image:url(/
 body:has(.v-theme[aria-pressed=false]) :is(.v-pill-host,.vw-seal,.vw-orbit){--mark-color:#fff}
 body:has(.v-theme[aria-pressed=true]) .v-pill-host{--mark-color:#1e62eb}
 @media(max-width:980px){.v-lead .vinovim-signature{margin-inline:auto}}
+
+.vw-seal:before,.vw-seal:after{display:none}
+.vw-seal .vinovim-mark{width:52px;height:52px}
+body:has(.v-theme[aria-pressed=true]) :is(.vw-seal,.v-pill-host){--mark-color:#050505}
+.vv-pile .vinovim-mark{--mark-color:#1e62eb}
+@media(prefers-reduced-motion:no-preference){
+ .vw-seal .vinovim-mark{animation:brand-turn 5s cubic-bezier(.45,0,.22,1) infinite}
+ .vw-seal .vinovim-mark>g>g path{animation:brand-light 5s ease-in-out infinite}
+ .v-pill-host a:hover .vinovim-mark{animation:brand-turn 1.4s ease-out}
+ .v-pill-host a:hover .vinovim-mark>g>g path{animation:brand-light 1.4s ease-in-out}
+ .vw-seal .vinovim-mark>g>g:nth-child(1) path{animation-delay:0ms}
+ .v-pill-host a:hover .vinovim-mark>g>g:nth-child(1) path{animation-delay:0ms}
+ .vw-seal .vinovim-mark>g>g:nth-child(2) path{animation-delay:110ms}
+ .v-pill-host a:hover .vinovim-mark>g>g:nth-child(2) path{animation-delay:32ms}
+ .vw-seal .vinovim-mark>g>g:nth-child(3) path{animation-delay:220ms}
+ .v-pill-host a:hover .vinovim-mark>g>g:nth-child(3) path{animation-delay:64ms}
+ .vw-seal .vinovim-mark>g>g:nth-child(4) path{animation-delay:330ms}
+ .v-pill-host a:hover .vinovim-mark>g>g:nth-child(4) path{animation-delay:96ms}
+ .vw-seal .vinovim-mark>g>g:nth-child(5) path{animation-delay:440ms}
+ .v-pill-host a:hover .vinovim-mark>g>g:nth-child(5) path{animation-delay:128ms}
+ .vw-seal .vinovim-mark>g>g:nth-child(6) path{animation-delay:550ms}
+ .v-pill-host a:hover .vinovim-mark>g>g:nth-child(6) path{animation-delay:160ms}
+ .vw-seal .vinovim-mark>g>g:nth-child(7) path{animation-delay:660ms}
+ .v-pill-host a:hover .vinovim-mark>g>g:nth-child(7) path{animation-delay:192ms}
+ .vw-seal .vinovim-mark>g>g:nth-child(8) path{animation-delay:770ms}
+ .v-pill-host a:hover .vinovim-mark>g>g:nth-child(8) path{animation-delay:224ms}
+}
+@keyframes brand-light{0%,7%,35%,100%{fill:var(--mark-color,#1e62eb)}16%,23%{fill:#1e62eb}}
+@keyframes brand-turn{0%,48%{rotate:0deg}69%{rotate:94deg}78%,100%{rotate:90deg}}
