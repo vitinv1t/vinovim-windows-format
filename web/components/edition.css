@@ -69,3 +69,15 @@ main.edition-site+footer .cn-rod-l b{font-size:clamp(18px,2vw,32px);letter-spaci
 .edition-sign span:nth-child(5n){transform:translateY(-42px) rotate(32deg)}
 .edition-sign span:nth-child(4n){filter:grayscale(1);opacity:.45}
 @media(prefers-reduced-motion:no-preference){.edition-sign span:hover{translate:0 -22px}}
+
+main.cn.edition-site>section.edition#inicio{padding:0;margin:0}
+body:has(.edition-site) header.cn-topo.v-bar.v-pill-header .cn-dir{
+ background:var(--frame,#17181b);color:var(--ink);border-radius:30px;
+ padding:4px 12px 4px 6px;height:44px;box-shadow:0 2px 6px #10122524
+}
+@media(min-width:761px){
+ main.cn.edition-site .edition h1{font-size:5.35vw;max-width:49vw;text-wrap:initial}
+}
+@media(max-width:440px){
+ body:has(.edition-site) header.cn-topo.v-bar.v-pill-header{width:93%;gap:6px}
+}
