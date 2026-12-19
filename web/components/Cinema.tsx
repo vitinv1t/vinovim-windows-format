@@ -169,70 +169,39 @@ function Jogo() {
 }
 
 /* ───────── fluxo horizontal preso ao scroll ───────── */
-export function RodapeCinema({ release = null }: { release?: Release | null }) {
-  const t = useT();
-  return (
-    <footer className="cn-rodape">
-      <div className="cn-w">
-        <div className="cn-rod-c">
-          <div className="cn-rod-l"><a className="cn-marca" href="/"><Logo tamanho={24}/><b>Vinovim Windows</b></a>
-            <p>{t("Feito para Windows")} 10 / 11</p>
-          </div>
-          <nav aria-label={t("Produto")}>
-            <b>{t("Produto")}</b>
-            <a href="/#funcionalidades">{t("Funcionalidades")}</a>
-            <a href="/#como-funciona">{t("Como funciona")}</a>
-            <a href="/#perguntas">{t("Perguntas")}</a>
-          </nav>
-          <nav aria-label={t("Ajuda")}>
-            <b>{t("Ajuda")}</b>
-            <a href="/ajuda">{t("Assistente")}</a>
-            <a href="/ajuda#guias">{t("Guias passo a passo")}</a>
-            <a href="/ajuda">{t("Perguntas")}</a>
-          </nav>
-          <nav aria-label={t("Feito por")}>
-            <b>{t("Feito por")}</b>
-            <span>{t("Um projeto Vinovim")}</span>
-            <SeletorIdioma />
-          </nav>
-          <div className="cn-rod-b">
-            <span>© 2026 Vinovim</span>
-            <a
-              href="#inicio"
-              onClick={(e) => {
-                e.preventDefault();
-                const l = (window as unknown as { __lenis?: { scrollTo: (n: number, o: { immediate: boolean; force: boolean }) => void } }).__lenis;
-                if (l) l.scrollTo(0, { immediate: true, force: true });
-                else window.scrollTo(0, 0);
-                history.replaceState(null, "", window.location.pathname);
-                window.dispatchEvent(new Event("vinovim-topo"));
-              }}
-            >
-              {t("Voltar ao topo")}
-              
-            </a>
-          </div>
-        </div>
-        <div className="cn-notas">
-          <div>
-            
-            <h3>{t("Permissões")}</h3>
-            <p>{t("A app pede administrador porque mexe em partições e no arranque. Só o faz depois de si e nunca envia dados do seu PC.")}</p>
-          </div>
-          <div>
-            
-            <h3>{t("Marcas")}</h3>
-            <p>{t("Windows é marca da Microsoft. Projeto independente.")}</p>
-          </div>
-          <div>
-            
-            <h3>{t("Gratuito")}</h3>
-            <p>{t("Sem subscrição, sem anúncios e sem contas. A ISO é a oficial da Microsoft.")}</p>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
+export function useTourMotion(){
+ const root=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+  const el=root.current!;
+  const io=new IntersectionObserver(entries=>entries.forEach(e=>{
+   if(e.isIntersecting){e.target.classList.add("entered");io.unobserve(e.target)}
+  }),{threshold:0,rootMargin:"0px 0px -3%"});
+  el.querySelectorAll(".vw-block,.vw-grid>article,.vw-line,.vw-faq details").forEach(node=>{
+   if(node.getBoundingClientRect().top>innerHeight*.95)node.classList.add("waiting");
+   io.observe(node)
+  });
+  return ()=>io.disconnect()
+ },[]);
+
+ return root;
+}
+
+export function RodapeCinema({help=false}:{help?:boolean;release?:Release|null}){
+ const t=useT();
+ return <>
+   <div className="vw-dark"><div className="vw-block vw-row vw-cta">
+    <div><h2>{t("Formate o Windows")} {t("sem pen-drive.")}</h2><a className="vw-link" href="/#experimente">{t("Experimente a app")}</a></div>
+    <div className="vw-ticket"><Logo tamanho={40}/><strong>Vinovim Windows</strong><code>Windows 11 · x64</code><code>Win11_x64.iso</code><b>{t("Confirmação")}</b></div>
+   </div></div>
+   <footer className="vw-line">
+    <div className="vw-foot">
+     <a href="/#inicio"><Logo tamanho={108}/>Vinovim</a>
+     {[[t("Produto"),0,1,2],[t("Como funciona"),3,4],[t("Ajuda"),5,6]].map(([label,...indices])=><nav key={label}><small>{label}</small>{indices.map(i=><a key={i} href={i===6?(help?"#guias":"/ajuda"):"/#"+LIGACOES[Number(i)].id}>{t(help&&i===6?"Guias passo a passo":LIGACOES[Number(i)].nome)}</a>)}</nav>)}
+     <div><small>Vinovim Windows</small><p>© 2026 Vinovim</p><p>{t("Windows é marca da Microsoft. Projeto independente.")}</p><a href={help?"#topo":"#inicio"}>{t("Voltar ao topo")}</a></div>
+    </div>
+    <Cascade/>
+   </footer>
+ </>;
 }
 
 function Terrain(){
@@ -248,18 +217,7 @@ export function Cinema({ release: inicial }: { release: Release | null }) {
  const {idioma}=useIdioma();
  const t=useT();
  const l=(pt:string,en:string,es:string)=>idioma==="en"?en:idioma==="es"?es:pt;
- const root=useRef<HTMLDivElement>(null);
- useEffect(()=>{
-  const el=root.current!;
-  const io=new IntersectionObserver(entries=>entries.forEach(e=>{
-   if(e.isIntersecting){e.target.classList.add("entered");io.unobserve(e.target)}
-  }),{threshold:0,rootMargin:"0px 0px -3%"});
-  el.querySelectorAll(".vw-block,.vw-grid>article,.vw-line,.vw-faq details").forEach(node=>{
-   if(node.getBoundingClientRect().top>innerHeight*.95)node.classList.add("waiting");
-   io.observe(node)
-  });
-  return ()=>io.disconnect()
- },[]);
+ const root=useTourMotion();
  const modes=[
   [t("Reparar"),l("Corrija problemas no Windows atual.","Fix problems in your current Windows installation.","Corrige problemas de Windows."),t("Reparar"),"Windows"],
   [t("Reinstalar"),l("Volte a instalar o sistema e reveja o que pode manter.","Reinstall Windows and check what you can keep.","Reinstala Windows y revisa qué puedes conservar."),"Windows","Windows + ISO"],
@@ -313,18 +271,7 @@ export function Cinema({ release: inicial }: { release: Release | null }) {
     <a className="vw-link" href="/ajuda">{t("Abrir a Ajuda")}</a>
    </div>
    <div className="vw-block vw-faq" id="perguntas"><h2>FAQ</h2>{PERGUNTAS.map(([p,r])=><details key={p}><summary>{t(p)}</summary><p>{t(r)}</p></details>)}</div>
-   <div className="vw-dark"><div className="vw-block vw-row vw-cta">
-    <div><h2>{t("Formate o Windows")} {t("sem pen-drive.")}</h2><a className="vw-link" href="#experimente">{t("Experimente a app")}</a></div>
-    <div className="vw-ticket"><Logo tamanho={40}/><strong>Vinovim Windows</strong><code>Windows 11 · x64</code><code>Win11_x64.iso</code><b>{t("Confirmação")}</b></div>
-   </div></div>
-   <footer className="vw-line">
-    <div className="vw-foot">
-     <a href="#inicio"><Logo tamanho={108}/>Vinovim</a>
-     {[[t("Produto"),0,1,2],[t("Como funciona"),3,4],[t("Ajuda"),5,6]].map(([label,...indices])=><nav key={label}><small>{label}</small>{indices.map(i=><a key={i} href={i===6?"/ajuda":"#"+LIGACOES[Number(i)].id}>{t(LIGACOES[Number(i)].nome)}</a>)}</nav>)}
-     <div><small>Vinovim Windows</small><p>© 2026 Vinovim</p><p>{t("Windows é marca da Microsoft. Projeto independente.")}</p><a href="#inicio">{t("Voltar ao topo")}</a></div>
-    </div>
-    <Cascade/>
-   </footer>
+   <RodapeCinema/>
   </div>
  </>
 }

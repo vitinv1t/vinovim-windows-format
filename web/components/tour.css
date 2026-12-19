@@ -248,3 +248,37 @@ body:has(.v-theme[aria-pressed=true]) main.v-help .assist-nota{color:#4d5569}
 }
 @keyframes vv-pulse{0%,100%{box-shadow:0 0 0 0 transparent}45%{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 15%,transparent)}}
 @keyframes vv-ring{0%{scale:.68;opacity:0}20%{opacity:1}100%{scale:1.6;opacity:0}}
+
+/* Help shares the product tour shell, motion and palette. */
+body:has(.edition-site) .help-tour main.v-help{background:var(--paper);color:var(--ink);padding:0;border-bottom:1px solid var(--hair)}
+.help-tour main.v-help .v-intro{padding-block:clamp(124px,10vw,170px) clamp(50px,6vw,112px);width:calc(100% - 2 * var(--pad));max-width:1640px;gap:4vw}
+.help-tour main.v-help .v-lead h1{font-weight:620;letter-spacing:-.055em;line-height:1.04}
+body .help-tour main.v-help .v-lead :is(small,h1 span){color:var(--accent);-webkit-text-fill-color:currentColor}
+.help-tour .v-actions{flex-wrap:wrap}
+body .help-tour main.v-help .v-actions>a{background:var(--wash)!important;color:var(--ink)!important;border-color:var(--hair);box-shadow:none}
+.help-tour .v-actions .v-spec{border-radius:13px;min-height:46px}
+.help-tour .help-guides{scroll-margin-top:28px}
+.help-tour .help-guides small{text-align:center;color:var(--accent)}
+.help-tour .help-guides details{max-width:940px}
+.help-tour .help-guides summary{justify-content:flex-start;line-height:1.4}
+.help-tour .help-guides summary:after{margin-left:auto}
+.help-tour .help-guides summary span{color:var(--accent);font:13px ui-monospace,monospace}
+.help-guides ol{padding:0 12px 0 56px;list-style:decimal;color:var(--ink);line-height:1.6;margin:22px 0}
+.help-guides li{margin-block:12px;padding-left:6px}
+.help-guides li::marker{font:13px ui-monospace,monospace;color:var(--accent)}
+.help-tour .v-save{display:flex;justify-content:flex-end;align-items:center;gap:12px;color:var(--muted);font-size:14px}
+.help-tour .assist-nota{color:var(--muted)}
+@media(max-width:980px){
+ .help-tour main.v-help .v-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;width:92%;padding-top:110px}
+ .help-tour .v-lead{text-align:center;align-items:center}
+ .help-tour .v-actions{justify-content:center}
+ .help-tour .signal-orb{margin-inline:auto}
+ .help-tour .assist{min-width:0;width:100%}
+ .help-guides ol{padding-left:28px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .help-guides details[open] ol{animation:vw-open .3s ease-out}
+ @supports(animation-timeline:view()){
+  .help-tour .v-lead .signal-orb{animation:vv-scroll linear both;animation-timeline:scroll(root);animation-range:0 110vh}
+ }
+}
