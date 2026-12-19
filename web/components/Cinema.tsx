@@ -8,7 +8,7 @@ import { Amanhecer } from "./Amanhecer";
 import { AppTeste } from "./AppTeste";
 import "./tour.css";
 import { DownloadButton } from "./DownloadButton";
-import { Icon, Logo, type NomeIcone } from "./Icon";
+import { Icon, Logo, LogoPilula, type NomeIcone } from "./Icon";
 import { SeletorIdioma, useIdioma, useT } from "./Idioma";
 import { Reveal } from "./Reveal";
 import { useRelease } from "./useRelease";
@@ -191,11 +191,11 @@ export function RodapeCinema({help=false}:{help?:boolean;release?:Release|null})
  return <>
    <div className="vw-dark"><div className="vw-block vw-row vw-cta">
     <div><h2>{t("Formate o Windows")} {t("sem pen-drive.")}</h2><a className="vw-link" href="/#experimente">{t("Experimente a app")}</a></div>
-    <div className="vw-ticket"><Logo tamanho={40}/><strong>Vinovim Windows</strong><code>Windows 11 · x64</code><code>Win11_x64.iso</code><b>{t("Confirmação")}</b></div>
+    <div className="vw-ticket"><LogoPilula/><code>Windows 11 · x64</code><code>Win11_x64.iso</code><b>{t("Confirmação")}</b></div>
    </div></div>
    <footer className="vw-line">
     <div className="vw-foot">
-     <a href="/#inicio"><Logo tamanho={108}/>Vinovim</a>
+     <a href="/#inicio"><LogoPilula/></a>
      {[[t("Produto"),0,1,2],[t("Como funciona"),3,4],[t("Ajuda"),5,6]].map(([label,...indices])=><nav key={label}><small>{label}</small>{indices.map(i=><a key={i} href={i===6?(help?"#guias":"/ajuda"):"/#"+LIGACOES[Number(i)].id}>{t(help&&i===6?"Guias passo a passo":LIGACOES[Number(i)].nome)}</a>)}</nav>)}
      <div><small>Vinovim Windows</small><p>© 2026 Vinovim</p><p>{t("Windows é marca da Microsoft. Projeto independente.")}</p><a href={help?"#topo":"#inicio"}>{t("Voltar ao topo")}</a></div>
     </div>

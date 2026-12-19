@@ -74,49 +74,14 @@ export function Icon({ nome, tamanho = 18, className }: { nome: NomeIcone; taman
   );
 }
 
-const HEX = "M48 5.5Q51 4 54 5.8L82 22Q86 24.3 86 29V67Q86 71.7 82 74L54 90.2Q51 92 48 92Q45 92 42 90.2L14 74Q10 71.7 10 67V29Q10 24.3 14 22L42 5.8Q45 4 48 5.5Z";
-const VEE = "M29 34L48 66L67 34";
-
-/** Logo: hexágono arredondado azul Windows com um V branco bem claro. */
 export function Logo({ tamanho = 26 }: { tamanho?: number }) {
-  return (
-    <svg width={tamanho} height={tamanho} viewBox="0 0 96 96" aria-hidden="true">
-      <defs>
-        <linearGradient id="vv-lg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#4aa8ff" />
-          <stop offset="1" stopColor="#0a3fc8" />
-        </linearGradient>
-      </defs>
-      <path d={HEX} fill="url(#vv-lg)" />
-      <path d={VEE} fill="none" stroke="#fff" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+ return <svg xmlns="http://www.w3.org/2000/svg" width={tamanho} height={tamanho} aria-hidden="true" className="vinovim-mark" viewBox="0 0 1600 1600"><g transform="translate(20 20) scale(1.56)"><path fill="var(--mark-color, #1e62eb)" transform="rotate(0 500 500)" d="M413 0H587L576 324H424Z"/><path fill="var(--mark-color, #1e62eb)" transform="rotate(45 500 500)" d="M413 0H587L576 324H424Z"/><path fill="var(--mark-color, #1e62eb)" transform="rotate(90 500 500)" d="M413 0H587L576 324H424Z"/><path fill="var(--mark-color, #1e62eb)" transform="rotate(135 500 500)" d="M413 0H587L576 324H424Z"/><path fill="var(--mark-color, #1e62eb)" transform="rotate(180 500 500)" d="M413 0H587L576 324H424Z"/><path fill="var(--mark-color, #1e62eb)" transform="rotate(225 500 500)" d="M413 0H587L576 324H424Z"/><path fill="var(--mark-color, #1e62eb)" transform="rotate(270 500 500)" d="M413 0H587L576 324H424Z"/><path fill="var(--mark-color, #1e62eb)" transform="rotate(315 500 500)" d="M413 0H587L576 324H424Z"/><path fill="var(--mark-color, #1e62eb)" fillRule="evenodd" d="M423 314H577L686 423V577L577 686H423L314 577V423Z M388 388V612H612V388Z"/></g></svg>;
 }
 
-/** Só a marca (sem fundo): hexágono branco com o V recortado, como na referência. */
 export function Marca({ tamanho = 40 }: { tamanho?: number }) {
-  return (
-    <svg width={tamanho} height={tamanho} viewBox="0 0 96 96" aria-hidden="true">
-      <defs>
-        <mask id="vv-mk">
-          <rect width="96" height="96" fill="#fff" />
-          <path d={VEE} fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-        </mask>
-      </defs>
-      <path d={HEX} fill="#fff" mask="url(#vv-mk)" />
-    </svg>
-  );
+ return <span style={{color:"white"}}><Logo tamanho={tamanho}/></span>;
 }
 
-/** Logótipo em pílula de vidro fosco: marca à esquerda, nome largo e "Windows" pequeno, como na referência AI AURA. */
-export function LogoPilula({ className = "" }: { className?: string }) {
-  return (
-    <span className={`vv-pilula ${className}`}>
-      <Marca tamanho={46} />
-      <span className="vv-nome">
-        <small>Windows</small>
-        <b>Vinovim</b>
-      </span>
-    </span>
-  );
+export function LogoPilula({className=""}:{className?:string}){
+ return <span className={`vinovim-signature ${className}`} role="img" aria-label="Vinovim Windows"/>;
 }

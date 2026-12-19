@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { SignalOrb, PulseHeart, SpecularButton } from "@/components/VinovimUI";
-import { useIdioma, useT } from "@/components/Idioma";
+import { useIdioma } from "@/components/Idioma";
 import { RodapeCinema, Topo, useTourMotion } from "@/components/Cinema";
 
 import { AssistenteAjuda } from "@/components/AssistenteAjuda";
@@ -19,7 +19,7 @@ const GUIAS_R: L4 = { "pt-PT": "Do erro à solução", en: "From error to soluti
 
 export function Ajuda() {
   const { idioma } = useIdioma();
-  const t=useT();
+
   const root=useTourMotion();
   const [saved,setSaved]=useState<string[]>([]);
   useEffect(()=>{try{
@@ -33,13 +33,13 @@ export function Ajuda() {
   };
   return <>
     <Topo/>
-    <div className="edition-site" id="topo"><a className="edition-news" href="/#versoes">Vinovim Windows Format · {t("Em breve")}</a></div>
+    <div className="edition-site" id="topo"/>
     <div className="vw help-tour" ref={root}>
     <main className="cn ajuda aj v-help">
       <section className="cn-w v-intro">
         <div className="v-lead">
           <SignalOrb/>
-          <small>Vinovim Windows</small>
+          <span className="vinovim-signature" role="img" aria-label="Vinovim Windows"/>
           <h1>{TITULO[idioma]} <span>{FINAL[idioma]}</span></h1>
           <p>{INTRO[idioma]}</p>
           <div className="v-actions">

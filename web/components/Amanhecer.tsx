@@ -5,7 +5,6 @@ import "./edition.css";
 export function Amanhecer(){
  const t=useT();
  return <section id="inicio" className="edition">
-  <a className="edition-news" href="#versoes">Vinovim Windows Format · {t("Em breve")}</a>
   <div className="edition-page">
    <h1>{t("Formate o Windows")}<br/>{t("sem pen-drive.")}</h1>
    <div className="edition-copy">
