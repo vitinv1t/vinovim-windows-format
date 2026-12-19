@@ -194,7 +194,7 @@ export function studio(canvas: HTMLCanvasElement, label: string) {
     w.bezierCurveTo(1200+i*21,570,670+i*37,670,1580,940);
     w.fill();
   }
-  let last=-1;
+  let last=-2;
   function show(n:number) {
     if(last===n)return;
     last=n;
