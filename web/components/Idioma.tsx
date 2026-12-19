@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "./Icon";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   CHAVE_ARMAZENAMENTO,
@@ -123,7 +124,7 @@ export function SeletorIdioma() {
                 }}
               >
                 <span>{i.nome}</span>
-                {i.codigo === idioma && <b aria-hidden="true">✓</b>}
+                {i.codigo === idioma && <b aria-hidden="true"><Icon nome="check" tamanho={15} /></b>}
               </button>
             </li>
           ))}
