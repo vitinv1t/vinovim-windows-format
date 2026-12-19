@@ -21,14 +21,14 @@ export function Amanhecer() {
       import("./studio").then(({studio})=>{
         if(!active)return;
         model=studio(canvas,search);
-        draw();
         stage.classList.add("ready");
-      }).catch(()=>{model?.dispose();model=undefined;});
+        draw();
+      }).catch(()=>{stage.classList.remove("ready");model?.dispose();model=undefined;});
     }
     let frame=0;
     function draw() {
       frame = 0;
-      const p = reduced.matches ? 0 : -section.getBoundingClientRect().top / Math.max(1,section.offsetHeight-stage.offsetHeight);
+      const p = reduced.matches || !model ? 0 : -section.getBoundingClientRect().top / Math.max(1,section.offsetHeight-stage.offsetHeight);
       const ease = (a:number,b:number) => {
         const x = Math.max(0, Math.min(1,(p-a)/(b-a)));
         return x*x*(3-2*x);
