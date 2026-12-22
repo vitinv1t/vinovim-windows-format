@@ -27,7 +27,7 @@ jobs:
           -c Release -r win-${{ matrix.arch }} --self-contained true
           -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
           -p:EnableCompressionInSingleFile=true -p:DebugType=None -o out
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Vinovim-Windows-Preview-${{ matrix.arch }}
           path: out/VinovimWindowsFormat.exe
